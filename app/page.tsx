@@ -26,6 +26,9 @@ import {
   ArrowRight,
   Menu,
   X,
+  Github,
+  Linkedin,
+  Twitter,
 } from "lucide-react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 
@@ -65,12 +68,15 @@ export default function Home() {
       {/* Header */}
       <header className="sticky top-0 z-50 w-full border-b backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-16 items-center justify-between">
-          <div className="flex items-center gap-2">
+          <Link href="#" className="flex items-center gap-2">
             <TrendingUp className="h-6 w-6 text-primary" />
             <span className="text-xl font-bold">StaticFlow</span>
-          </div>
+          </Link>
 
           <nav className="hidden md:flex items-center gap-6">
+            <Link href="#" className="text-sm font-medium transition-colors hover:text-primary">
+              Home
+            </Link>
             <Link href="#services" className="text-sm font-medium transition-colors hover:text-primary">
               Services
             </Link>
@@ -79,6 +85,9 @@ export default function Home() {
             </Link>
             <Link href="#value" className="text-sm font-medium transition-colors hover:text-primary">
               Value-Added
+            </Link>
+            <Link href="#team" className="text-sm font-medium transition-colors hover:text-primary">
+              Team
             </Link>
             <Link href="#contact" className="text-sm font-medium transition-colors hover:text-primary">
               Contact
@@ -127,6 +136,13 @@ export default function Home() {
           >
             <div className="container py-4 flex flex-col space-y-4">
               <Link
+                href="#"
+                className="text-sm font-medium transition-colors hover:text-primary"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Home
+              </Link>
+              <Link
                 href="#services"
                 className="text-sm font-medium transition-colors hover:text-primary"
                 onClick={() => setMobileMenuOpen(false)}
@@ -148,6 +164,13 @@ export default function Home() {
                 Value-Added
               </Link>
               <Link
+                href="#team"
+                className="text-sm font-medium transition-colors hover:text-primary"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Team
+              </Link>
+              <Link
                 href="#contact"
                 className="text-sm font-medium transition-colors hover:text-primary"
                 onClick={() => setMobileMenuOpen(false)}
@@ -161,11 +184,17 @@ export default function Home() {
 
       <main>
         {/* Hero Section */}
-        <section className="relative">
-          <motion.div
-            style={{ opacity }}
-            className="absolute inset-0 bg-[url('/placeholder.svg?height=1080&width=1920')] bg-cover bg-center opacity-20 dark:opacity-10"
-          />
+        <section id="home" className="relative overflow-hidden">
+          {/* Background Image */}
+          <div className="absolute inset-0 bg-[url('/placeholder.svg?height=1080&width=1920')] bg-cover bg-center opacity-10 dark:opacity-5"></div>
+
+          {/* Embossed Logo Background Effect */}
+          <div className="embossed-logo absolute inset-0 opacity-5 dark:opacity-10"></div>
+
+          {/* Gradient Blur Blobs */}
+          <div className="gradient-blob-1"></div>
+          <div className="gradient-blob-2"></div>
+
           <div className="relative container px-4 py-24 md:py-32 lg:py-40">
             <motion.div
               initial="hidden"
@@ -180,7 +209,7 @@ export default function Home() {
                 </div>
               </div>
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-6">
-                We craft financial solutions for your business success 
+                We craft financial solutions for your business success
               </h1>
               <p className="text-lg text-muted-foreground mb-8">
                 Navigate complexity, seize opportunities, and accelerate growth with our comprehensive financial
@@ -204,7 +233,7 @@ export default function Home() {
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeInUp}
-            className="container px-4 pb-16"
+            className="container px-4 pb-16 relative z-10"
           >
             <div className="max-w-4xl mx-auto backdrop-blur-md bg-background/60 border rounded-xl shadow-lg p-6 md:p-8">
               <div className="grid md:grid-cols-3 gap-6">
@@ -690,8 +719,133 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Team Section */}
+        <section id="team" className="py-16 md:py-24 bg-muted/50 relative overflow-hidden">
+          {/* Embossed Logo Background Effect */}
+          <div className="embossed-logo absolute inset-0 opacity-5 dark:opacity-10"></div>
+
+          <div className="container px-4">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeInUp}
+              className="text-center mb-12"
+            >
+              <h2 className="text-3xl font-bold mb-4">Our Expert Team</h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Meet our team of experienced financial professionals dedicated to your success
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={staggerContainer}
+              className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto"
+            >
+              <motion.div variants={fadeInUp}>
+                <Card className="overflow-hidden">
+                  <div className="aspect-[4/3] relative">
+                    <img
+                      src="/placeholder.svg?height=300&width=400"
+                      alt="Team Member"
+                      className="object-cover w-full h-full"
+                    />
+                  </div>
+                  <CardHeader>
+                    <CardTitle>Sarah Johnson</CardTitle>
+                    <CardDescription>Chief Financial Officer</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground mb-4">
+                      15+ years of experience in investment banking and financial consulting with expertise in M&A and
+                      fundraising.
+                    </p>
+                    <div className="flex space-x-4">
+                      <a href="#" className="text-muted-foreground hover:text-primary">
+                        <Linkedin className="h-5 w-5" />
+                        <span className="sr-only">LinkedIn</span>
+                      </a>
+                      <a href="#" className="text-muted-foreground hover:text-primary">
+                        <Twitter className="h-5 w-5" />
+                        <span className="sr-only">Twitter</span>
+                      </a>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+
+              <motion.div variants={fadeInUp}>
+                <Card className="overflow-hidden">
+                  <div className="aspect-[4/3] relative">
+                    <img
+                      src="/placeholder.svg?height=300&width=400"
+                      alt="Team Member"
+                      className="object-cover w-full h-full"
+                    />
+                  </div>
+                  <CardHeader>
+                    <CardTitle>Michael Chen</CardTitle>
+                    <CardDescription>Investment Director</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground mb-4">
+                      Former VC partner with deep expertise in tech startups and growth-stage investments across
+                      multiple sectors.
+                    </p>
+                    <div className="flex space-x-4">
+                      <a href="#" className="text-muted-foreground hover:text-primary">
+                        <Linkedin className="h-5 w-5" />
+                        <span className="sr-only">LinkedIn</span>
+                      </a>
+                      <a href="#" className="text-muted-foreground hover:text-primary">
+                        <Github className="h-5 w-5" />
+                        <span className="sr-only">GitHub</span>
+                      </a>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+
+              <motion.div variants={fadeInUp}>
+                <Card className="overflow-hidden">
+                  <div className="aspect-[4/3] relative">
+                    <img
+                      src="/placeholder.svg?height=300&width=400"
+                      alt="Team Member"
+                      className="object-cover w-full h-full"
+                    />
+                  </div>
+                  <CardHeader>
+                    <CardTitle>Priya Sharma</CardTitle>
+                    <CardDescription>Legal & Compliance Head</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground mb-4">
+                      Specialized in financial regulations and compliance with experience across international markets
+                      and jurisdictions.
+                    </p>
+                    <div className="flex space-x-4">
+                      <a href="#" className="text-muted-foreground hover:text-primary">
+                        <Linkedin className="h-5 w-5" />
+                        <span className="sr-only">LinkedIn</span>
+                      </a>
+                      <a href="#" className="text-muted-foreground hover:text-primary">
+                        <Twitter className="h-5 w-5" />
+                        <span className="sr-only">Twitter</span>
+                      </a>
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            </motion.div>
+          </div>
+        </section>
+
         {/* Contact CTA */}
-        <section id="contact" className="py-16 md:py-24 bg-muted/50">
+        <section id="contact" className="py-16 md:py-24">
           <div className="container px-4">
             <motion.div
               initial="hidden"
@@ -791,7 +945,10 @@ export default function Home() {
         </div>
       </main>
 
-      <footer className="border-t py-8 md:py-12">
+      <footer className="border-t py-8 md:py-12 relative overflow-hidden">
+        {/* Embossed Logo Background Effect */}
+        <div className="embossed-logo absolute inset-0 opacity-5 dark:opacity-10"></div>
+
         <div className="container px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             <div className="col-span-2 md:col-span-1">
@@ -892,7 +1049,7 @@ export default function Home() {
                   </a>
                 </li>
                 <li>
-                  <a href="#" className="text-muted-foreground hover:text-foreground">
+                  <a href="#team" className="text-muted-foreground hover:text-foreground">
                     Team
                   </a>
                 </li>

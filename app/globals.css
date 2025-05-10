@@ -70,6 +70,45 @@
   }
 }
 
+/* Embossed Logo Background Effect */
+.embossed-logo {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='none' stroke='%2300b3ff' stroke-width='0.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12h-4l-3 9L9 3l-3 9H2'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 100px 100px;
+  filter: drop-shadow(0px 1px 1px rgba(0, 0, 0, 0.1));
+}
+
+.dark .embossed-logo {
+  filter: drop-shadow(0px 1px 1px rgba(255, 255, 255, 0.05));
+}
+
+/* Gradient Blur Blobs */
+.gradient-blob-1 {
+  position: absolute;
+  top: -100px;
+  left: -100px;
+  width: 500px;
+  height: 500px;
+  border-radius: 100%;
+  background: radial-gradient(circle, rgba(0, 179, 255, 0.15) 0%, rgba(0, 179, 255, 0) 70%);
+  filter: blur(40px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.gradient-blob-2 {
+  position: absolute;
+  bottom: -100px;
+  right: -100px;
+  width: 500px;
+  height: 500px;
+  border-radius: 100%;
+  background: radial-gradient(circle, rgba(0, 179, 255, 0.15) 0%, rgba(0, 179, 255, 0) 70%);
+  filter: blur(40px);
+  z-index: 0;
+  pointer-events: none;
+}
+
 /* Glassmorphism effect */
 .glassmorphism {
   background: rgba(255, 255, 255, 0.05);
@@ -110,4 +149,13 @@
 
 .animate-slide-up {
   animation: slideUp 0.5s ease-out;
+}
+
+/* Responsive adjustments for gradient blobs */
+@media (max-width: 768px) {
+  .gradient-blob-1,
+  .gradient-blob-2 {
+    width: 300px;
+    height: 300px;
+  }
 }

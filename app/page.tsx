@@ -1037,7 +1037,7 @@ export default function Home() {
                       <div className="aspect-[4/3] relative">
                         <Image
                           src="/senior-partner-portrait.png"
-                          alt=" R. Karthik Muthukrishnan - Managing Partner"
+                          alt="R. Karthik Muthukrishnan - Managing Partner"
                           className="object-cover w-full h-full"
                           width={400}
                           height={300}
@@ -1045,7 +1045,7 @@ export default function Home() {
                         />
                       </div>
                       <CardHeader>
-                        <CardTitle> R. Karthik Muthukrishnan</CardTitle>
+                        <CardTitle>R. Karthik Muthukrishnan</CardTitle>
                         <CardDescription>Managing Partner</CardDescription>
                       </CardHeader>
                       <CardContent>
@@ -1081,7 +1081,7 @@ export default function Home() {
                       </div>
                       <CardHeader>
                         <CardTitle>Pramod B. R.</CardTitle>
-                        <CardDescription>Lead – VC/PE Strategy & M&A</CardDescription>
+                        <CardDescription>Lead - VC/PE Strategy & M&A</CardDescription>
                       </CardHeader>
                       <CardContent>
                         <p className="text-sm text-muted-foreground mb-4">

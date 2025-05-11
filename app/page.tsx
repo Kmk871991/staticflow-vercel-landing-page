@@ -21,7 +21,6 @@ import {
   ArrowRight,
   Menu,
   X,
-  Github,
   Linkedin,
   Twitter,
   FileSpreadsheet,
@@ -938,23 +937,25 @@ export default function Home() {
                     <div className="relative aspect-[4/3] md:h-[400px]">
                       <Image
                         src="/executive-founder.png"
-                        alt="John Mitchell - Founder & CEO"
+                        alt=" K. Ramanathan (Ram) - Founder & CEO"
                         className="object-cover rounded-lg"
                         fill
                         priority
                       />
                     </div>
                     <div>
-                      <h3 className="text-2xl font-bold mb-2">John Mitchell</h3>
+                      <h3 className="text-2xl font-bold mb-2"> K. Ramanathan (Ram)</h3>
                       <p className="text-primary font-medium mb-4">Founder & CEO</p>
                       <p className="text-muted-foreground mb-4">
-                        With over 20 years of experience in investment banking and private equity, John founded
-                        StaticFlow with a vision to democratize access to high-quality financial advisory services.
+                        Founder & CEO With over 35 years of financial leadership, Ram brings deep expertise in finance,
+                        accounting, secretarial matters, and fund accounting. A Commerce graduate and MS in Accounting,
+                        he has held senior positions at Sparr Equipments, ICICI Ventures, and WestBridge Capital /
+                        Sequoia Capital India.
                       </p>
                       <p className="text-muted-foreground mb-6">
-                        Prior to StaticFlow, John held leadership positions at Goldman Sachs and BlackRock, where he
-                        advised Fortune 500 companies on strategic financial initiatives and led numerous successful M&A
-                        transactions.
+                        He has built a robust network of 350+ VC/PE funds, family offices, and HNIs, and was
+                        instrumental in setting up a $150Mn SEBI Alternate Investment Fund. Ram currently advises
+                        companies in healthcare, ecommerce, and sportstech sectors.
                       </p>
                       <div className="flex space-x-4">
                         <a href="#" className="text-muted-foreground hover:text-primary">
@@ -977,7 +978,7 @@ export default function Home() {
                       <div className="aspect-[4/3] relative">
                         <Image
                           src="/professional-female-financial-advisor.png"
-                          alt="Sarah Johnson - Managing Partner"
+                          alt="R. Gopalakrishnan - Managing Partner"
                           className="object-cover w-full h-full"
                           width={400}
                           height={300}
@@ -985,13 +986,13 @@ export default function Home() {
                         />
                       </div>
                       <CardHeader>
-                        <CardTitle>Sarah Johnson</CardTitle>
+                        <CardTitle>R. Gopalakrishnan</CardTitle>
                         <CardDescription>Managing Partner</CardDescription>
                       </CardHeader>
                       <CardContent>
                         <p className="text-sm text-muted-foreground mb-4">
-                          15+ years of experience in investment banking and financial consulting with expertise in M&A
-                          and fundraising.
+                          Finance & Compliance A commerce graduate and CA Finalist, Gopal oversees all finance and
+                          compliance functions, bringing precision and regulatory clarity to our operations.
                         </p>
                         <div className="flex space-x-4">
                           <a href="#" className="text-muted-foreground hover:text-primary">
@@ -1010,7 +1011,7 @@ export default function Home() {
                       <div className="aspect-[4/3] relative">
                         <Image
                           src="/senior-partner-portrait.png"
-                          alt="Robert Chang - Senior Partner"
+                          alt=" R. Karthik Muthukrishnan - Managing Partner"
                           className="object-cover w-full h-full"
                           width={400}
                           height={300}
@@ -1018,51 +1019,19 @@ export default function Home() {
                         />
                       </div>
                       <CardHeader>
-                        <CardTitle>Robert Chang</CardTitle>
-                        <CardDescription>Senior Partner</CardDescription>
+                        <CardTitle> R. Karthik Muthukrishnan</CardTitle>
+                        <CardDescription>Managing Partner</CardDescription>
                       </CardHeader>
                       <CardContent>
                         <p className="text-sm text-muted-foreground mb-4">
-                          Former CFO with extensive experience in corporate finance, strategic planning, and operational
-                          efficiency.
+                          Design & IT An accomplished artist and designer with an advanced diploma in animation, Karthik
+                          leads our IT and design initiatives, ensuring impactful presentations and seamless digital
+                          infrastructure.
                         </p>
                         <div className="flex space-x-4">
                           <a href="#" className="text-muted-foreground hover:text-primary">
                             <Linkedin className="h-5 w-5" />
                             <span className="sr-only">LinkedIn</span>
-                          </a>
-                        </div>
-                      </CardContent>
-                    </Card>
-
-                    <Card className="overflow-hidden">
-                      <div className="aspect-[4/3] relative">
-                        <Image
-                          src="/legal-partner-portrait.png"
-                          alt="Lisa Warren - Partner, Legal"
-                          className="object-cover w-full h-full"
-                          width={400}
-                          height={300}
-                          priority
-                        />
-                      </div>
-                      <CardHeader>
-                        <CardTitle>Lisa Warren</CardTitle>
-                        <CardDescription>Partner, Legal</CardDescription>
-                      </CardHeader>
-                      <CardContent>
-                        <p className="text-sm text-muted-foreground mb-4">
-                          Attorney with specialized experience in financial regulations, compliance, and corporate
-                          structuring.
-                        </p>
-                        <div className="flex space-x-4">
-                          <a href="#" className="text-muted-foreground hover:text-primary">
-                            <Linkedin className="h-5 w-5" />
-                            <span className="sr-only">LinkedIn</span>
-                          </a>
-                          <a href="#" className="text-muted-foreground hover:text-primary">
-                            <Twitter className="h-5 w-5" />
-                            <span className="sr-only">Twitter</span>
                           </a>
                         </div>
                       </CardContent>
@@ -1072,12 +1041,12 @@ export default function Home() {
 
                 {/* Investment Team Tab */}
                 <TabsContent value="investment">
-                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                  <div className="grid md:grid-cols-2 gap-8">
                     <Card className="overflow-hidden">
                       <div className="aspect-[4/3] relative">
                         <Image
                           src="/investment-director-portrait.png"
-                          alt="Michael Chen - Investment Director"
+                          alt="Pramod B R - Investment Lead"
                           className="object-cover w-full h-full"
                           width={400}
                           height={300}
@@ -1085,46 +1054,15 @@ export default function Home() {
                         />
                       </div>
                       <CardHeader>
-                        <CardTitle>Michael Chen</CardTitle>
-                        <CardDescription>Investment Director</CardDescription>
+                        <CardTitle>Pramod B. R.</CardTitle>
+                        <CardDescription>Lead – VC/PE Strategy & M&A</CardDescription>
                       </CardHeader>
                       <CardContent>
                         <p className="text-sm text-muted-foreground mb-4">
-                          Former VC partner with deep expertise in tech startups and growth-stage investments across
-                          multiple sectors.
-                        </p>
-                        <div className="flex space-x-4">
-                          <a href="#" className="text-muted-foreground hover:text-primary">
-                            <Linkedin className="h-5 w-5" />
-                            <span className="sr-only">LinkedIn</span>
-                          </a>
-                          <a href="#" className="text-muted-foreground hover:text-primary">
-                            <Github className="h-5 w-5" />
-                            <span className="sr-only">GitHub</span>
-                          </a>
-                        </div>
-                      </CardContent>
-                    </Card>
-
-                    <Card className="overflow-hidden">
-                      <div className="aspect-[4/3] relative">
-                        <Image
-                          src="/investment-analyst-portrait.png"
-                          alt="Jessica Rodriguez - Senior Analyst"
-                          className="object-cover w-full h-full"
-                          width={400}
-                          height={300}
-                          priority
-                        />
-                      </div>
-                      <CardHeader>
-                        <CardTitle>Jessica Rodriguez</CardTitle>
-                        <CardDescription>Senior Analyst</CardDescription>
-                      </CardHeader>
-                      <CardContent>
-                        <p className="text-sm text-muted-foreground mb-4">
-                          Data-driven analyst with expertise in financial modeling, market research, and investment due
-                          diligence.
+                          Pramod leads the VC/PE, strategy consulting, MIS, Investor reporting & FP&A practice in the
+                          firm. He has previously worked with Zolostays as a core part of the investor relations & FP&A
+                          team. Prior to that, he worked in the US with Geodis logistics for 3 years. He holds a
+                          Master's in Mechanical Engineering.
                         </p>
                         <div className="flex space-x-4">
                           <a href="#" className="text-muted-foreground hover:text-primary">
@@ -1138,8 +1076,8 @@ export default function Home() {
                     <Card className="overflow-hidden">
                       <div className="aspect-[4/3] relative">
                         <Image
-                          src="/venture-partner-portrait.png"
-                          alt="David Wu - Venture Partner"
+                          src="/ma-specialist-portrait.png"
+                          alt="Karthik Prabhu - M&A Specialist"
                           className="object-cover w-full h-full"
                           width={400}
                           height={300}
@@ -1147,22 +1085,20 @@ export default function Home() {
                         />
                       </div>
                       <CardHeader>
-                        <CardTitle>David Wu</CardTitle>
-                        <CardDescription>Venture Partner</CardDescription>
+                        <CardTitle>Karthik Prabhu</CardTitle>
+                        <CardDescription>M&A Specialist & CFO Services</CardDescription>
                       </CardHeader>
                       <CardContent>
                         <p className="text-sm text-muted-foreground mb-4">
-                          Experienced entrepreneur and angel investor with a network of connections across the startup
-                          ecosystem.
+                          Karthik Prabhu is a CA, cleared CFA Level 1 & has 3+ years of experience in Corporate &
+                          Personal Finance, and Indirect & Direct Taxes. He has previously worked with BDO India LLP and
+                          Catamaran Ventures LLP. He handles the M&A function at StaticFlow LLP and also assists in the
+                          shared CFO services and PE/VC Analysis.
                         </p>
                         <div className="flex space-x-4">
                           <a href="#" className="text-muted-foreground hover:text-primary">
                             <Linkedin className="h-5 w-5" />
                             <span className="sr-only">LinkedIn</span>
-                          </a>
-                          <a href="#" className="text-muted-foreground hover:text-primary">
-                            <Twitter className="h-5 w-5" />
-                            <span className="sr-only">Twitter</span>
                           </a>
                         </div>
                       </CardContent>
@@ -1172,12 +1108,12 @@ export default function Home() {
 
                 {/* Finance Team Tab */}
                 <TabsContent value="finance">
-                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                  <div className="grid md:grid-cols-2 gap-8">
                     <Card className="overflow-hidden">
                       <div className="aspect-[4/3] relative">
                         <Image
-                          src="/indian-female-legal-compliance-head.png"
-                          alt="Priya Sharma - Finance Director"
+                          src="/fund-accounting-lead-portrait.png"
+                          alt="Sunder Ramdas - Fund Accounting Lead"
                           className="object-cover w-full h-full"
                           width={400}
                           height={300}
@@ -1185,46 +1121,16 @@ export default function Home() {
                         />
                       </div>
                       <CardHeader>
-                        <CardTitle>Priya Sharma</CardTitle>
-                        <CardDescription>Finance Director</CardDescription>
+                        <CardTitle>Sunder Ramdas</CardTitle>
+                        <CardDescription>Head – Fund Accounting & Virtual CFO Services</CardDescription>
                       </CardHeader>
                       <CardContent>
                         <p className="text-sm text-muted-foreground mb-4">
-                          Specialized in financial regulations and compliance with experience across international
-                          markets and jurisdictions.
-                        </p>
-                        <div className="flex space-x-4">
-                          <a href="#" className="text-muted-foreground hover:text-primary">
-                            <Linkedin className="h-5 w-5" />
-                            <span className="sr-only">LinkedIn</span>
-                          </a>
-                          <a href="#" className="text-muted-foreground hover:text-primary">
-                            <Twitter className="h-5 w-5" />
-                            <span className="sr-only">Twitter</span>
-                          </a>
-                        </div>
-                      </CardContent>
-                    </Card>
-
-                    <Card className="overflow-hidden">
-                      <div className="aspect-[4/3] relative">
-                        <Image
-                          src="/accounting-manager-portrait.png"
-                          alt="Thomas Anderson - Accounting Manager"
-                          className="object-cover w-full h-full"
-                          width={400}
-                          height={300}
-                          priority
-                        />
-                      </div>
-                      <CardHeader>
-                        <CardTitle>Thomas Anderson</CardTitle>
-                        <CardDescription>Accounting Manager</CardDescription>
-                      </CardHeader>
-                      <CardContent>
-                        <p className="text-sm text-muted-foreground mb-4">
-                          Certified accountant with expertise in tax planning, financial reporting, and audit
-                          management.
+                          Sunder Ramdas is a graduate in Commerce, holds a Master's degree in Financial Management - MBA
+                          Finance from NMIMS and is also a member of The Institute of Cost Accountants of India (ACMA).
+                          He spearheads the Fund Accounting Division and guides the team in the Virtual CFO Services.
+                          Sunder was a senior member of the Finance team at WestBridge Capital India and Sequoia Capital
+                          India and has over 23 years of experience in the VC Industry.
                         </p>
                         <div className="flex space-x-4">
                           <a href="#" className="text-muted-foreground hover:text-primary">
@@ -1238,8 +1144,8 @@ export default function Home() {
                     <Card className="overflow-hidden">
                       <div className="aspect-[4/3] relative">
                         <Image
-                          src="/financial-analyst-portrait.png"
-                          alt="Sophia Kim - Financial Analyst"
+                          src="/finance-compliance-portrait.png"
+                          alt="K Prajwal - Finance & Compliance"
                           className="object-cover w-full h-full"
                           width={400}
                           height={300}
@@ -1247,21 +1153,18 @@ export default function Home() {
                         />
                       </div>
                       <CardHeader>
-                        <CardTitle>Sophia Kim</CardTitle>
-                        <CardDescription>Financial Analyst</CardDescription>
+                        <CardTitle>K. Prajwal</CardTitle>
+                        <CardDescription>Finance & Compliance Analyst</CardDescription>
                       </CardHeader>
                       <CardContent>
                         <p className="text-sm text-muted-foreground mb-4">
-                          Data-driven analyst specializing in financial modeling, forecasting, and performance metrics.
+                          K Prajwal is a graduate in commerce and is pursuing CA final at the Institute of Chartered
+                          Accountants of India. He oversees the Finance, accounting and compliance for the clients.
                         </p>
                         <div className="flex space-x-4">
                           <a href="#" className="text-muted-foreground hover:text-primary">
                             <Linkedin className="h-5 w-5" />
                             <span className="sr-only">LinkedIn</span>
-                          </a>
-                          <a href="#" className="text-muted-foreground hover:text-primary">
-                            <Github className="h-5 w-5" />
-                            <span className="sr-only">GitHub</span>
                           </a>
                         </div>
                       </CardContent>
@@ -1294,34 +1197,21 @@ export default function Home() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={staggerContainer}
-              className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto"
+              className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto"
             >
               <motion.div variants={fadeInUp}>
                 <Card className="h-full">
                   <CardHeader className="text-center">
-                    <div className="w-24 h-24 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
-                      <UserPlus className="h-12 w-12 text-primary" />
+                    <div className="w-20 h-20 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
+                      <UserPlus className="h-10 w-10 text-primary" />
                     </div>
-                    <CardTitle>Dr. Elizabeth Morgan</CardTitle>
-                    <CardDescription className="font-medium text-primary">
-                      Former Federal Reserve Economist
-                    </CardDescription>
+                    <CardTitle>Kaushik Majumdhar</CardTitle>
+                    <CardDescription className="font-medium text-primary">Legal Advisor</CardDescription>
                   </CardHeader>
                   <CardContent className="text-center">
-                    <p className="text-muted-foreground mb-4">
-                      Brings invaluable insights on monetary policy, economic trends, and financial regulations from her
-                      15 years at the Federal Reserve.
+                    <p className="text-muted-foreground mb-4 text-sm">
+                      Director at Finshore Management Consultants, Ex Group Legal Head - UB
                     </p>
-                    <div className="flex justify-center space-x-4">
-                      <a href="#" className="text-muted-foreground hover:text-primary">
-                        <Linkedin className="h-5 w-5" />
-                        <span className="sr-only">LinkedIn</span>
-                      </a>
-                      <a href="#" className="text-muted-foreground hover:text-primary">
-                        <Twitter className="h-5 w-5" />
-                        <span className="sr-only">Twitter</span>
-                      </a>
-                    </div>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -1329,27 +1219,17 @@ export default function Home() {
               <motion.div variants={fadeInUp}>
                 <Card className="h-full">
                   <CardHeader className="text-center">
-                    <div className="w-24 h-24 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
-                      <UserPlus className="h-12 w-12 text-primary" />
+                    <div className="w-20 h-20 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
+                      <UserPlus className="h-10 w-10 text-primary" />
                     </div>
-                    <CardTitle>Richard Steinberg</CardTitle>
-                    <CardDescription className="font-medium text-primary">Tech Industry Veteran</CardDescription>
+                    <CardTitle>Mahadevan S</CardTitle>
+                    <CardDescription className="font-medium text-primary">Legal Advisor</CardDescription>
                   </CardHeader>
                   <CardContent className="text-center">
-                    <p className="text-muted-foreground mb-4">
-                      Former CEO of multiple successful tech startups with expertise in scaling businesses and
-                      navigating venture capital ecosystems.
+                    <p className="text-muted-foreground mb-4 text-sm">
+                      Formerly Executive VP - Legal & Compliance at Hinduja Global Solutions Ltd, Director (Legal) -
+                      American Express India
                     </p>
-                    <div className="flex justify-center space-x-4">
-                      <a href="#" className="text-muted-foreground hover:text-primary">
-                        <Linkedin className="h-5 w-5" />
-                        <span className="sr-only">LinkedIn</span>
-                      </a>
-                      <a href="#" className="text-muted-foreground hover:text-primary">
-                        <Github className="h-5 w-5" />
-                        <span className="sr-only">GitHub</span>
-                      </a>
-                    </div>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -1357,27 +1237,91 @@ export default function Home() {
               <motion.div variants={fadeInUp}>
                 <Card className="h-full">
                   <CardHeader className="text-center">
-                    <div className="w-24 h-24 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
-                      <UserPlus className="h-12 w-12 text-primary" />
+                    <div className="w-20 h-20 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
+                      <UserPlus className="h-10 w-10 text-primary" />
                     </div>
-                    <CardTitle>Amara Patel</CardTitle>
-                    <CardDescription className="font-medium text-primary">Global Markets Strategist</CardDescription>
+                    <CardTitle>S Kailasam</CardTitle>
+                    <CardDescription className="font-medium text-primary">FEMA & Corporate Advisor</CardDescription>
                   </CardHeader>
                   <CardContent className="text-center">
-                    <p className="text-muted-foreground mb-4">
-                      International finance expert with extensive experience in emerging markets, cross-border
-                      transactions, and global economic trends.
-                    </p>
-                    <div className="flex justify-center space-x-4">
-                      <a href="#" className="text-muted-foreground hover:text-primary">
-                        <Linkedin className="h-5 w-5" />
-                        <span className="sr-only">LinkedIn</span>
-                      </a>
-                      <a href="#" className="text-muted-foreground hover:text-primary">
-                        <Twitter className="h-5 w-5" />
-                        <span className="sr-only">Twitter</span>
-                      </a>
+                    <p className="text-muted-foreground mb-4 text-sm">Proprietor - PMC Services</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+
+              <motion.div variants={fadeInUp}>
+                <Card className="h-full">
+                  <CardHeader className="text-center">
+                    <div className="w-20 h-20 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
+                      <UserPlus className="h-10 w-10 text-primary" />
                     </div>
+                    <CardTitle>Harsha T S</CardTitle>
+                    <CardDescription className="font-medium text-primary">Company Secretary</CardDescription>
+                  </CardHeader>
+                  <CardContent className="text-center">
+                    <p className="text-muted-foreground mb-4 text-sm">Company Secretary in Practice</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+
+              <motion.div variants={fadeInUp}>
+                <Card className="h-full">
+                  <CardHeader className="text-center">
+                    <div className="w-20 h-20 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
+                      <UserPlus className="h-10 w-10 text-primary" />
+                    </div>
+                    <CardTitle>Anagha S Beedu</CardTitle>
+                    <CardDescription className="font-medium text-primary">Legal Consultant</CardDescription>
+                  </CardHeader>
+                  <CardContent className="text-center">
+                    <p className="text-muted-foreground mb-4 text-sm">Consultant - Legal</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+
+              <motion.div variants={fadeInUp}>
+                <Card className="h-full">
+                  <CardHeader className="text-center">
+                    <div className="w-20 h-20 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
+                      <UserPlus className="h-10 w-10 text-primary" />
+                    </div>
+                    <CardTitle>Himanshu Bhattacharjee</CardTitle>
+                    <CardDescription className="font-medium text-primary">Business Advisor</CardDescription>
+                  </CardHeader>
+                  <CardContent className="text-center">
+                    <p className="text-muted-foreground mb-4 text-sm">
+                      Ex-Business Head - Rivigo, Ex Marketing Head - Airtel
+                    </p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+
+              <motion.div variants={fadeInUp}>
+                <Card className="h-full">
+                  <CardHeader className="text-center">
+                    <div className="w-20 h-20 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
+                      <UserPlus className="h-10 w-10 text-primary" />
+                    </div>
+                    <CardTitle>Hormaz Charna</CardTitle>
+                    <CardDescription className="font-medium text-primary">M&A Advisor</CardDescription>
+                  </CardHeader>
+                  <CardContent className="text-center">
+                    <p className="text-muted-foreground mb-4 text-sm">Founder & CEO - Merger Demo</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+
+              <motion.div variants={fadeInUp}>
+                <Card className="h-full">
+                  <CardHeader className="text-center">
+                    <div className="w-20 h-20 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
+                      <UserPlus className="h-10 w-10 text-primary" />
+                    </div>
+                    <CardTitle>R Vijay</CardTitle>
+                    <CardDescription className="font-medium text-primary">M&A Advisor</CardDescription>
+                  </CardHeader>
+                  <CardContent className="text-center">
+                    <p className="text-muted-foreground mb-4 text-sm">M&A Advisory Expert</p>
                   </CardContent>
                 </Card>
               </motion.div>

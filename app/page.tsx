@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { motion, useScroll, useTransform } from "framer-motion"
 import { useTheme } from "next-themes"
 import Link from "next/link"
+import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -15,12 +16,6 @@ import {
   BarChart3,
   PieChart,
   LineChart,
-  Briefcase,
-  FileText,
-  DollarSign,
-  BarChart,
-  Calculator,
-  ClipboardList,
   Shield,
   Users,
   ArrowRight,
@@ -29,8 +24,9 @@ import {
   Github,
   Linkedin,
   Twitter,
+  FileSpreadsheet,
+  Handshake,
 } from "lucide-react"
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 
 export default function Home() {
   const { theme, setTheme } = useTheme()
@@ -68,8 +64,8 @@ export default function Home() {
       {/* Header */}
       <header className="sticky top-0 z-50 w-full border-b backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-16 items-center justify-between">
-          <Link href="#" className="flex items-center gap-2">
-            <TrendingUp className="h-6 w-6 text-primary" />
+          <Link href="/#home" className="flex items-center gap-2">
+            <Image src="/assets/logo.png" alt="StaticFlow Logo" width={32} height={32} className="h-8 w-auto" />
             <span className="text-xl font-bold">StaticFlow</span>
           </Link>
 
@@ -89,7 +85,10 @@ export default function Home() {
             <Link href="#team" className="text-sm font-medium transition-colors hover:text-primary">
               Team
             </Link>
-            <Link href="#contact" className="text-sm font-medium transition-colors hover:text-primary">
+            <Link href="/about" className="text-sm font-medium transition-colors hover:text-primary">
+              About
+            </Link>
+            <Link href="/contact" className="text-sm font-medium transition-colors hover:text-primary">
               Contact
             </Link>
             {mounted && (
@@ -171,7 +170,14 @@ export default function Home() {
                 Team
               </Link>
               <Link
-                href="#contact"
+                href="/about"
+                className="text-sm font-medium transition-colors hover:text-primary"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                About
+              </Link>
+              <Link
+                href="/contact"
                 className="text-sm font-medium transition-colors hover:text-primary"
                 onClick={() => setMobileMenuOpen(false)}
               >
@@ -186,7 +192,7 @@ export default function Home() {
         {/* Hero Section */}
         <section id="home" className="relative overflow-hidden">
           {/* Background Image */}
-          <div className="absolute inset-0 bg-[url('/placeholder.svg?height=1080&width=1920')] bg-cover bg-center opacity-10 dark:opacity-5"></div>
+          <div className="absolute inset-0 bg-[url('/assets/hero-bg.jpg')] bg-cover bg-center opacity-10 dark:opacity-5"></div>
 
           {/* Embossed Logo Background Effect */}
           <div className="embossed-logo absolute inset-0 opacity-5 dark:opacity-10"></div>
@@ -216,12 +222,14 @@ export default function Home() {
                 expertise.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button size="lg" className="group">
-                  Get Started
-                  <ChevronRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                <Button size="lg" className="group" asChild>
+                  <Link href="/contact">
+                    Get Started
+                    <ChevronRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </Link>
                 </Button>
-                <Button size="lg" variant="outline">
-                  Learn More
+                <Button size="lg" variant="outline" asChild>
+                  <Link href="#cfo">Learn More</Link>
                 </Button>
               </div>
             </motion.div>
@@ -265,6 +273,55 @@ export default function Home() {
           </motion.div>
         </section>
 
+        {/* About Us Section */}
+        <section className="py-16 md:py-24">
+          <div className="container px-4">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeInUp}
+              className="text-center mb-12"
+            >
+              <h2 className="text-3xl font-bold mb-4">About StaticFlow</h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                We are a team of financial experts dedicated to helping businesses navigate complex financial landscapes
+                and achieve sustainable growth.
+              </p>
+            </motion.div>
+
+            <div className="grid md:grid-cols-2 gap-12 items-center">
+              <motion.div
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeInUp}
+                className="relative h-[400px] rounded-lg overflow-hidden"
+              >
+                <Image src="/assets/about-image.jpg" alt="StaticFlow team" fill className="object-cover" priority />
+              </motion.div>
+              <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
+                <h3 className="text-2xl font-bold mb-4">Our Story</h3>
+                <p className="text-muted-foreground mb-4">
+                  Founded in 2015, StaticFlow began with a simple mission: to provide businesses with the financial
+                  expertise they need to thrive in an increasingly complex economic environment.
+                </p>
+                <p className="text-muted-foreground mb-6">
+                  Our founders, with over 30 years of combined experience in investment banking, private equity, and
+                  corporate finance, recognized that many businesses struggle to access high-quality financial advisory
+                  services without the prohibitive costs of full-time executives or large consulting firms.
+                </p>
+                <Button asChild className="group">
+                  <Link href="/about">
+                    Read More
+                    <ChevronRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                </Button>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
         {/* Fundraising Services */}
         <section id="services" className="py-16 md:py-24">
           <div className="container px-4">
@@ -275,9 +332,9 @@ export default function Home() {
               variants={fadeInUp}
               className="text-center mb-12"
             >
-              <h2 className="text-3xl font-bold mb-4">Fundraising Services</h2>
+              <h2 className="text-3xl font-bold mb-4">Our Services</h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                Comprehensive solutions to help you secure the capital needed for your next stage of growth
+                Comprehensive financial solutions tailored to your business needs
               </p>
             </motion.div>
 
@@ -286,22 +343,33 @@ export default function Home() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={staggerContainer}
-              className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+              className="grid md:grid-cols-3 gap-6"
             >
               <motion.div variants={fadeInUp}>
                 <Card className="h-full transition-all hover:shadow-md">
                   <CardHeader>
                     <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                      <BarChart className="h-6 w-6 text-primary" />
+                      <TrendingUp className="h-6 w-6 text-primary" />
                     </div>
-                    <CardTitle>Fundraising Structuring</CardTitle>
-                    <CardDescription>Gap analysis and strategic planning</CardDescription>
+                    <CardTitle>Fundraising Services</CardTitle>
+                    <CardDescription>Connecting startups with our network of 400 investors</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-sm text-muted-foreground">
-                      We analyze your business model and financial needs to create the optimal fundraising strategy
-                      tailored to your growth stage.
-                    </p>
+                    <p className="text-sm text-muted-foreground">We are with you from pitch deck to payout:</p>
+                    <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
+                      <li className="flex items-start gap-2">
+                        <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
+                        <span>Fundraising structuring and gap analysis</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
+                        <span>Equity and convertible notes from seed to pre-IPO</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
+                        <span>Debt fundraising</span>
+                      </li>
+                    </ul>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -310,16 +378,29 @@ export default function Home() {
                 <Card className="h-full transition-all hover:shadow-md">
                   <CardHeader>
                     <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                      <DollarSign className="h-6 w-6 text-primary" />
+                      <BarChart3 className="h-6 w-6 text-primary" />
                     </div>
-                    <CardTitle>Equity & Convertible Notes</CardTitle>
-                    <CardDescription>From seed to pre-IPO</CardDescription>
+                    <CardTitle>Virtual CFO Services</CardTitle>
+                    <CardDescription>Comprehensive financial management solutions</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <p className="text-sm text-muted-foreground">
-                      Expert guidance on equity financing and convertible instruments to secure funding at every stage
-                      of your company's development.
+                      Expert financial guidance without the cost of a full-time executive:
                     </p>
+                    <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
+                      <li className="flex items-start gap-2">
+                        <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
+                        <span>Accounting, tax & regulatory compliance</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
+                        <span>Financial planning & analysis</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
+                        <span>MIS reporting & performance tracking</span>
+                      </li>
+                    </ul>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -328,70 +409,29 @@ export default function Home() {
                 <Card className="h-full transition-all hover:shadow-md">
                   <CardHeader>
                     <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                      <Briefcase className="h-6 w-6 text-primary" />
+                      <LineChart className="h-6 w-6 text-primary" />
                     </div>
-                    <CardTitle>Debt Fundraising</CardTitle>
-                    <CardDescription>Alternative financing solutions</CardDescription>
+                    <CardTitle>Strategic Budgeting</CardTitle>
+                    <CardDescription>Data-driven financial planning and forecasting</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <p className="text-sm text-muted-foreground">
-                      Strategic debt solutions to complement your equity funding and optimize your capital structure for
-                      sustainable growth.
+                      Align your financial resources with your business objectives:
                     </p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-
-              <motion.div variants={fadeInUp}>
-                <Card className="h-full transition-all hover:shadow-md">
-                  <CardHeader>
-                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                      <FileText className="h-6 w-6 text-primary" />
-                    </div>
-                    <CardTitle>Pitch Deck & Business Plan</CardTitle>
-                    <CardDescription>Compelling presentation materials</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground">
-                      Development of persuasive pitch decks and comprehensive business plans that effectively
-                      communicate your value proposition to investors.
-                    </p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-
-              <motion.div variants={fadeInUp}>
-                <Card className="h-full transition-all hover:shadow-md">
-                  <CardHeader>
-                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                      <Calculator className="h-6 w-6 text-primary" />
-                    </div>
-                    <CardTitle>Valuation Benchmarking</CardTitle>
-                    <CardDescription>Due diligence support</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground">
-                      Data-driven valuation analysis and comprehensive due diligence support to maximize your company's
-                      value and facilitate successful transactions.
-                    </p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-
-              <motion.div variants={fadeInUp}>
-                <Card className="h-full transition-all hover:shadow-md">
-                  <CardHeader>
-                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                      <ClipboardList className="h-6 w-6 text-primary" />
-                    </div>
-                    <CardTitle>Transaction Closure</CardTitle>
-                    <CardDescription>End-to-end support</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground">
-                      Expert guidance throughout the entire fundraising process, from initial outreach to final
-                      negotiations and deal closure.
-                    </p>
+                    <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
+                      <li className="flex items-start gap-2">
+                        <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
+                        <span>Annual and multi-year budget development</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
+                        <span>Cash flow forecasting and management</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
+                        <span>Scenario planning and sensitivity analysis</span>
+                      </li>
+                    </ul>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -400,7 +440,7 @@ export default function Home() {
         </section>
 
         {/* Virtual CFO Services */}
-        <section id="cfo" className="py-16 md:py-24 bg-muted/50">
+        <section id="cfo" className="py-16 md:py-24">
           <div className="container px-4">
             <motion.div
               initial="hidden"
@@ -417,12 +457,19 @@ export default function Home() {
 
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
               <Tabs defaultValue="accounting" className="max-w-4xl mx-auto">
-                <TabsList className="grid grid-cols-2 md:grid-cols-4 mb-8">
-                  <TabsTrigger value="accounting">Accounting & Tax</TabsTrigger>
-                  <TabsTrigger value="planning">Financial Planning</TabsTrigger>
-                  <TabsTrigger value="reporting">MIS Reporting</TabsTrigger>
-                  <TabsTrigger value="compliance">Audit & Compliance</TabsTrigger>
-                </TabsList>
+                <div className="flex flex-col gap-4 mb-8">
+                  <TabsList className="grid grid-cols-2 md:grid-cols-4">
+                    <TabsTrigger value="accounting">Accounting & Tax</TabsTrigger>
+                    <TabsTrigger value="planning">Financial Planning</TabsTrigger>
+                    <TabsTrigger value="reporting">MIS Reporting</TabsTrigger>
+                    <TabsTrigger value="compliance">Audit & Compliance</TabsTrigger>
+                  </TabsList>
+                  <TabsList className="grid grid-cols-3">
+                    <TabsTrigger value="fund">Fund/AIF Setup</TabsTrigger>
+                    <TabsTrigger value="ma">M&A</TabsTrigger>
+                    <TabsTrigger value="trust">Private Trust</TabsTrigger>
+                  </TabsList>
+                </div>
 
                 <TabsContent value="accounting" className="p-6 bg-background rounded-lg border">
                   <div className="grid md:grid-cols-2 gap-8">
@@ -446,6 +493,14 @@ export default function Home() {
                           <span>Statutory and regulatory filings</span>
                         </li>
                       </ul>
+                      <div className="mt-6">
+                        <Button asChild>
+                          <Link href="/services/accounting-tax">
+                            Learn More
+                            <ArrowRight className="ml-2 h-4 w-4" />
+                          </Link>
+                        </Button>
+                      </div>
                     </div>
                     <div className="flex items-center justify-center">
                       <div className="w-full max-w-sm aspect-square bg-primary/10 rounded-full flex items-center justify-center">
@@ -477,6 +532,14 @@ export default function Home() {
                           <span>Cash flow optimization strategies</span>
                         </li>
                       </ul>
+                      <div className="mt-6">
+                        <Button asChild>
+                          <Link href="/services/financial-planning">
+                            Learn More
+                            <ArrowRight className="ml-2 h-4 w-4" />
+                          </Link>
+                        </Button>
+                      </div>
                     </div>
                     <div className="flex items-center justify-center">
                       <div className="w-full max-w-sm aspect-square bg-primary/10 rounded-full flex items-center justify-center">
@@ -508,6 +571,14 @@ export default function Home() {
                           <span>Performance analysis and reporting</span>
                         </li>
                       </ul>
+                      <div className="mt-6">
+                        <Button asChild>
+                          <Link href="/services/mis-reporting">
+                            Learn More
+                            <ArrowRight className="ml-2 h-4 w-4" />
+                          </Link>
+                        </Button>
+                      </div>
                     </div>
                     <div className="flex items-center justify-center">
                       <div className="w-full max-w-sm aspect-square bg-primary/10 rounded-full flex items-center justify-center">
@@ -539,6 +610,14 @@ export default function Home() {
                           <span>Risk assessment and management</span>
                         </li>
                       </ul>
+                      <div className="mt-6">
+                        <Button asChild>
+                          <Link href="/services/audit-compliance">
+                            Learn More
+                            <ArrowRight className="ml-2 h-4 w-4" />
+                          </Link>
+                        </Button>
+                      </div>
                     </div>
                     <div className="flex items-center justify-center">
                       <div className="w-full max-w-sm aspect-square bg-primary/10 rounded-full flex items-center justify-center">
@@ -547,23 +626,14 @@ export default function Home() {
                     </div>
                   </div>
                 </TabsContent>
-              </Tabs>
-            </motion.div>
 
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="mt-16"
-            >
-              <div className="max-w-4xl mx-auto">
-                <Accordion type="single" collapsible className="w-full">
-                  <AccordionItem value="item-1">
-                    <AccordionTrigger>Fund/AIF Setup, Administration & Accounting</AccordionTrigger>
-                    <AccordionContent>
+                <TabsContent value="fund" className="p-6 bg-background rounded-lg border">
+                  <div className="grid md:grid-cols-2 gap-8">
+                    <div>
+                      <h3 className="text-xl font-semibold mb-4">Fund/AIF Setup, Administration & Accounting</h3>
                       <p className="text-muted-foreground mb-4">
-                        Comprehensive services for setting up and managing Alternative Investment Funds, including:
+                        Comprehensive services for setting up and managing Alternative Investment Funds, including
+                        regulatory compliance and investor relations.
                       </p>
                       <ul className="space-y-2">
                         <li className="flex items-start gap-2">
@@ -579,13 +649,22 @@ export default function Home() {
                           <span>Investor relations and communication</span>
                         </li>
                       </ul>
-                    </AccordionContent>
-                  </AccordionItem>
-                  <AccordionItem value="item-2">
-                    <AccordionTrigger>Mergers & Acquisitions</AccordionTrigger>
-                    <AccordionContent>
+                    </div>
+                    <div className="flex items-center justify-center">
+                      <div className="w-full max-w-sm aspect-square bg-primary/10 rounded-full flex items-center justify-center">
+                        <FileSpreadsheet className="h-24 w-24 text-primary" />
+                      </div>
+                    </div>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="ma" className="p-6 bg-background rounded-lg border">
+                  <div className="grid md:grid-cols-2 gap-8">
+                    <div>
+                      <h3 className="text-xl font-semibold mb-4">Mergers & Acquisitions</h3>
                       <p className="text-muted-foreground mb-4">
-                        End-to-end M&A advisory services to guide you through complex transactions:
+                        End-to-end M&A advisory services to guide you through complex transactions from planning to
+                        execution.
                       </p>
                       <ul className="space-y-2">
                         <li className="flex items-start gap-2">
@@ -601,13 +680,22 @@ export default function Home() {
                           <span>Transaction structuring and negotiation support</span>
                         </li>
                       </ul>
-                    </AccordionContent>
-                  </AccordionItem>
-                  <AccordionItem value="item-3">
-                    <AccordionTrigger>Structuring and Management of Private Trust</AccordionTrigger>
-                    <AccordionContent>
+                    </div>
+                    <div className="flex items-center justify-center">
+                      <div className="w-full max-w-sm aspect-square bg-primary/10 rounded-full flex items-center justify-center">
+                        <Handshake className="h-24 w-24 text-primary" />
+                      </div>
+                    </div>
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="trust" className="p-6 bg-background rounded-lg border">
+                  <div className="grid md:grid-cols-2 gap-8">
+                    <div>
+                      <h3 className="text-xl font-semibold mb-4">Structuring and Management of Private Trust</h3>
                       <p className="text-muted-foreground mb-4">
-                        Specialized services for the establishment and management of private trusts:
+                        Specialized services for the establishment and management of private trusts for wealth
+                        preservation and succession planning.
                       </p>
                       <ul className="space-y-2">
                         <li className="flex items-start gap-2">
@@ -623,16 +711,21 @@ export default function Home() {
                           <span>Succession planning and governance</span>
                         </li>
                       </ul>
-                    </AccordionContent>
-                  </AccordionItem>
-                </Accordion>
-              </div>
+                    </div>
+                    <div className="flex items-center justify-center">
+                      <div className="w-full max-w-sm aspect-square bg-primary/10 rounded-full flex items-center justify-center">
+                        <Shield className="h-24 w-24 text-primary" />
+                      </div>
+                    </div>
+                  </div>
+                </TabsContent>
+              </Tabs>
             </motion.div>
           </div>
         </section>
 
         {/* Value-Added Services */}
-        <section id="value" className="py-16 md:py-24">
+        <section id="value" className="py-16 md:py-24 bg-muted/50">
           <div className="container px-4">
             <motion.div
               initial="hidden"
@@ -676,9 +769,11 @@ export default function Home() {
                     <span>Intellectual property protection strategies</span>
                   </li>
                 </ul>
-                <Button variant="ghost" className="mt-6 group">
-                  Learn More
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                <Button asChild variant="ghost" className="mt-6 group">
+                  <Link href="/services/legal-compliance">
+                    Learn More
+                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </Link>
                 </Button>
               </motion.div>
 
@@ -710,9 +805,11 @@ export default function Home() {
                     <span>Strategic partnership opportunities</span>
                   </li>
                 </ul>
-                <Button variant="ghost" className="mt-6 group">
-                  Learn More
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                <Button asChild variant="ghost" className="mt-6 group">
+                  <Link href="/services/professional-network">
+                    Learn More
+                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </Link>
                 </Button>
               </motion.div>
             </div>
@@ -720,7 +817,7 @@ export default function Home() {
         </section>
 
         {/* Team Section */}
-        <section id="team" className="py-16 md:py-24 bg-muted/50 relative overflow-hidden">
+        <section id="team" className="py-16 md:py-24 relative overflow-hidden">
           {/* Embossed Logo Background Effect */}
           <div className="embossed-logo absolute inset-0 opacity-5 dark:opacity-10"></div>
 
@@ -748,10 +845,12 @@ export default function Home() {
               <motion.div variants={fadeInUp}>
                 <Card className="overflow-hidden">
                   <div className="aspect-[4/3] relative">
-                    <img
-                      src="/placeholder.svg?height=300&width=400"
+                    <Image
+                      src="/assets/team-1.jpg"
                       alt="Team Member"
                       className="object-cover w-full h-full"
+                      width={400}
+                      height={300}
                     />
                   </div>
                   <CardHeader>
@@ -780,10 +879,12 @@ export default function Home() {
               <motion.div variants={fadeInUp}>
                 <Card className="overflow-hidden">
                   <div className="aspect-[4/3] relative">
-                    <img
-                      src="/placeholder.svg?height=300&width=400"
+                    <Image
+                      src="/assets/team-2.jpg"
                       alt="Team Member"
                       className="object-cover w-full h-full"
+                      width={400}
+                      height={300}
                     />
                   </div>
                   <CardHeader>
@@ -812,10 +913,12 @@ export default function Home() {
               <motion.div variants={fadeInUp}>
                 <Card className="overflow-hidden">
                   <div className="aspect-[4/3] relative">
-                    <img
-                      src="/placeholder.svg?height=300&width=400"
+                    <Image
+                      src="/assets/team-3.jpg"
                       alt="Team Member"
                       className="object-cover w-full h-full"
+                      width={400}
+                      height={300}
                     />
                   </div>
                   <CardHeader>
@@ -845,7 +948,7 @@ export default function Home() {
         </section>
 
         {/* Contact CTA */}
-        <section id="contact" className="py-16 md:py-24">
+        <section id="contact" className="py-16 md:py-24 bg-muted/50">
           <div className="container px-4">
             <motion.div
               initial="hidden"
@@ -861,7 +964,7 @@ export default function Home() {
                   achieve your financial goals.
                 </p>
               </div>
-              <div className="grid md:grid-cols-2 gap-6">
+              <form action="/api/contact" method="POST" className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-4">
                   <div className="space-y-2">
                     <label htmlFor="name" className="text-sm font-medium">
@@ -869,6 +972,7 @@ export default function Home() {
                     </label>
                     <input
                       id="name"
+                      name="name"
                       className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                       placeholder="Enter your name"
                     />
@@ -879,6 +983,7 @@ export default function Home() {
                     </label>
                     <input
                       id="email"
+                      name="email"
                       type="email"
                       className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                       placeholder="Enter your email"
@@ -892,12 +997,14 @@ export default function Home() {
                     </label>
                     <select
                       id="service"
+                      name="service"
                       className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       <option value="">Select a service</option>
                       <option value="fundraising">Fundraising Services</option>
                       <option value="cfo">Virtual CFO Services</option>
                       <option value="ma">Mergers & Acquisitions</option>
+                      <option value="aif">AIF Fund Administration</option>
                       <option value="trust">Private Trust Management</option>
                       <option value="other">Other Services</option>
                     </select>
@@ -908,39 +1015,42 @@ export default function Home() {
                     </label>
                     <textarea
                       id="message"
+                      name="message"
                       className="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                       placeholder="Briefly describe your needs"
                     />
                   </div>
                 </div>
-              </div>
-              <div className="mt-6 text-center">
-                <Button size="lg" className="w-full md:w-auto">
-                  Schedule Consultation
-                </Button>
-              </div>
+                <div className="md:col-span-2 text-center">
+                  <Button asChild size="lg" className="w-full md:w-auto">
+                    <Link href="/contact">Schedule Consultation</Link>
+                  </Button>
+                </div>
+              </form>
             </motion.div>
           </div>
         </section>
 
         {/* Floating Contact Button */}
         <div className="fixed bottom-6 right-6 z-50">
-          <Button size="lg" className="rounded-full shadow-lg h-14 w-14 p-0">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="h-6 w-6"
-            >
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-            </svg>
-            <span className="sr-only">Contact Us</span>
+          <Button asChild size="lg" className="rounded-full shadow-lg h-14 w-14 p-0">
+            <Link href="/contact">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-6 w-6"
+              >
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span className="sr-only">Contact Us</span>
+            </Link>
           </Button>
         </div>
       </main>
@@ -953,7 +1063,7 @@ export default function Home() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             <div className="col-span-2 md:col-span-1">
               <div className="flex items-center gap-2 mb-4">
-                <TrendingUp className="h-6 w-6 text-primary" />
+                <Image src="/assets/logo.png" alt="StaticFlow Logo" width={24} height={24} className="h-6 w-auto" />
                 <span className="text-xl font-bold">StaticFlow</span>
               </div>
               <p className="text-sm text-muted-foreground mb-4">
@@ -1044,7 +1154,7 @@ export default function Home() {
               <h3 className="font-medium mb-4">Company</h3>
               <ul className="space-y-2 text-sm">
                 <li>
-                  <a href="#" className="text-muted-foreground hover:text-foreground">
+                  <a href="/about" className="text-muted-foreground hover:text-foreground">
                     About Us
                   </a>
                 </li>
@@ -1059,7 +1169,7 @@ export default function Home() {
                   </a>
                 </li>
                 <li>
-                  <a href="#contact" className="text-muted-foreground hover:text-foreground">
+                  <a href="/contact" className="text-muted-foreground hover:text-foreground">
                     Contact
                   </a>
                 </li>

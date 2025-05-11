@@ -453,13 +453,16 @@ export default function Home() {
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
               <Tabs defaultValue="accounting" className="max-w-4xl mx-auto" key="cfo-tabs">
                 <div className="flex flex-col gap-4 mb-8">
-                  <TabsList className="grid grid-cols-2 md:grid-cols-4">
+                  {/* Updated to 3 rows for better mobile display */}
+                  <TabsList className="grid grid-cols-2 md:grid-cols-2">
                     <TabsTrigger value="accounting">Accounting & Tax</TabsTrigger>
                     <TabsTrigger value="planning">Financial Planning</TabsTrigger>
+                  </TabsList>
+                  <TabsList className="grid grid-cols-2 md:grid-cols-2">
                     <TabsTrigger value="reporting">MIS Reporting</TabsTrigger>
                     <TabsTrigger value="compliance">Audit & Compliance</TabsTrigger>
                   </TabsList>
-                  <TabsList className="grid grid-cols-3">
+                  <TabsList className="grid grid-cols-3 md:grid-cols-3">
                     <TabsTrigger value="fund">Fund/AIF Setup</TabsTrigger>
                     <TabsTrigger value="ma">M&A</TabsTrigger>
                     <TabsTrigger value="trust">Private Trust</TabsTrigger>

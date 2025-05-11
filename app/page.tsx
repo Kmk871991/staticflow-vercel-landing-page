@@ -65,6 +65,16 @@ export default function Home() {
     },
   }
 
+  // Ensure tabs are properly hydrated
+  useEffect(() => {
+    // Force a re-render after mount to ensure tabs are properly hydrated
+    const timer = setTimeout(() => {
+      setMounted(true)
+    }, 100)
+
+    return () => clearTimeout(timer)
+  }, [])
+
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
@@ -911,7 +921,7 @@ export default function Home() {
               variants={fadeInUp}
               className="max-w-5xl mx-auto"
             >
-              <Tabs defaultValue="founder" className="w-full">
+              <Tabs defaultValue="founder" className="w-full" key="team-tabs">
                 <TabsList className="grid grid-cols-2 md:grid-cols-4 mb-8 w-full">
                   <TabsTrigger value="founder">
                     <User className="h-4 w-4 mr-2" />
@@ -973,7 +983,7 @@ export default function Home() {
 
                 {/* Partners Tab */}
                 <TabsContent value="partners">
-                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                  <div className="grid md:grid-cols-2 gap-8">
                     <Card className="overflow-hidden">
                       <div className="aspect-[4/3] relative">
                         <Image

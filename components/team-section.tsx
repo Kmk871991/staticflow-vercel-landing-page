@@ -4,7 +4,6 @@ import { useEffect, useState } from "react"
 import Image from "next/image"
 import { motion } from "framer-motion"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Linkedin, Twitter } from "lucide-react"
 
 // Define team member types
 type TeamMember = {
@@ -13,13 +12,9 @@ type TeamMember = {
   description: string
   image: string
   featured?: boolean
-  socialLinks?: {
-    linkedin?: string
-    twitter?: string
-  }
 }
 
-// Combined team data
+// Combined team data - removed socialLinks property
 const teamMembers: TeamMember[] = [
   // Featured members (first row)
   {
@@ -29,10 +24,6 @@ const teamMembers: TeamMember[] = [
       "With over 35 years of financial leadership, Ram brings deep expertise in finance, accounting, secretarial matters, and fund accounting. A Commerce graduate and MS in Accounting, he has held senior positions at Sparr Equipments, ICICI Ventures, and WestBridge Capital / Sequoia Capital India.",
     image: "/team/leadership/ram.png",
     featured: true,
-    socialLinks: {
-      linkedin: "#",
-      twitter: "#",
-    },
   },
   {
     name: "R. Gopalakrishnan",
@@ -41,10 +32,6 @@ const teamMembers: TeamMember[] = [
       "Finance & Compliance A commerce graduate and CA Finalist, Gopal oversees all finance and compliance functions, bringing precision and regulatory clarity to our operations.",
     image: "/team/leadership/gopal.png",
     featured: true,
-    socialLinks: {
-      linkedin: "#",
-      twitter: "#",
-    },
   },
   {
     name: "R. Karthik Muthukrishnan",
@@ -53,9 +40,6 @@ const teamMembers: TeamMember[] = [
       "Design & IT An accomplished artist and designer with an advanced diploma in animation, Karthik leads our IT and design initiatives, ensuring impactful presentations and seamless digital infrastructure.",
     image: "/team/leadership/karthik.png",
     featured: true,
-    socialLinks: {
-      linkedin: "#",
-    },
   },
   // Second row members
   {
@@ -64,9 +48,6 @@ const teamMembers: TeamMember[] = [
     description:
       "Pramod leads the VC/PE, strategy consulting, MIS, Investor reporting & FP&A practice in the firm. He has previously worked with Zolostays as a core part of the investor relations & FP&A team.",
     image: "/team/members/pramod.png",
-    socialLinks: {
-      linkedin: "#",
-    },
   },
   {
     name: "Karthik Prabhu",
@@ -74,9 +55,6 @@ const teamMembers: TeamMember[] = [
     description:
       "Karthik Prabhu is a CA, cleared CFA Level 1 & has 3+ years of experience in Corporate & Personal Finance, and Indirect & Direct Taxes. He has previously worked with BDO India LLP and Catamaran Ventures LLP.",
     image: "/team/members/karthik-p.png",
-    socialLinks: {
-      linkedin: "#",
-    },
   },
   {
     name: "Sunder Ramdas",
@@ -84,9 +62,6 @@ const teamMembers: TeamMember[] = [
     description:
       "Sunder Ramdas is a graduate in Commerce, holds a Master's degree in Financial Management - MBA Finance from NMIMS and is also a member of The Institute of Cost Accountants of India (ACMA).",
     image: "/team/members/sunder.png",
-    socialLinks: {
-      linkedin: "#",
-    },
   },
   {
     name: "K. Prajwal",
@@ -94,9 +69,6 @@ const teamMembers: TeamMember[] = [
     description:
       "K Prajwal is a graduate in commerce and is pursuing CA final at the Institute of Chartered Accountants of India. He oversees the Finance, accounting and compliance for the clients.",
     image: "/team/members/prajwal.png",
-    socialLinks: {
-      linkedin: "#",
-    },
   },
 ]
 
@@ -200,21 +172,7 @@ export default function TeamSection() {
                     <CardDescription>{member.title}</CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-sm text-muted-foreground mb-4">{member.description}</p>
-                    <div className="flex space-x-4">
-                      {member.socialLinks?.linkedin && (
-                        <a href={member.socialLinks.linkedin} className="text-muted-foreground hover:text-primary">
-                          <Linkedin className="h-5 w-5" />
-                          <span className="sr-only">LinkedIn</span>
-                        </a>
-                      )}
-                      {member.socialLinks?.twitter && (
-                        <a href={member.socialLinks.twitter} className="text-muted-foreground hover:text-primary">
-                          <Twitter className="h-5 w-5" />
-                          <span className="sr-only">Twitter</span>
-                        </a>
-                      )}
-                    </div>
+                    <p className="text-sm text-muted-foreground">{member.description}</p>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -244,21 +202,7 @@ export default function TeamSection() {
                     <CardDescription className="text-sm">{member.title}</CardDescription>
                   </CardHeader>
                   <CardContent className="p-4 pt-0">
-                    <p className="text-xs text-muted-foreground mb-3 line-clamp-3">{member.description}</p>
-                    <div className="flex space-x-3">
-                      {member.socialLinks?.linkedin && (
-                        <a href={member.socialLinks.linkedin} className="text-muted-foreground hover:text-primary">
-                          <Linkedin className="h-4 w-4" />
-                          <span className="sr-only">LinkedIn</span>
-                        </a>
-                      )}
-                      {member.socialLinks?.twitter && (
-                        <a href={member.socialLinks.twitter} className="text-muted-foreground hover:text-primary">
-                          <Twitter className="h-4 w-4" />
-                          <span className="sr-only">Twitter</span>
-                        </a>
-                      )}
-                    </div>
+                    <p className="text-xs text-muted-foreground line-clamp-3">{member.description}</p>
                   </CardContent>
                 </Card>
               </motion.div>

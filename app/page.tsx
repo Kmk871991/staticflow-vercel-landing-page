@@ -62,8 +62,8 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="sticky top-0 z-50 w-full border-b backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      {/* Header with light blue-gray background */}
+      <header className="sticky top-0 z-50 w-full border-b backdrop-blur supports-[backdrop-filter]:bg-[#e6f5ff]/80 dark:supports-[backdrop-filter]:bg-[#0a1a24]/80">
         <div className="container flex h-16 items-center justify-between">
           <Logo />
 
@@ -129,7 +129,7 @@ export default function Home() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t"
+            className="md:hidden border-t bg-[#e6f5ff]/90 dark:bg-[#0a1a24]/90"
           >
             <div className="container py-4 flex flex-col space-y-4">
               <Link
@@ -187,6 +187,8 @@ export default function Home() {
       </header>
 
       <main>
+        {/* Rest of the content remains the same until Virtual CFO section */}
+
         {/* Hero Section - Background image removed */}
         <section id="home" className="relative overflow-hidden">
           {/* Embossed Logo Background Effect */}
@@ -434,7 +436,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Virtual CFO Services */}
+        {/* Virtual CFO Services - Updated to match the image with better mobile spacing */}
         <section id="cfo" className="py-16 md:py-24">
           <div className="container px-4">
             <motion.div
@@ -453,19 +455,33 @@ export default function Home() {
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
               <Tabs defaultValue="accounting" className="max-w-4xl mx-auto" key="cfo-tabs">
                 <div className="flex flex-col gap-4 mb-8">
-                  {/* Updated to 3 rows for better mobile display */}
-                  <TabsList className="grid grid-cols-2 md:grid-cols-2">
-                    <TabsTrigger value="accounting">Accounting & Tax</TabsTrigger>
-                    <TabsTrigger value="planning">Financial Planning</TabsTrigger>
+                  {/* Updated to match the image with better spacing */}
+                  <TabsList className="grid grid-cols-2 md:grid-cols-2 gap-1">
+                    <TabsTrigger value="accounting" className="py-3 bg-[#f0f4f8] dark:bg-[#1a2a36]">
+                      Accounting & Tax
+                    </TabsTrigger>
+                    <TabsTrigger value="planning" className="py-3 bg-[#f0f4f8] dark:bg-[#1a2a36]">
+                      Financial Planning
+                    </TabsTrigger>
                   </TabsList>
-                  <TabsList className="grid grid-cols-2 md:grid-cols-2">
-                    <TabsTrigger value="reporting">MIS Reporting</TabsTrigger>
-                    <TabsTrigger value="compliance">Audit & Compliance</TabsTrigger>
+                  <TabsList className="grid grid-cols-2 md:grid-cols-2 gap-1">
+                    <TabsTrigger value="reporting" className="py-3 bg-[#f0f4f8] dark:bg-[#1a2a36]">
+                      MIS Reporting
+                    </TabsTrigger>
+                    <TabsTrigger value="compliance" className="py-3 bg-[#f0f4f8] dark:bg-[#1a2a36]">
+                      Audit & Compliance
+                    </TabsTrigger>
                   </TabsList>
-                  <TabsList className="grid grid-cols-3 md:grid-cols-3">
-                    <TabsTrigger value="fund">Fund/AIF Setup</TabsTrigger>
-                    <TabsTrigger value="ma">M&A</TabsTrigger>
-                    <TabsTrigger value="trust">Private Trust</TabsTrigger>
+                  <TabsList className="grid grid-cols-3 md:grid-cols-3 gap-1">
+                    <TabsTrigger value="fund" className="py-3 bg-[#f0f4f8] dark:bg-[#1a2a36]">
+                      Fund/AIF Setup
+                    </TabsTrigger>
+                    <TabsTrigger value="ma" className="py-3 bg-[#f0f4f8] dark:bg-[#1a2a36]">
+                      M&A
+                    </TabsTrigger>
+                    <TabsTrigger value="trust" className="py-3 bg-[#f0f4f8] dark:bg-[#1a2a36]">
+                      Private Trust
+                    </TabsTrigger>
                   </TabsList>
                 </div>
 
@@ -508,6 +524,7 @@ export default function Home() {
                   </div>
                 </TabsContent>
 
+                {/* Other tab contents remain the same */}
                 <TabsContent value="planning" className="p-6 bg-background rounded-lg border">
                   <div className="grid md:grid-cols-2 gap-8">
                     <div>
@@ -1161,7 +1178,12 @@ export default function Home() {
                 Comprehensive financial solutions for businesses at every stage of growth.
               </p>
               <div className="flex space-x-4">
-                <a href="#" className="text-muted-foreground hover:text-foreground">
+                <a
+                  href="https://facebook.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted-foreground hover:text-foreground"
+                >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="24"
@@ -1178,7 +1200,12 @@ export default function Home() {
                   </svg>
                   <span className="sr-only">Facebook</span>
                 </a>
-                <a href="#" className="text-muted-foreground hover:text-foreground">
+                <a
+                  href="https://twitter.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted-foreground hover:text-foreground"
+                >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="24"
@@ -1195,7 +1222,12 @@ export default function Home() {
                   </svg>
                   <span className="sr-only">Twitter</span>
                 </a>
-                <a href="#" className="text-muted-foreground hover:text-foreground">
+                <a
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted-foreground hover:text-foreground"
+                >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="24"
@@ -1220,24 +1252,24 @@ export default function Home() {
               <h3 className="font-medium mb-4">Services</h3>
               <ul className="space-y-2 text-sm">
                 <li>
-                  <a href="#services" className="text-muted-foreground hover:text-foreground">
+                  <Link href="#services" className="text-muted-foreground hover:text-foreground">
                     Fundraising
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#cfo" className="text-muted-foreground hover:text-foreground">
+                  <Link href="#cfo" className="text-muted-foreground hover:text-foreground">
                     Virtual CFO
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#" className="text-muted-foreground hover:text-foreground">
+                  <Link href="/services/legal-compliance" className="text-muted-foreground hover:text-foreground">
                     Mergers & Acquisitions
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#" className="text-muted-foreground hover:text-foreground">
+                  <Link href="/services/professional-network" className="text-muted-foreground hover:text-foreground">
                     Private Trust Management
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>
@@ -1245,24 +1277,24 @@ export default function Home() {
               <h3 className="font-medium mb-4">Company</h3>
               <ul className="space-y-2 text-sm">
                 <li>
-                  <a href="/about" className="text-muted-foreground hover:text-foreground">
+                  <Link href="/about" className="text-muted-foreground hover:text-foreground">
                     About Us
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#team" className="text-muted-foreground hover:text-foreground">
+                  <Link href="#team" className="text-muted-foreground hover:text-foreground">
                     Team
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#advisors" className="text-muted-foreground hover:text-foreground">
+                  <Link href="#advisors" className="text-muted-foreground hover:text-foreground">
                     Advisors
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="/contact" className="text-muted-foreground hover:text-foreground">
+                  <Link href="/contact" className="text-muted-foreground hover:text-foreground">
                     Contact
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>
@@ -1270,19 +1302,19 @@ export default function Home() {
               <h3 className="font-medium mb-4">Legal</h3>
               <ul className="space-y-2 text-sm">
                 <li>
-                  <a href="#" className="text-muted-foreground hover:text-foreground">
+                  <Link href="/terms" className="text-muted-foreground hover:text-foreground">
                     Terms of Service
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#" className="text-muted-foreground hover:text-foreground">
+                  <Link href="/privacy" className="text-muted-foreground hover:text-foreground">
                     Privacy Policy
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#" className="text-muted-foreground hover:text-foreground">
+                  <Link href="/cookies" className="text-muted-foreground hover:text-foreground">
                     Cookie Policy
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>

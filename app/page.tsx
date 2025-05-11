@@ -65,7 +65,7 @@ export default function Home() {
       <header className="sticky top-0 z-50 w-full border-b backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-16 items-center justify-between">
           <Link href="/#home" className="flex items-center gap-2">
-            <Image src="/assets/logo.png" alt="StaticFlow Logo" width={32} height={32} className="h-8 w-auto" />
+            <Image src="https://github.com/Kmk871991/StaticFlow_Vercel_LandingPage/tree/7dfaabb331eee6e5d181503d68f308cc91290cfd/public/logo.png" width={40} height={40} className="h-8 w-auto" />
             <span className="text-xl font-bold">StaticFlow</span>
           </Link>
 

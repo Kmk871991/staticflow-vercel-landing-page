@@ -10,7 +10,7 @@ import { Card } from "@/components/ui/card"
 import { Mail, Phone, MapPin } from "lucide-react"
 import { ChevronLeft } from "lucide-react"
 import Link from "next/link"
-import Image from "next/image"
+import { Logo } from "@/components/logo"
 
 export default function ContactPage() {
   const [formState, setFormState] = useState<{
@@ -53,10 +53,7 @@ export default function ContactPage() {
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-50 w-full border-b backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-16 items-center justify-between">
-          <Link href="/#home" className="flex items-center gap-2">
-            <Image src="/assets/logo.png" alt="StaticFlow Logo" width={32} height={32} className="h-8 w-auto" />
-            <span className="text-xl font-bold">StaticFlow</span>
-          </Link>
+          <Logo />
           <Button variant="outline" size="sm" asChild>
             <Link href="/#home">
               <ChevronLeft className="mr-2 h-4 w-4" />
@@ -68,6 +65,9 @@ export default function ContactPage() {
 
       {/* Hero Section */}
       <section className="relative overflow-hidden py-20 md:py-28">
+        {/* Background Image */}
+        <div className="absolute inset-0 bg-[url('/placeholder.svg?height=1920&width=1080&query=abstract financial contact customer service')] bg-cover bg-center opacity-10 dark:opacity-5"></div>
+
         {/* Embossed Logo Background Effect */}
         <div className="embossed-logo absolute inset-0 opacity-5 dark:opacity-10"></div>
 

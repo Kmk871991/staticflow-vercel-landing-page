@@ -26,7 +26,13 @@ import {
   Twitter,
   FileSpreadsheet,
   Handshake,
+  UserPlus,
+  Briefcase,
+  DollarSign,
+  User,
+  UserCheck,
 } from "lucide-react"
+import { Logo } from "@/components/logo"
 
 export default function Home() {
   const { theme, setTheme } = useTheme()
@@ -64,10 +70,7 @@ export default function Home() {
       {/* Header */}
       <header className="sticky top-0 z-50 w-full border-b backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-16 items-center justify-between">
-          <Link href="/#home" className="flex items-center gap-2">
-            <Image src="https://github.com/Kmk871991/StaticFlow_Vercel_LandingPage/tree/7dfaabb331eee6e5d181503d68f308cc91290cfd/public/logo.png" width={40} height={40} className="h-8 w-auto" />
-            <span className="text-xl font-bold">StaticFlow</span>
-          </Link>
+          <Logo />
 
           <nav className="hidden md:flex items-center gap-6">
             <Link href="#" className="text-sm font-medium transition-colors hover:text-primary">
@@ -189,11 +192,8 @@ export default function Home() {
       </header>
 
       <main>
-        {/* Hero Section */}
+        {/* Hero Section - Background image removed */}
         <section id="home" className="relative overflow-hidden">
-          {/* Background Image */}
-          <div className="absolute inset-0 bg-[url('/assets/hero-bg.jpg')] bg-cover bg-center opacity-10 dark:opacity-5"></div>
-
           {/* Embossed Logo Background Effect */}
           <div className="embossed-logo absolute inset-0 opacity-5 dark:opacity-10"></div>
 
@@ -298,12 +298,12 @@ export default function Home() {
                 variants={fadeInUp}
                 className="relative h-[400px] rounded-lg overflow-hidden"
               >
-                <Image src="/assets/about-image.jpg" alt="StaticFlow team" fill className="object-cover" priority />
+                <Image src="/financial-team-meeting.png" alt="StaticFlow team" fill className="object-cover" priority />
               </motion.div>
               <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
                 <h3 className="text-2xl font-bold mb-4">Our Story</h3>
                 <p className="text-muted-foreground mb-4">
-                  Founded in 2015, StaticFlow began with a simple mission: to provide businesses with the financial
+                  Founded in 2020, StaticFlow began with a simple mission: to provide businesses with the financial
                   expertise they need to thrive in an increasingly complex economic environment.
                 </p>
                 <p className="text-muted-foreground mb-6">
@@ -816,7 +816,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Team Section */}
+        {/* Team Section - Updated with tabs */}
         <section id="team" className="py-16 md:py-24 relative overflow-hidden">
           {/* Embossed Logo Background Effect */}
           <div className="embossed-logo absolute inset-0 opacity-5 dark:opacity-10"></div>
@@ -839,30 +839,410 @@ export default function Home() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
+              variants={fadeInUp}
+              className="max-w-5xl mx-auto"
+            >
+              <Tabs defaultValue="founder" className="w-full">
+                <TabsList className="grid grid-cols-2 md:grid-cols-4 mb-8 w-full">
+                  <TabsTrigger value="founder">
+                    <User className="h-4 w-4 mr-2" />
+                    Founder
+                  </TabsTrigger>
+                  <TabsTrigger value="partners">
+                    <UserCheck className="h-4 w-4 mr-2" />
+                    Partners
+                  </TabsTrigger>
+                  <TabsTrigger value="investment">
+                    <Briefcase className="h-4 w-4 mr-2" />
+                    Investment Team
+                  </TabsTrigger>
+                  <TabsTrigger value="finance">
+                    <DollarSign className="h-4 w-4 mr-2" />
+                    Finance Team
+                  </TabsTrigger>
+                </TabsList>
+
+                {/* Founder Tab */}
+                <TabsContent value="founder">
+                  <div className="grid md:grid-cols-2 gap-8 items-center">
+                    <div className="relative aspect-[4/3] md:h-[400px]">
+                      <Image
+                        src="/executive-founder.png"
+                        alt="John Mitchell - Founder & CEO"
+                        className="object-cover rounded-lg"
+                        fill
+                        priority
+                      />
+                    </div>
+                    <div>
+                      <h3 className="text-2xl font-bold mb-2">John Mitchell</h3>
+                      <p className="text-primary font-medium mb-4">Founder & CEO</p>
+                      <p className="text-muted-foreground mb-4">
+                        With over 20 years of experience in investment banking and private equity, John founded
+                        StaticFlow with a vision to democratize access to high-quality financial advisory services.
+                      </p>
+                      <p className="text-muted-foreground mb-6">
+                        Prior to StaticFlow, John held leadership positions at Goldman Sachs and BlackRock, where he
+                        advised Fortune 500 companies on strategic financial initiatives and led numerous successful M&A
+                        transactions.
+                      </p>
+                      <div className="flex space-x-4">
+                        <a href="#" className="text-muted-foreground hover:text-primary">
+                          <Linkedin className="h-5 w-5" />
+                          <span className="sr-only">LinkedIn</span>
+                        </a>
+                        <a href="#" className="text-muted-foreground hover:text-primary">
+                          <Twitter className="h-5 w-5" />
+                          <span className="sr-only">Twitter</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </TabsContent>
+
+                {/* Partners Tab */}
+                <TabsContent value="partners">
+                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <Card className="overflow-hidden">
+                      <div className="aspect-[4/3] relative">
+                        <Image
+                          src="/professional-female-financial-advisor.png"
+                          alt="Sarah Johnson - Managing Partner"
+                          className="object-cover w-full h-full"
+                          width={400}
+                          height={300}
+                          priority
+                        />
+                      </div>
+                      <CardHeader>
+                        <CardTitle>Sarah Johnson</CardTitle>
+                        <CardDescription>Managing Partner</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-sm text-muted-foreground mb-4">
+                          15+ years of experience in investment banking and financial consulting with expertise in M&A
+                          and fundraising.
+                        </p>
+                        <div className="flex space-x-4">
+                          <a href="#" className="text-muted-foreground hover:text-primary">
+                            <Linkedin className="h-5 w-5" />
+                            <span className="sr-only">LinkedIn</span>
+                          </a>
+                          <a href="#" className="text-muted-foreground hover:text-primary">
+                            <Twitter className="h-5 w-5" />
+                            <span className="sr-only">Twitter</span>
+                          </a>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="overflow-hidden">
+                      <div className="aspect-[4/3] relative">
+                        <Image
+                          src="/senior-partner-portrait.png"
+                          alt="Robert Chang - Senior Partner"
+                          className="object-cover w-full h-full"
+                          width={400}
+                          height={300}
+                          priority
+                        />
+                      </div>
+                      <CardHeader>
+                        <CardTitle>Robert Chang</CardTitle>
+                        <CardDescription>Senior Partner</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-sm text-muted-foreground mb-4">
+                          Former CFO with extensive experience in corporate finance, strategic planning, and operational
+                          efficiency.
+                        </p>
+                        <div className="flex space-x-4">
+                          <a href="#" className="text-muted-foreground hover:text-primary">
+                            <Linkedin className="h-5 w-5" />
+                            <span className="sr-only">LinkedIn</span>
+                          </a>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="overflow-hidden">
+                      <div className="aspect-[4/3] relative">
+                        <Image
+                          src="/legal-partner-portrait.png"
+                          alt="Lisa Warren - Partner, Legal"
+                          className="object-cover w-full h-full"
+                          width={400}
+                          height={300}
+                          priority
+                        />
+                      </div>
+                      <CardHeader>
+                        <CardTitle>Lisa Warren</CardTitle>
+                        <CardDescription>Partner, Legal</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-sm text-muted-foreground mb-4">
+                          Attorney with specialized experience in financial regulations, compliance, and corporate
+                          structuring.
+                        </p>
+                        <div className="flex space-x-4">
+                          <a href="#" className="text-muted-foreground hover:text-primary">
+                            <Linkedin className="h-5 w-5" />
+                            <span className="sr-only">LinkedIn</span>
+                          </a>
+                          <a href="#" className="text-muted-foreground hover:text-primary">
+                            <Twitter className="h-5 w-5" />
+                            <span className="sr-only">Twitter</span>
+                          </a>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Investment Team Tab */}
+                <TabsContent value="investment">
+                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <Card className="overflow-hidden">
+                      <div className="aspect-[4/3] relative">
+                        <Image
+                          src="/investment-director-portrait.png"
+                          alt="Michael Chen - Investment Director"
+                          className="object-cover w-full h-full"
+                          width={400}
+                          height={300}
+                          priority
+                        />
+                      </div>
+                      <CardHeader>
+                        <CardTitle>Michael Chen</CardTitle>
+                        <CardDescription>Investment Director</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-sm text-muted-foreground mb-4">
+                          Former VC partner with deep expertise in tech startups and growth-stage investments across
+                          multiple sectors.
+                        </p>
+                        <div className="flex space-x-4">
+                          <a href="#" className="text-muted-foreground hover:text-primary">
+                            <Linkedin className="h-5 w-5" />
+                            <span className="sr-only">LinkedIn</span>
+                          </a>
+                          <a href="#" className="text-muted-foreground hover:text-primary">
+                            <Github className="h-5 w-5" />
+                            <span className="sr-only">GitHub</span>
+                          </a>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="overflow-hidden">
+                      <div className="aspect-[4/3] relative">
+                        <Image
+                          src="/investment-analyst-portrait.png"
+                          alt="Jessica Rodriguez - Senior Analyst"
+                          className="object-cover w-full h-full"
+                          width={400}
+                          height={300}
+                          priority
+                        />
+                      </div>
+                      <CardHeader>
+                        <CardTitle>Jessica Rodriguez</CardTitle>
+                        <CardDescription>Senior Analyst</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-sm text-muted-foreground mb-4">
+                          Data-driven analyst with expertise in financial modeling, market research, and investment due
+                          diligence.
+                        </p>
+                        <div className="flex space-x-4">
+                          <a href="#" className="text-muted-foreground hover:text-primary">
+                            <Linkedin className="h-5 w-5" />
+                            <span className="sr-only">LinkedIn</span>
+                          </a>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="overflow-hidden">
+                      <div className="aspect-[4/3] relative">
+                        <Image
+                          src="/venture-partner-portrait.png"
+                          alt="David Wu - Venture Partner"
+                          className="object-cover w-full h-full"
+                          width={400}
+                          height={300}
+                          priority
+                        />
+                      </div>
+                      <CardHeader>
+                        <CardTitle>David Wu</CardTitle>
+                        <CardDescription>Venture Partner</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-sm text-muted-foreground mb-4">
+                          Experienced entrepreneur and angel investor with a network of connections across the startup
+                          ecosystem.
+                        </p>
+                        <div className="flex space-x-4">
+                          <a href="#" className="text-muted-foreground hover:text-primary">
+                            <Linkedin className="h-5 w-5" />
+                            <span className="sr-only">LinkedIn</span>
+                          </a>
+                          <a href="#" className="text-muted-foreground hover:text-primary">
+                            <Twitter className="h-5 w-5" />
+                            <span className="sr-only">Twitter</span>
+                          </a>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+
+                {/* Finance Team Tab */}
+                <TabsContent value="finance">
+                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <Card className="overflow-hidden">
+                      <div className="aspect-[4/3] relative">
+                        <Image
+                          src="/indian-female-legal-compliance-head.png"
+                          alt="Priya Sharma - Finance Director"
+                          className="object-cover w-full h-full"
+                          width={400}
+                          height={300}
+                          priority
+                        />
+                      </div>
+                      <CardHeader>
+                        <CardTitle>Priya Sharma</CardTitle>
+                        <CardDescription>Finance Director</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-sm text-muted-foreground mb-4">
+                          Specialized in financial regulations and compliance with experience across international
+                          markets and jurisdictions.
+                        </p>
+                        <div className="flex space-x-4">
+                          <a href="#" className="text-muted-foreground hover:text-primary">
+                            <Linkedin className="h-5 w-5" />
+                            <span className="sr-only">LinkedIn</span>
+                          </a>
+                          <a href="#" className="text-muted-foreground hover:text-primary">
+                            <Twitter className="h-5 w-5" />
+                            <span className="sr-only">Twitter</span>
+                          </a>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="overflow-hidden">
+                      <div className="aspect-[4/3] relative">
+                        <Image
+                          src="/accounting-manager-portrait.png"
+                          alt="Thomas Anderson - Accounting Manager"
+                          className="object-cover w-full h-full"
+                          width={400}
+                          height={300}
+                          priority
+                        />
+                      </div>
+                      <CardHeader>
+                        <CardTitle>Thomas Anderson</CardTitle>
+                        <CardDescription>Accounting Manager</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-sm text-muted-foreground mb-4">
+                          Certified accountant with expertise in tax planning, financial reporting, and audit
+                          management.
+                        </p>
+                        <div className="flex space-x-4">
+                          <a href="#" className="text-muted-foreground hover:text-primary">
+                            <Linkedin className="h-5 w-5" />
+                            <span className="sr-only">LinkedIn</span>
+                          </a>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="overflow-hidden">
+                      <div className="aspect-[4/3] relative">
+                        <Image
+                          src="/financial-analyst-portrait.png"
+                          alt="Sophia Kim - Financial Analyst"
+                          className="object-cover w-full h-full"
+                          width={400}
+                          height={300}
+                          priority
+                        />
+                      </div>
+                      <CardHeader>
+                        <CardTitle>Sophia Kim</CardTitle>
+                        <CardDescription>Financial Analyst</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-sm text-muted-foreground mb-4">
+                          Data-driven analyst specializing in financial modeling, forecasting, and performance metrics.
+                        </p>
+                        <div className="flex space-x-4">
+                          <a href="#" className="text-muted-foreground hover:text-primary">
+                            <Linkedin className="h-5 w-5" />
+                            <span className="sr-only">LinkedIn</span>
+                          </a>
+                          <a href="#" className="text-muted-foreground hover:text-primary">
+                            <Github className="h-5 w-5" />
+                            <span className="sr-only">GitHub</span>
+                          </a>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* New Advisors Section */}
+        <section id="advisors" className="py-16 md:py-24 bg-muted/50">
+          <div className="container px-4">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeInUp}
+              className="text-center mb-12"
+            >
+              <h2 className="text-3xl font-bold mb-4">Our Advisory Board</h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Distinguished experts who provide strategic guidance and industry insights to our team
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
               variants={staggerContainer}
               className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto"
             >
               <motion.div variants={fadeInUp}>
-                <Card className="overflow-hidden">
-                  <div className="aspect-[4/3] relative">
-                    <Image
-                      src="/assets/team-1.jpg"
-                      alt="Team Member"
-                      className="object-cover w-full h-full"
-                      width={400}
-                      height={300}
-                    />
-                  </div>
-                  <CardHeader>
-                    <CardTitle>Sarah Johnson</CardTitle>
-                    <CardDescription>Chief Financial Officer</CardDescription>
+                <Card className="h-full">
+                  <CardHeader className="text-center">
+                    <div className="w-24 h-24 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
+                      <UserPlus className="h-12 w-12 text-primary" />
+                    </div>
+                    <CardTitle>Dr. Elizabeth Morgan</CardTitle>
+                    <CardDescription className="font-medium text-primary">
+                      Former Federal Reserve Economist
+                    </CardDescription>
                   </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground mb-4">
-                      15+ years of experience in investment banking and financial consulting with expertise in M&A and
-                      fundraising.
+                  <CardContent className="text-center">
+                    <p className="text-muted-foreground mb-4">
+                      Brings invaluable insights on monetary policy, economic trends, and financial regulations from her
+                      15 years at the Federal Reserve.
                     </p>
-                    <div className="flex space-x-4">
+                    <div className="flex justify-center space-x-4">
                       <a href="#" className="text-muted-foreground hover:text-primary">
                         <Linkedin className="h-5 w-5" />
                         <span className="sr-only">LinkedIn</span>
@@ -877,26 +1257,20 @@ export default function Home() {
               </motion.div>
 
               <motion.div variants={fadeInUp}>
-                <Card className="overflow-hidden">
-                  <div className="aspect-[4/3] relative">
-                    <Image
-                      src="/assets/team-2.jpg"
-                      alt="Team Member"
-                      className="object-cover w-full h-full"
-                      width={400}
-                      height={300}
-                    />
-                  </div>
-                  <CardHeader>
-                    <CardTitle>Michael Chen</CardTitle>
-                    <CardDescription>Investment Director</CardDescription>
+                <Card className="h-full">
+                  <CardHeader className="text-center">
+                    <div className="w-24 h-24 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
+                      <UserPlus className="h-12 w-12 text-primary" />
+                    </div>
+                    <CardTitle>Richard Steinberg</CardTitle>
+                    <CardDescription className="font-medium text-primary">Tech Industry Veteran</CardDescription>
                   </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground mb-4">
-                      Former VC partner with deep expertise in tech startups and growth-stage investments across
-                      multiple sectors.
+                  <CardContent className="text-center">
+                    <p className="text-muted-foreground mb-4">
+                      Former CEO of multiple successful tech startups with expertise in scaling businesses and
+                      navigating venture capital ecosystems.
                     </p>
-                    <div className="flex space-x-4">
+                    <div className="flex justify-center space-x-4">
                       <a href="#" className="text-muted-foreground hover:text-primary">
                         <Linkedin className="h-5 w-5" />
                         <span className="sr-only">LinkedIn</span>
@@ -911,26 +1285,20 @@ export default function Home() {
               </motion.div>
 
               <motion.div variants={fadeInUp}>
-                <Card className="overflow-hidden">
-                  <div className="aspect-[4/3] relative">
-                    <Image
-                      src="/assets/team-3.jpg"
-                      alt="Team Member"
-                      className="object-cover w-full h-full"
-                      width={400}
-                      height={300}
-                    />
-                  </div>
-                  <CardHeader>
-                    <CardTitle>Priya Sharma</CardTitle>
-                    <CardDescription>Legal & Compliance Head</CardDescription>
+                <Card className="h-full">
+                  <CardHeader className="text-center">
+                    <div className="w-24 h-24 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
+                      <UserPlus className="h-12 w-12 text-primary" />
+                    </div>
+                    <CardTitle>Amara Patel</CardTitle>
+                    <CardDescription className="font-medium text-primary">Global Markets Strategist</CardDescription>
                   </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground mb-4">
-                      Specialized in financial regulations and compliance with experience across international markets
-                      and jurisdictions.
+                  <CardContent className="text-center">
+                    <p className="text-muted-foreground mb-4">
+                      International finance expert with extensive experience in emerging markets, cross-border
+                      transactions, and global economic trends.
                     </p>
-                    <div className="flex space-x-4">
+                    <div className="flex justify-center space-x-4">
                       <a href="#" className="text-muted-foreground hover:text-primary">
                         <Linkedin className="h-5 w-5" />
                         <span className="sr-only">LinkedIn</span>
@@ -947,7 +1315,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Contact CTA */}
+        {/* Contact CTA - Updated to redirect to thank-you page */}
         <section id="contact" className="py-16 md:py-24 bg-muted/50">
           <div className="container px-4">
             <motion.div
@@ -964,7 +1332,7 @@ export default function Home() {
                   achieve your financial goals.
                 </p>
               </div>
-              <form action="/api/contact" method="POST" className="grid md:grid-cols-2 gap-6">
+              <form action="/thank-you" method="GET" className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-4">
                   <div className="space-y-2">
                     <label htmlFor="name" className="text-sm font-medium">
@@ -1023,7 +1391,7 @@ export default function Home() {
                 </div>
                 <div className="md:col-span-2 text-center">
                   <Button asChild size="lg" className="w-full md:w-auto">
-                    <Link href="/contact">Schedule Consultation</Link>
+                    <Link href="/thank-you">Schedule Consultation</Link>
                   </Button>
                 </div>
               </form>
@@ -1063,8 +1431,7 @@ export default function Home() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             <div className="col-span-2 md:col-span-1">
               <div className="flex items-center gap-2 mb-4">
-                <Image src="/assets/logo.png" alt="StaticFlow Logo" width={24} height={24} className="h-6 w-auto" />
-                <span className="text-xl font-bold">StaticFlow</span>
+                <Logo size="small" />
               </div>
               <p className="text-sm text-muted-foreground mb-4">
                 Comprehensive financial solutions for businesses at every stage of growth.
@@ -1164,8 +1531,8 @@ export default function Home() {
                   </a>
                 </li>
                 <li>
-                  <a href="#" className="text-muted-foreground hover:text-foreground">
-                    Careers
+                  <a href="#advisors" className="text-muted-foreground hover:text-foreground">
+                    Advisors
                   </a>
                 </li>
                 <li>
@@ -1197,7 +1564,7 @@ export default function Home() {
             </div>
           </div>
           <div className="mt-8 pt-8 border-t text-center text-sm text-muted-foreground">
-            <p>&copy; {new Date().getFullYear()} StaticFlow. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} StaticFlow. All rights reserved.</p>
           </div>
         </div>
       </footer>

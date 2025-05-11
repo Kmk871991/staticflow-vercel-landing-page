@@ -2,9 +2,10 @@
 
 import { motion } from "framer-motion"
 import Link from "next/link"
-import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { ChevronRight, TrendingUp, Users, BarChart3, Globe, Award, ArrowRight, ChevronLeft } from "lucide-react"
+import { Logo } from "@/components/logo"
+import Image from "next/image"
 
 export default function AboutPage() {
   const fadeInUp = {
@@ -30,10 +31,7 @@ export default function AboutPage() {
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-50 w-full border-b backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-16 items-center justify-between">
-          <Link href="/#home" className="flex items-center gap-2">
-            <Image src="/assets/logo.png" alt="StaticFlow Logo" width={32} height={32} className="h-8 w-auto" />
-            <span className="text-xl font-bold">StaticFlow</span>
-          </Link>
+          <Logo />
           <Button variant="outline" size="sm" asChild>
             <Link href="/#home">
               <ChevronLeft className="mr-2 h-4 w-4" />
@@ -97,12 +95,13 @@ export default function AboutPage() {
               variants={fadeInUp}
               className="relative h-[400px] rounded-lg overflow-hidden"
             >
-              <Image src="/assets/about-image.jpg" alt="StaticFlow team" fill className="object-cover" priority />
+              <Image src="/financial-consulting-team-meeting.png" alt="StaticFlow team" fill className="object-cover" priority />
             </motion.div>
           </div>
         </div>
       </section>
 
+      {/* Rest of the page content... */}
       {/* Our Values */}
       <section id="values" className="py-16 md:py-24 bg-muted/50 relative overflow-hidden">
         {/* Embossed Logo Background Effect */}
@@ -235,7 +234,7 @@ export default function AboutPage() {
               variants={fadeInUp}
               className="relative h-[400px] rounded-lg overflow-hidden"
             >
-              <Image src="/assets/why-choose-us.jpg" alt="StaticFlow team working" fill className="object-cover" />
+              <Image src="/financial-advisor-client-meeting.png" alt="StaticFlow team working" fill className="object-cover" />
             </motion.div>
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
               <ul className="space-y-6">

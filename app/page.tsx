@@ -31,6 +31,7 @@ import {
   DollarSign,
   User,
   UserCheck,
+  Network,
 } from "lucide-react"
 import { Logo } from "@/components/logo"
 
@@ -352,22 +353,22 @@ export default function Home() {
                       <TrendingUp className="h-6 w-6 text-primary" />
                     </div>
                     <CardTitle>Fundraising Services</CardTitle>
-                    <CardDescription>Connecting startups with our network of 400 investors</CardDescription>
+                    <CardDescription>Connecting startups with our network of 350+ investors</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <p className="text-sm text-muted-foreground">We are with you from pitch deck to payout:</p>
                     <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
                       <li className="flex items-start gap-2">
                         <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                        <span>Fundraising structuring and gap analysis</span>
+                        <span>Equity fundraising from seed to pre-IPO</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                        <span>Equity and convertible notes from seed to pre-IPO</span>
+                        <span>Debt fundraising from various financial institutions</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                        <span>Debt fundraising</span>
+                        <span>Special situations and alternative funding options</span>
                       </li>
                     </ul>
                   </CardContent>
@@ -390,7 +391,7 @@ export default function Home() {
                     <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
                       <li className="flex items-start gap-2">
                         <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                        <span>Accounting, tax & regulatory compliance</span>
+                        <span>Finance, accounting & compliance services</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
@@ -411,25 +412,25 @@ export default function Home() {
                     <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
                       <LineChart className="h-6 w-6 text-primary" />
                     </div>
-                    <CardTitle>Strategic Budgeting</CardTitle>
-                    <CardDescription>Data-driven financial planning and forecasting</CardDescription>
+                    <CardTitle>Fund Accounting & Compliance</CardTitle>
+                    <CardDescription>Specialized services for VCs and AIFs</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <p className="text-sm text-muted-foreground">
-                      Align your financial resources with your business objectives:
+                      End-to-end fund management and regulatory expertise:
                     </p>
                     <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
                       <li className="flex items-start gap-2">
                         <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                        <span>Annual and multi-year budget development</span>
+                        <span>NAV calculations and investor reporting</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                        <span>Cash flow forecasting and management</span>
+                        <span>SEBI compliance and regulatory reporting</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                        <span>Scenario planning and sensitivity analysis</span>
+                        <span>Capital call and distribution management</span>
                       </li>
                     </ul>
                   </CardContent>
@@ -749,24 +750,24 @@ export default function Home() {
                 className="backdrop-blur-md bg-background/60 border rounded-xl shadow-md p-6"
               >
                 <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                  <Shield className="h-6 w-6 text-primary" />
+                  <Handshake className="h-6 w-6 text-primary" />
                 </div>
-                <h3 className="text-xl font-semibold mb-4">Legal & Compliance</h3>
+                <h3 className="text-xl font-semibold mb-4">Mergers & Acquisitions</h3>
                 <p className="text-muted-foreground mb-6">
-                  Comprehensive legal and compliance services to protect your business and ensure regulatory adherence.
+                  End-to-end M&A support for companies looking to be acquired or seeking acquisitions.
                 </p>
                 <ul className="space-y-3">
                   <li className="flex items-start gap-2">
                     <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                    <span>Regulatory compliance assessment and implementation</span>
+                    <span>Deal sourcing through our vast network</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                    <span>Contract review and negotiation support</span>
+                    <span>Deal structuring for win-win transactions</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                    <span>Intellectual property protection strategies</span>
+                    <span>Valuation and due diligence facilitation</span>
                   </li>
                 </ul>
                 <Button asChild variant="ghost" className="mt-6 group">
@@ -785,24 +786,24 @@ export default function Home() {
                 className="backdrop-blur-md bg-background/60 border rounded-xl shadow-md p-6"
               >
                 <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                  <Users className="h-6 w-6 text-primary" />
+                  <FileSpreadsheet className="h-6 w-6 text-primary" />
                 </div>
-                <h3 className="text-xl font-semibold mb-4">Network of Professionals</h3>
+                <h3 className="text-xl font-semibold mb-4">Fund Setup & Private Trusts</h3>
                 <p className="text-muted-foreground mb-6">
-                  Access to our extensive network of industry experts, advisors, and service providers.
+                  Expert guidance in establishing investment vehicles and managing private trusts.
                 </p>
                 <ul className="space-y-3">
                   <li className="flex items-start gap-2">
                     <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                    <span>Connections to over 400 active investors</span>
+                    <span>SEBI/GIFT CITY AIF and offshore fund setup</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                    <span>Industry-specific advisors and consultants</span>
+                    <span>Private trust structuring and formation</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                    <span>Strategic partnership opportunities</span>
+                    <span>Ongoing operations and compliance management</span>
                   </li>
                 </ul>
                 <Button asChild variant="ghost" className="mt-6 group">
@@ -813,6 +814,75 @@ export default function Home() {
                 </Button>
               </motion.div>
             </div>
+          </div>
+        </section>
+
+        {/* Why Choose StaticFlow Section */}
+        <section className="py-16 md:py-24 bg-muted/50">
+          <div className="container px-4">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeInUp}
+              className="text-center mb-12"
+            >
+              <h2 className="text-3xl font-bold mb-4">Why Choose StaticFlow</h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Our expertise and approach set us apart in delivering exceptional financial services
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={staggerContainer}
+              className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto"
+            >
+              <motion.div variants={fadeInUp} className="bg-background rounded-lg p-6 shadow-sm border">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                  <Users className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-3">Expert Team</h3>
+                <p className="text-muted-foreground">
+                  Led by professionals with 30+ years of experience in investment banking, venture capital, and
+                  corporate finance.
+                </p>
+              </motion.div>
+
+              <motion.div variants={fadeInUp} className="bg-background rounded-lg p-6 shadow-sm border">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                  <Network className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-3">Investor Network</h3>
+                <p className="text-muted-foreground">
+                  Access to 350+ VC/PE funds, family offices, and angel investors across various sectors and investment
+                  stages.
+                </p>
+              </motion.div>
+
+              <motion.div variants={fadeInUp} className="bg-background rounded-lg p-6 shadow-sm border">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                  <TrendingUp className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-3">Scalable Solutions</h3>
+                <p className="text-muted-foreground">
+                  Services that grow with your business without increasing fixed costs, providing flexibility as you
+                  expand.
+                </p>
+              </motion.div>
+
+              <motion.div variants={fadeInUp} className="bg-background rounded-lg p-6 shadow-sm border">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                  <BarChart3 className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-3">Data-Driven Approach</h3>
+                <p className="text-muted-foreground">
+                  Real-time financial dashboards and analytics for informed decision-making and strategic planning.
+                </p>
+              </motion.div>
+            </motion.div>
           </div>
         </section>
 

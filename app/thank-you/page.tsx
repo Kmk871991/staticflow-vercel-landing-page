@@ -40,12 +40,13 @@ export default function ThankYouPage() {
 
           <p className="text-lg text-muted-foreground mb-8">
             We've received your consultation request and appreciate your interest in StaticFlow's financial services.
-            Our team will review your information and contact you shortly to schedule a personalized consultation.
+            Our team will review your information and contact you shortly to discuss how we can help navigate your
+            financial challenges and accelerate your business growth.
           </p>
 
           <p className="text-muted-foreground mb-12">
-            In the meantime, you can explore more about our services or browse our resources to learn how we can help
-            your business achieve its financial goals.
+            In the meantime, you can explore more about our comprehensive services or browse our resources to learn how
+            we can help your business achieve its financial goals.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

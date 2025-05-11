@@ -66,7 +66,7 @@ export default function ContactPage() {
       {/* Hero Section */}
       <section className="relative overflow-hidden py-20 md:py-28">
         {/* Background Image */}
-        <div className="absolute inset-0 bg-[url('/placeholder.svg?height=1920&width=1080&query=abstract financial contact customer service')] bg-cover bg-center opacity-10 dark:opacity-5"></div>
+        <div className="absolute inset-0 bg-[url('/abstract-financial-contact-service.png')] bg-cover bg-center opacity-10 dark:opacity-5"></div>
 
         {/* Embossed Logo Background Effect */}
         <div className="embossed-logo absolute inset-0 opacity-5 dark:opacity-10"></div>
@@ -79,7 +79,7 @@ export default function ContactPage() {
           <motion.div initial="hidden" animate="visible" variants={fadeInUp} className="max-w-3xl mx-auto text-center">
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-6">Get in Touch</h1>
             <p className="text-lg text-muted-foreground mb-8">
-              Schedule a consultation or reach out with any questions about our services
+              Schedule a consultation with our expert team to discuss how we can help you achieve your financial goals
             </p>
           </motion.div>
         </div>
@@ -206,9 +206,9 @@ export default function ContactPage() {
                       <option value="">Select a service</option>
                       <option value="fundraising">Fundraising Services</option>
                       <option value="cfo">Virtual CFO Services</option>
+                      <option value="fund-accounting">Fund Accounting & Compliance</option>
                       <option value="ma">Mergers & Acquisitions</option>
-                      <option value="aif">AIF Fund Administration</option>
-                      <option value="budgeting">Strategic Budgeting</option>
+                      <option value="fund-setup">Fund Setup & Administration</option>
                       <option value="trust">Private Trust Management</option>
                       <option value="other">Other Services</option>
                     </select>

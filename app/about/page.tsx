@@ -54,8 +54,8 @@ export default function AboutPage() {
           <motion.div initial="hidden" animate="visible" variants={fadeInUp} className="max-w-3xl mx-auto text-center">
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-6">About StaticFlow</h1>
             <p className="text-lg text-muted-foreground mb-8">
-              We are a team of financial experts dedicated to helping businesses navigate complex financial landscapes
-              and achieve sustainable growth.
+              We are a boutique financial consultancy providing comprehensive services to help businesses navigate
+              complex financial landscapes and achieve sustainable growth.
             </p>
           </motion.div>
         </div>
@@ -68,13 +68,14 @@ export default function AboutPage() {
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
               <h2 className="text-3xl font-bold mb-6">Our Story</h2>
               <p className="text-muted-foreground mb-4">
-                Founded in 2015, StaticFlow began with a simple mission: to provide businesses with the financial
-                expertise they need to thrive in an increasingly complex economic environment.
+                Founded by professionals with over 30 years of combined experience in investment banking, private
+                equity, and corporate finance, StaticFlow began with a simple mission: to provide businesses with the
+                financial expertise they need to thrive in an increasingly complex economic environment.
               </p>
               <p className="text-muted-foreground mb-4">
-                Our founders, with over 30 years of combined experience in investment banking, private equity, and
-                corporate finance, recognized that many businesses struggle to access high-quality financial advisory
-                services without the prohibitive costs of full-time executives or large consulting firms.
+                Our founders recognized that many businesses struggle to access high-quality financial advisory services
+                without the prohibitive costs of full-time executives or large consulting firms. This insight led to the
+                creation of StaticFlow - a boutique firm offering specialized financial expertise at reasonable costs.
               </p>
               <p className="text-muted-foreground mb-6">
                 Today, StaticFlow has grown into a trusted partner for businesses across multiple industries, from
@@ -95,7 +96,13 @@ export default function AboutPage() {
               variants={fadeInUp}
               className="relative h-[400px] rounded-lg overflow-hidden"
             >
-              <Image src="/financial-consulting-team-meeting.png" alt="StaticFlow team" fill className="object-cover" priority />
+              <Image
+                src="/financial-consulting-team-meeting.png"
+                alt="StaticFlow team"
+                fill
+                className="object-cover"
+                priority
+              />
             </motion.div>
           </div>
         </div>
@@ -234,7 +241,12 @@ export default function AboutPage() {
               variants={fadeInUp}
               className="relative h-[400px] rounded-lg overflow-hidden"
             >
-              <Image src="/financial-advisor-client-meeting.png" alt="StaticFlow team working" fill className="object-cover" />
+              <Image
+                src="/financial-advisor-client-meeting.png"
+                alt="StaticFlow team working"
+                fill
+                className="object-cover"
+              />
             </motion.div>
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
               <ul className="space-y-6">

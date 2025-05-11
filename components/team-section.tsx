@@ -1,12 +1,10 @@
 "use client"
 
-import type React from "react"
-
-import { useState, useEffect } from "react"
+import { useEffect, useState } from "react"
 import Image from "next/image"
 import { motion } from "framer-motion"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { User, UserCheck, Briefcase, DollarSign, Linkedin, Twitter } from "lucide-react"
+import { Linkedin, Twitter } from "lucide-react"
 
 // Define team member types
 type TeamMember = {
@@ -14,32 +12,35 @@ type TeamMember = {
   title: string
   description: string
   image: string
+  featured?: boolean
   socialLinks?: {
     linkedin?: string
     twitter?: string
   }
 }
 
-// Team data
-const founderData: TeamMember = {
-  name: "K. Ramanathan (Ram)",
-  title: "Founder & CEO",
-  description:
-    "Founder & CEO With over 35 years of financial leadership, Ram brings deep expertise in finance, accounting, secretarial matters, and fund accounting. A Commerce graduate and MS in Accounting, he has held senior positions at Sparr Equipments, ICICI Ventures, and WestBridge Capital / Sequoia Capital India. He has built a robust network of 350+ VC/PE funds, family offices, and HNIs, and was instrumental in setting up a $150Mn SEBI Alternate Investment Fund. Ram currently advises companies in healthcare, ecommerce, and sportstech sectors.",
-  image: "/executive-founder.png",
-  socialLinks: {
-    linkedin: "#",
-    twitter: "#",
+// Combined team data
+const teamMembers: TeamMember[] = [
+  // Featured members (first row)
+  {
+    name: "K. Ramanathan (Ram)",
+    title: "Founder & CEO",
+    description:
+      "With over 35 years of financial leadership, Ram brings deep expertise in finance, accounting, secretarial matters, and fund accounting. A Commerce graduate and MS in Accounting, he has held senior positions at Sparr Equipments, ICICI Ventures, and WestBridge Capital / Sequoia Capital India.",
+    image: "/executive-founder.png",
+    featured: true,
+    socialLinks: {
+      linkedin: "#",
+      twitter: "#",
+    },
   },
-}
-
-const partnersData: TeamMember[] = [
   {
     name: "R. Gopalakrishnan",
     title: "Managing Partner",
     description:
       "Finance & Compliance A commerce graduate and CA Finalist, Gopal oversees all finance and compliance functions, bringing precision and regulatory clarity to our operations.",
     image: "/professional-female-financial-advisor.png",
+    featured: true,
     socialLinks: {
       linkedin: "#",
       twitter: "#",
@@ -51,18 +52,17 @@ const partnersData: TeamMember[] = [
     description:
       "Design & IT An accomplished artist and designer with an advanced diploma in animation, Karthik leads our IT and design initiatives, ensuring impactful presentations and seamless digital infrastructure.",
     image: "/senior-partner-portrait.png",
+    featured: true,
     socialLinks: {
       linkedin: "#",
     },
   },
-]
-
-const investmentTeamData: TeamMember[] = [
+  // Second row members
   {
     name: "Pramod B. R.",
     title: "Lead – VC/PE Strategy & M&A",
     description:
-      "Pramod leads the VC/PE, strategy consulting, MIS, Investor reporting & FP&A practice in the firm. He has previously worked with Zolostays as a core part of the investor relations & FP&A team. Prior to that, he worked in the US with Geodis logistics for 3 years. He holds a Master's in Mechanical Engineering.",
+      "Pramod leads the VC/PE, strategy consulting, MIS, Investor reporting & FP&A practice in the firm. He has previously worked with Zolostays as a core part of the investor relations & FP&A team.",
     image: "/investment-director-portrait.png",
     socialLinks: {
       linkedin: "#",
@@ -72,20 +72,17 @@ const investmentTeamData: TeamMember[] = [
     name: "Karthik Prabhu",
     title: "M&A Specialist & CFO Services",
     description:
-      "Karthik Prabhu is a CA, cleared CFA Level 1 & has 3+ years of experience in Corporate & Personal Finance, and Indirect & Direct Taxes. He has previously worked with BDO India LLP and Catamaran Ventures LLP. He handles the M&A function at StaticFlow LLP and also assists in the shared CFO services and PE/VC Analysis.",
+      "Karthik Prabhu is a CA, cleared CFA Level 1 & has 3+ years of experience in Corporate & Personal Finance, and Indirect & Direct Taxes. He has previously worked with BDO India LLP and Catamaran Ventures LLP.",
     image: "/ma-specialist-portrait.png",
     socialLinks: {
       linkedin: "#",
     },
   },
-]
-
-const financeTeamData: TeamMember[] = [
   {
     name: "Sunder Ramdas",
     title: "Head – Fund Accounting & Virtual CFO Services",
     description:
-      "Sunder Ramdas is a graduate in Commerce, holds a Master's degree in Financial Management - MBA Finance from NMIMS and is also a member of The Institute of Cost Accountants of India (ACMA). He spearheads the Fund Accounting Division and guides the team in the Virtual CFO Services. Sunder was a senior member of the Finance team at WestBridge Capital India and Sequoia Capital India and has over 23 years of experience in the VC Industry.",
+      "Sunder Ramdas is a graduate in Commerce, holds a Master's degree in Financial Management - MBA Finance from NMIMS and is also a member of The Institute of Cost Accountants of India (ACMA).",
     image: "/fund-accounting-lead-portrait.png",
     socialLinks: {
       linkedin: "#",
@@ -103,21 +100,6 @@ const financeTeamData: TeamMember[] = [
   },
 ]
 
-// Tab type
-type Tab = {
-  id: string
-  label: string
-  icon: React.ReactNode
-}
-
-// Define tabs
-const tabs: Tab[] = [
-  { id: "founder", label: "Founder", icon: <User className="h-4 w-4 mr-2" /> },
-  { id: "partners", label: "Partners", icon: <UserCheck className="h-4 w-4 mr-2" /> },
-  { id: "investment", label: "Investment Team", icon: <Briefcase className="h-4 w-4 mr-2" /> },
-  { id: "finance", label: "Finance Team", icon: <DollarSign className="h-4 w-4 mr-2" /> },
-]
-
 // Animation variants
 const fadeInUp = {
   hidden: { opacity: 0, y: 20 },
@@ -128,9 +110,17 @@ const fadeInUp = {
   },
 }
 
+const staggerContainer = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+}
+
 export default function TeamSection() {
-  // State for active tab
-  const [activeTab, setActiveTab] = useState("founder")
   const [mounted, setMounted] = useState(false)
 
   // Ensure client-side rendering is complete before showing content
@@ -138,108 +128,11 @@ export default function TeamSection() {
     setMounted(true)
   }, [])
 
-  // Handle tab click
-  const handleTabClick = (tabId: string) => {
-    setActiveTab(tabId)
-  }
+  if (!mounted) return null
 
-  // Render team member card
-  const renderTeamMemberCard = (member: TeamMember, index: number) => (
-    <Card className="overflow-hidden h-full" key={`member-${index}`}>
-      <div className="aspect-[4/3] relative">
-        <Image
-          src={member.image || "/placeholder.svg"}
-          alt={`${member.name} - ${member.title}`}
-          className="object-cover w-full h-full"
-          width={400}
-          height={300}
-          priority
-        />
-      </div>
-      <CardHeader>
-        <CardTitle>{member.name}</CardTitle>
-        <CardDescription>{member.title}</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <p className="text-sm text-muted-foreground mb-4">{member.description}</p>
-        <div className="flex space-x-4">
-          {member.socialLinks?.linkedin && (
-            <a href={member.socialLinks.linkedin} className="text-muted-foreground hover:text-primary">
-              <Linkedin className="h-5 w-5" />
-              <span className="sr-only">LinkedIn</span>
-            </a>
-          )}
-          {member.socialLinks?.twitter && (
-            <a href={member.socialLinks.twitter} className="text-muted-foreground hover:text-primary">
-              <Twitter className="h-5 w-5" />
-              <span className="sr-only">Twitter</span>
-            </a>
-          )}
-        </div>
-      </CardContent>
-    </Card>
-  )
-
-  // Render tab content based on active tab
-  const renderTabContent = () => {
-    if (!mounted) return null
-
-    switch (activeTab) {
-      case "founder":
-        return (
-          <div className="grid md:grid-cols-2 gap-8 items-center">
-            <div className="relative aspect-[4/3] md:h-[400px]">
-              <Image
-                src={founderData.image || "/placeholder.svg"}
-                alt={`${founderData.name} - ${founderData.title}`}
-                className="object-cover rounded-lg"
-                fill
-                priority
-              />
-            </div>
-            <div>
-              <h3 className="text-2xl font-bold mb-2">{founderData.name}</h3>
-              <p className="text-primary font-medium mb-4">{founderData.title}</p>
-              <p className="text-muted-foreground mb-6">{founderData.description}</p>
-              <div className="flex space-x-4">
-                {founderData.socialLinks?.linkedin && (
-                  <a href={founderData.socialLinks.linkedin} className="text-muted-foreground hover:text-primary">
-                    <Linkedin className="h-5 w-5" />
-                    <span className="sr-only">LinkedIn</span>
-                  </a>
-                )}
-                {founderData.socialLinks?.twitter && (
-                  <a href={founderData.socialLinks.twitter} className="text-muted-foreground hover:text-primary">
-                    <Twitter className="h-5 w-5" />
-                    <span className="sr-only">Twitter</span>
-                  </a>
-                )}
-              </div>
-            </div>
-          </div>
-        )
-      case "partners":
-        return (
-          <div className="grid md:grid-cols-2 gap-8">
-            {partnersData.map((partner, index) => renderTeamMemberCard(partner, index))}
-          </div>
-        )
-      case "investment":
-        return (
-          <div className="grid md:grid-cols-2 gap-8">
-            {investmentTeamData.map((member, index) => renderTeamMemberCard(member, index))}
-          </div>
-        )
-      case "finance":
-        return (
-          <div className="grid md:grid-cols-2 gap-8">
-            {financeTeamData.map((member, index) => renderTeamMemberCard(member, index))}
-          </div>
-        )
-      default:
-        return null
-    }
-  }
+  // Filter featured members (first row) and regular members (second row)
+  const featuredMembers = teamMembers.filter((member) => member.featured)
+  const regularMembers = teamMembers.filter((member) => !member.featured)
 
   return (
     <section id="team" className="py-16 md:py-24 relative overflow-hidden">
@@ -260,33 +153,97 @@ export default function TeamSection() {
           </p>
         </motion.div>
 
+        {/* Featured Members (First Row) */}
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          variants={fadeInUp}
-          className="max-w-5xl mx-auto"
+          variants={staggerContainer}
+          className="mb-12"
         >
-          {/* Custom Tab Navigation */}
-          <div className="grid grid-cols-2 md:grid-cols-4 mb-8 w-full">
-            {tabs.map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => handleTabClick(tab.id)}
-                className={`flex items-center justify-center py-2 px-4 text-sm font-medium transition-colors ${
-                  activeTab === tab.id ? "bg-primary text-white" : "bg-muted hover:bg-muted/80 text-foreground"
-                }`}
-                aria-selected={activeTab === tab.id}
-                role="tab"
-              >
-                {tab.icon}
-                {tab.label}
-              </button>
+          <h3 className="text-xl font-semibold mb-6 text-center md:text-left">Leadership</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {featuredMembers.map((member, index) => (
+              <motion.div key={`featured-${index}`} variants={fadeInUp}>
+                <Card className="h-full overflow-hidden">
+                  <div className="aspect-[4/3] relative">
+                    <Image
+                      src={member.image || "/placeholder.svg"}
+                      alt={`${member.name} - ${member.title}`}
+                      className="object-cover w-full h-full"
+                      width={400}
+                      height={300}
+                      priority
+                    />
+                  </div>
+                  <CardHeader>
+                    <CardTitle>{member.name}</CardTitle>
+                    <CardDescription>{member.title}</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground mb-4">{member.description}</p>
+                    <div className="flex space-x-4">
+                      {member.socialLinks?.linkedin && (
+                        <a href={member.socialLinks.linkedin} className="text-muted-foreground hover:text-primary">
+                          <Linkedin className="h-5 w-5" />
+                          <span className="sr-only">LinkedIn</span>
+                        </a>
+                      )}
+                      {member.socialLinks?.twitter && (
+                        <a href={member.socialLinks.twitter} className="text-muted-foreground hover:text-primary">
+                          <Twitter className="h-5 w-5" />
+                          <span className="sr-only">Twitter</span>
+                        </a>
+                      )}
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
             ))}
           </div>
+        </motion.div>
 
-          {/* Tab Content */}
-          <div className="mt-6 bg-background rounded-lg border p-6">{renderTabContent()}</div>
+        {/* Regular Members (Second Row) */}
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer}>
+          <h3 className="text-xl font-semibold mb-6 text-center md:text-left">Team Members</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {regularMembers.map((member, index) => (
+              <motion.div key={`regular-${index}`} variants={fadeInUp}>
+                <Card className="h-full overflow-hidden">
+                  <div className="aspect-[4/3] relative">
+                    <Image
+                      src={member.image || "/placeholder.svg"}
+                      alt={`${member.name} - ${member.title}`}
+                      className="object-cover w-full h-full"
+                      width={400}
+                      height={300}
+                    />
+                  </div>
+                  <CardHeader className="p-4">
+                    <CardTitle className="text-lg">{member.name}</CardTitle>
+                    <CardDescription className="text-sm">{member.title}</CardDescription>
+                  </CardHeader>
+                  <CardContent className="p-4 pt-0">
+                    <p className="text-xs text-muted-foreground mb-3 line-clamp-3">{member.description}</p>
+                    <div className="flex space-x-3">
+                      {member.socialLinks?.linkedin && (
+                        <a href={member.socialLinks.linkedin} className="text-muted-foreground hover:text-primary">
+                          <Linkedin className="h-4 w-4" />
+                          <span className="sr-only">LinkedIn</span>
+                        </a>
+                      )}
+                      {member.socialLinks?.twitter && (
+                        <a href={member.socialLinks.twitter} className="text-muted-foreground hover:text-primary">
+                          <Twitter className="h-4 w-4" />
+                          <span className="sr-only">Twitter</span>
+                        </a>
+                      )}
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
         </motion.div>
       </div>
     </section>

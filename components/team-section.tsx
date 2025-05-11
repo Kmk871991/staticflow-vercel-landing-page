@@ -27,7 +27,7 @@ const teamMembers: TeamMember[] = [
     title: "Founder & CEO",
     description:
       "With over 35 years of financial leadership, Ram brings deep expertise in finance, accounting, secretarial matters, and fund accounting. A Commerce graduate and MS in Accounting, he has held senior positions at Sparr Equipments, ICICI Ventures, and WestBridge Capital / Sequoia Capital India.",
-    image: "/executive-founder.png",
+    image: "/team/leadership/ram.png",
     featured: true,
     socialLinks: {
       linkedin: "#",
@@ -39,7 +39,7 @@ const teamMembers: TeamMember[] = [
     title: "Managing Partner",
     description:
       "Finance & Compliance A commerce graduate and CA Finalist, Gopal oversees all finance and compliance functions, bringing precision and regulatory clarity to our operations.",
-    image: "/professional-female-financial-advisor.png",
+    image: "/team/leadership/gopal.png",
     featured: true,
     socialLinks: {
       linkedin: "#",
@@ -51,7 +51,7 @@ const teamMembers: TeamMember[] = [
     title: "Managing Partner",
     description:
       "Design & IT An accomplished artist and designer with an advanced diploma in animation, Karthik leads our IT and design initiatives, ensuring impactful presentations and seamless digital infrastructure.",
-    image: "/senior-partner-portrait.png",
+    image: "/team/leadership/karthik.png",
     featured: true,
     socialLinks: {
       linkedin: "#",
@@ -63,7 +63,7 @@ const teamMembers: TeamMember[] = [
     title: "Lead – VC/PE Strategy & M&A",
     description:
       "Pramod leads the VC/PE, strategy consulting, MIS, Investor reporting & FP&A practice in the firm. He has previously worked with Zolostays as a core part of the investor relations & FP&A team.",
-    image: "/investment-director-portrait.png",
+    image: "/team/members/pramod.png",
     socialLinks: {
       linkedin: "#",
     },
@@ -73,7 +73,7 @@ const teamMembers: TeamMember[] = [
     title: "M&A Specialist & CFO Services",
     description:
       "Karthik Prabhu is a CA, cleared CFA Level 1 & has 3+ years of experience in Corporate & Personal Finance, and Indirect & Direct Taxes. He has previously worked with BDO India LLP and Catamaran Ventures LLP.",
-    image: "/ma-specialist-portrait.png",
+    image: "/team/members/karthik-p.png",
     socialLinks: {
       linkedin: "#",
     },
@@ -83,7 +83,7 @@ const teamMembers: TeamMember[] = [
     title: "Head – Fund Accounting & Virtual CFO Services",
     description:
       "Sunder Ramdas is a graduate in Commerce, holds a Master's degree in Financial Management - MBA Finance from NMIMS and is also a member of The Institute of Cost Accountants of India (ACMA).",
-    image: "/fund-accounting-lead-portrait.png",
+    image: "/team/members/sunder.png",
     socialLinks: {
       linkedin: "#",
     },
@@ -93,7 +93,7 @@ const teamMembers: TeamMember[] = [
     title: "Finance & Compliance Analyst",
     description:
       "K Prajwal is a graduate in commerce and is pursuing CA final at the Institute of Chartered Accountants of India. He oversees the Finance, accounting and compliance for the clients.",
-    image: "/finance-compliance-portrait.png",
+    image: "/team/members/prajwal.png",
     socialLinks: {
       linkedin: "#",
     },
@@ -122,6 +122,7 @@ const staggerContainer = {
 
 export default function TeamSection() {
   const [mounted, setMounted] = useState(false)
+  const [imageErrors, setImageErrors] = useState<Record<string, boolean>>({})
 
   // Ensure client-side rendering is complete before showing content
   useEffect(() => {
@@ -133,6 +134,23 @@ export default function TeamSection() {
   // Filter featured members (first row) and regular members (second row)
   const featuredMembers = teamMembers.filter((member) => member.featured)
   const regularMembers = teamMembers.filter((member) => !member.featured)
+
+  // Handle image error by setting a flag for that specific image
+  const handleImageError = (imagePath: string) => {
+    setImageErrors((prev) => ({
+      ...prev,
+      [imagePath]: true,
+    }))
+    console.log(`Failed to load image: ${imagePath}`)
+  }
+
+  // Get image source with fallback to placeholder if there was an error
+  const getImageSrc = (imagePath: string) => {
+    if (imageErrors[imagePath]) {
+      return `/placeholder.svg?height=300&width=400&query=professional`
+    }
+    return imagePath
+  }
 
   return (
     <section id="team" className="py-16 md:py-24 relative overflow-hidden">
@@ -168,12 +186,13 @@ export default function TeamSection() {
                 <Card className="h-full overflow-hidden">
                   <div className="aspect-[4/3] relative">
                     <Image
-                      src={member.image || "/placeholder.svg"}
+                      src={getImageSrc(member.image) || "/placeholder.svg"}
                       alt={`${member.name} - ${member.title}`}
                       className="object-cover w-full h-full"
                       width={400}
                       height={300}
                       priority
+                      onError={() => handleImageError(member.image)}
                     />
                   </div>
                   <CardHeader>
@@ -212,11 +231,12 @@ export default function TeamSection() {
                 <Card className="h-full overflow-hidden">
                   <div className="aspect-[4/3] relative">
                     <Image
-                      src={member.image || "/placeholder.svg"}
+                      src={getImageSrc(member.image) || "/placeholder.svg"}
                       alt={`${member.name} - ${member.title}`}
                       className="object-cover w-full h-full"
                       width={400}
                       height={300}
+                      onError={() => handleImageError(member.image)}
                     />
                   </div>
                   <CardHeader className="p-4">

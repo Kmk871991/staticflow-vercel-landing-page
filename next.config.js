@@ -7,8 +7,10 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   images: {
-    unoptimized: true,
+    domains: [],
+    remotePatterns: [],
+    unoptimized: true, // Set to true to disable image optimization which can help with local image issues
   },
 }
 
-export default nextConfig
+module.exports = nextConfig

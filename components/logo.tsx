@@ -12,14 +12,13 @@ export function Logo({ size = "default" }: { size?: "small" | "default" | "large
   const { width, height, className } = sizes[size]
 
   // Check if we're using the image or fallback
-  const useImage = false // Set this to true when you have your image ready
+  const useImage = true // Set this to true when you have your image ready
 
   return (
     <Link href="/#home" className="flex items-center gap-2">
       {useImage ? (
         <Image
           src="logo.png" // Just place your logo in the public folder
-          alt="StaticFlow Logo"
           width={width}
           height={height}
           className={className}

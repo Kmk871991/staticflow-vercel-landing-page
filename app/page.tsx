@@ -65,6 +65,22 @@ export default function Home() {
     },
   }
 
+  // Add state for managing tab selection
+  const [activeTab, setActiveTab] = useState("founder")
+
+  // Ensure tabs are properly hydrated
+  useEffect(() => {
+    // Force a re-render after mount to ensure tabs are properly hydrated
+    if (mounted) {
+      // Small delay to ensure DOM is fully ready
+      const timer = setTimeout(() => {
+        setActiveTab("founder")
+      }, 200)
+
+      return () => clearTimeout(timer)
+    }
+  }, [mounted])
+
   // Ensure tabs are properly hydrated
   useEffect(() => {
     // Force a re-render after mount to ensure tabs are properly hydrated
@@ -466,7 +482,7 @@ export default function Home() {
             </motion.div>
 
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
-              <Tabs defaultValue="accounting" className="max-w-4xl mx-auto">
+              <Tabs defaultValue="accounting" className="max-w-4xl mx-auto" key="cfo-tabs">
                 <div className="flex flex-col gap-4 mb-8">
                   <TabsList className="grid grid-cols-2 md:grid-cols-4">
                     <TabsTrigger value="accounting">Accounting & Tax</TabsTrigger>
@@ -921,21 +937,21 @@ export default function Home() {
               variants={fadeInUp}
               className="max-w-5xl mx-auto"
             >
-              <Tabs defaultValue="founder" className="w-full" key="team-tabs">
+              <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full" key="team-tabs">
                 <TabsList className="grid grid-cols-2 md:grid-cols-4 mb-8 w-full">
-                  <TabsTrigger value="founder">
+                  <TabsTrigger value="founder" key="founder-tab">
                     <User className="h-4 w-4 mr-2" />
                     Founder
                   </TabsTrigger>
-                  <TabsTrigger value="partners">
+                  <TabsTrigger value="partners" key="partners-tab">
                     <UserCheck className="h-4 w-4 mr-2" />
                     Partners
                   </TabsTrigger>
-                  <TabsTrigger value="investment">
+                  <TabsTrigger value="investment" key="investment-tab">
                     <Briefcase className="h-4 w-4 mr-2" />
                     Investment Team
                   </TabsTrigger>
-                  <TabsTrigger value="finance">
+                  <TabsTrigger value="finance" key="finance-tab">
                     <DollarSign className="h-4 w-4 mr-2" />
                     Finance Team
                   </TabsTrigger>

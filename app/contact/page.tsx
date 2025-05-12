@@ -104,8 +104,8 @@ export default function ContactPage() {
                   <div>
                     <h3 className="font-semibold mb-1">Email Us</h3>
                     <p className="text-sm text-muted-foreground mb-2">For general inquiries and information</p>
-                    <a href="mailto:info@staticflow.com" className="text-primary hover:underline">
-                      info@staticflow.com
+                    <a href="mailto:info@staticflow.in" className="text-primary hover:underline">
+                      info@staticflow.in
                     </a>
                   </div>
                 </div>
@@ -118,7 +118,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-semibold mb-1">Call Us</h3>
-                    <p className="text-sm text-muted-foreground mb-2">Monday to Friday, 9am to 6pm</p>
+                    <p className="text-sm text-muted-foreground mb-2">Monday to Friday, 9am to 5pm</p>
                     <a href="tel:+1234567890" className="text-primary hover:underline">
                       +1 (234) 567-890
                     </a>
@@ -135,11 +135,13 @@ export default function ContactPage() {
                     <h3 className="font-semibold mb-1">Visit Us</h3>
                     <p className="text-sm text-muted-foreground mb-2">Our office location</p>
                     <address className="not-italic text-primary">
-                      123 Financial District
+                      Regd. Office: 
+                      <br/>
+                      23, 6th Main Road,
                       <br />
-                      Suite 456
+                      Mathikere Extension,
                       <br />
-                      New York, NY 10001
+                      Bengaluru-560054
                     </address>
                   </div>
                 </div>

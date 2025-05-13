@@ -28,6 +28,7 @@ import {
 } from "lucide-react"
 import { Logo } from "@/components/logo"
 import TeamSection from "@/components/team-section"
+import { submitContactForm } from "@/lib/actions"
 
 export default function Home() {
   const { theme, setTheme } = useTheme()
@@ -1073,7 +1074,7 @@ export default function Home() {
                   achieve your financial goals.
                 </p>
               </div>
-              <form action="/thank-you" method="GET" className="grid md:grid-cols-2 gap-6">
+              <form action={submitContactForm} className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-4">
                   <div className="space-y-2">
                     <label htmlFor="name" className="text-sm font-medium">
@@ -1131,8 +1132,8 @@ export default function Home() {
                   </div>
                 </div>
                 <div className="md:col-span-2 text-center">
-                  <Button asChild size="lg" className="w-full md:w-auto">
-                    <Link href="/thank-you">Schedule Consultation</Link>
+                  <Button type="submit" size="lg" className="w-full md:w-auto">
+                    Schedule Consultation
                   </Button>
                 </div>
               </form>

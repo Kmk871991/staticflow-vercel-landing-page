@@ -1069,9 +1069,6 @@ export default function Home() {
               className="text-center mb-12"
             >
               <h2 className="text-3xl font-bold mb-4">Get in Touch</h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
-                Schedule a consultation with our expert team to discuss how we can help you achieve your financial goals
-              </p>
             </motion.div>
 
             <div className="max-w-lg mx-auto">

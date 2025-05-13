@@ -28,7 +28,7 @@ import {
 } from "lucide-react"
 import { Logo } from "@/components/logo"
 import TeamSection from "@/components/team-section"
-import { submitContactForm } from "@/lib/actions"
+import { ContactSection } from "@/components/contact-section"
 
 export default function Home() {
   const { theme, setTheme } = useTheme()
@@ -1074,69 +1074,7 @@ export default function Home() {
                   achieve your financial goals.
                 </p>
               </div>
-              <form action={submitContactForm} className="grid md:grid-cols-2 gap-6">
-                <div className="space-y-4">
-                  <div className="space-y-2">
-                    <label htmlFor="name" className="text-sm font-medium">
-                      Name
-                    </label>
-                    <input
-                      id="name"
-                      name="name"
-                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                      placeholder="Enter your name"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label htmlFor="email" className="text-sm font-medium">
-                      Email
-                    </label>
-                    <input
-                      id="email"
-                      name="email"
-                      type="email"
-                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                      placeholder="Enter your email"
-                    />
-                  </div>
-                </div>
-                <div className="space-y-4">
-                  <div className="space-y-2">
-                    <label htmlFor="service" className="text-sm font-medium">
-                      Service of Interest
-                    </label>
-                    <select
-                      id="service"
-                      name="service"
-                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                    >
-                      <option value="">Select a service</option>
-                      <option value="fundraising">Fundraising Services</option>
-                      <option value="cfo">Virtual CFO Services</option>
-                      <option value="ma">Mergers & Acquisitions</option>
-                      <option value="aif">AIF Fund Administration</option>
-                      <option value="trust">Private Trust Management</option>
-                      <option value="other">Other Services</option>
-                    </select>
-                  </div>
-                  <div className="space-y-2">
-                    <label htmlFor="message" className="text-sm font-medium">
-                      Message
-                    </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      className="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                      placeholder="Briefly describe your needs"
-                    />
-                  </div>
-                </div>
-                <div className="md:col-span-2 text-center">
-                  <Button type="submit" size="lg" className="w-full md:w-auto">
-                    Schedule Consultation
-                  </Button>
-                </div>
-              </form>
+              <ContactSection />
             </motion.div>
           </div>
         </section>

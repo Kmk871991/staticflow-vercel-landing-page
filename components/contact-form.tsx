@@ -1,37 +1,52 @@
 "use client"
 
+import type React from "react"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { submitContactForm } from "@/app/actions/contact-form"
+import { useRouter } from "next/navigation"
 
 export function ContactForm() {
-  const [formState, setFormState] = useState<{
-    success?: boolean
-    message?: string
-    isSubmitting: boolean
-  }>({
-    isSubmitting: false,
-  })
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const router = useRouter()
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setIsSubmitting(true)
+    setError(null)
+
+    const formData = new FormData(e.currentTarget)
+
+    try {
+      // Use the API route instead of direct Supabase access
+      const response = await fetch("/api/submit-contact", {
+        method: "POST",
+        body: formData,
+      })
+
+      if (!response.ok) {
+        const errorData = await response.json()
+        throw new Error(errorData.message || "Form submission failed")
+      }
+
+      // Redirect to thank you page
+      router.push("/thank-you")
+    } catch (error) {
+      console.error("Form submission error:", error)
+      setError(error instanceof Error ? error.message : "An error occurred. Please try again.")
+      setIsSubmitting(false)
+    }
+  }
 
   return (
     <Card className="border-0 shadow-lg">
       <CardContent className="p-6">
         <h3 className="text-xl font-bold mb-4">Schedule a Consultation</h3>
 
-        {formState.message && (
-          <div
-            className={`mb-4 p-3 rounded-md text-sm ${
-              formState.success
-                ? "bg-green-50 text-green-800 dark:bg-green-900/20 dark:text-green-400"
-                : "bg-red-50 text-red-800 dark:bg-red-900/20 dark:text-red-400"
-            }`}
-          >
-            {formState.message}
-          </div>
-        )}
+        {error && <div className="mb-4 p-3 bg-red-50 text-red-700 rounded-md text-sm">{error}</div>}
 
-        <form action={submitContactForm} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
             <label htmlFor="name" className="text-sm font-medium">
               Name <span className="text-red-500">*</span>
@@ -92,8 +107,8 @@ export function ContactForm() {
             />
           </div>
 
-          <Button type="submit" className="w-full" onClick={() => setFormState({ isSubmitting: true })}>
-            {formState.isSubmitting ? "Submitting..." : "Schedule Consultation"}
+          <Button type="submit" className="w-full" disabled={isSubmitting}>
+            {isSubmitting ? "Submitting..." : "Schedule Consultation"}
           </Button>
         </form>
       </CardContent>

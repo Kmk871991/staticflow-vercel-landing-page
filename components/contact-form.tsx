@@ -1,11 +1,9 @@
 "use client"
 
-import type React from "react"
-
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { submitContactFormToSupabase } from "@/app/actions/supabase-contact"
+import { submitContactForm } from "@/app/actions/contact-form"
 
 export function ContactForm() {
   const [formState, setFormState] = useState<{
@@ -15,31 +13,6 @@ export function ContactForm() {
   }>({
     isSubmitting: false,
   })
-
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    setFormState({ isSubmitting: true })
-
-    const formData = new FormData(event.currentTarget)
-
-    try {
-      // This will either redirect to thank you page or return an error
-      const result = await submitContactFormToSupabase(formData)
-
-      // If we get here, it means there was an error (no redirect happened)
-      setFormState({
-        success: result.success,
-        message: result.message,
-        isSubmitting: false,
-      })
-    } catch (error) {
-      setFormState({
-        success: false,
-        message: "An error occurred while submitting your request. Please try again later.",
-        isSubmitting: false,
-      })
-    }
-  }
 
   return (
     <Card className="border-0 shadow-lg">
@@ -58,7 +31,7 @@ export function ContactForm() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form action={submitContactForm} className="space-y-4">
           <div className="space-y-2">
             <label htmlFor="name" className="text-sm font-medium">
               Name <span className="text-red-500">*</span>
@@ -119,7 +92,7 @@ export function ContactForm() {
             />
           </div>
 
-          <Button type="submit" className="w-full" disabled={formState.isSubmitting}>
+          <Button type="submit" className="w-full" onClick={() => setFormState({ isSubmitting: true })}>
             {formState.isSubmitting ? "Submitting..." : "Schedule Consultation"}
           </Button>
         </form>

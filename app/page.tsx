@@ -28,7 +28,8 @@ import {
 } from "lucide-react"
 import { Logo } from "@/components/logo"
 import TeamSection from "@/components/team-section"
-import { ContactSection } from "@/components/contact-section"
+// Add the import for SimpleTestForm at the top of the file with the other imports
+import { SimpleTestForm } from "@/components/simple-test-form"
 
 export default function Home() {
   const { theme, setTheme } = useTheme()
@@ -1057,7 +1058,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Contact CTA - Updated to redirect to thank-you page */}
+        {/* Contact Section */}
         <section id="contact" className="py-16 md:py-24 bg-muted/50">
           <div className="container px-4">
             <motion.div
@@ -1065,17 +1066,17 @@ export default function Home() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeInUp}
-              className="max-w-3xl mx-auto backdrop-blur-md bg-background/60 border rounded-xl shadow-lg p-8"
+              className="text-center mb-12"
             >
-              <div className="text-center mb-8">
-                <h2 className="text-3xl font-bold mb-4">Ready to Transform Your Financial Future?</h2>
-                <p className="text-muted-foreground">
-                  Schedule a consultation with our expert team to discuss your specific needs and how we can help you
-                  achieve your financial goals.
-                </p>
-              </div>
-              <ContactSection />
+              <h2 className="text-3xl font-bold mb-4">Get in Touch</h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Schedule a consultation with our expert team to discuss how we can help you achieve your financial goals
+              </p>
             </motion.div>
+
+            <div className="max-w-lg mx-auto">
+              <SimpleTestForm />
+            </div>
           </div>
         </section>
 

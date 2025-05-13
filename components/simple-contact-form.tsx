@@ -38,8 +38,13 @@ export function SimpleContactForm() {
   }
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
-      <h2 className="text-2xl font-bold mb-6">Schedule a Consultation</h2>
+    <div className="backdrop-blur-md bg-background/60 border rounded-xl shadow-lg p-6 md:p-8">
+      {/* Single heading and description */}
+      <h2 className="text-2xl font-bold mb-4">Ready to Transform Your Financial Future?</h2>
+      <p className="text-muted-foreground mb-6">
+        Schedule a consultation with our expert team to discuss your specific needs and how we can help you achieve your
+        financial goals.
+      </p>
 
       {error && (
         <div className="mb-6 p-4 bg-red-50 text-red-700 dark:bg-red-900/20 dark:text-red-400 rounded-md">{error}</div>
@@ -55,7 +60,7 @@ export function SimpleContactForm() {
             name="name"
             type="text"
             required
-            className="w-full p-2 border rounded-md"
+            className="w-full p-2 border rounded-md bg-gray-100 dark:bg-gray-100 text-gray-900"
             placeholder="Your name"
           />
         </div>
@@ -69,7 +74,7 @@ export function SimpleContactForm() {
             name="email"
             type="email"
             required
-            className="w-full p-2 border rounded-md"
+            className="w-full p-2 border rounded-md bg-gray-100 dark:bg-gray-100 text-gray-900"
             placeholder="Your email"
           />
         </div>
@@ -78,7 +83,12 @@ export function SimpleContactForm() {
           <label htmlFor="service" className="block text-sm font-medium mb-1">
             Service of Interest <span className="text-red-500">*</span>
           </label>
-          <select id="service" name="service" required className="w-full p-2 border rounded-md">
+          <select
+            id="service"
+            name="service"
+            required
+            className="w-full p-2 border rounded-md bg-gray-100 dark:bg-gray-100 text-gray-900"
+          >
             <option value="">Select a service</option>
             <option value="fundraising">Fundraising Services</option>
             <option value="cfo">Virtual CFO Services</option>
@@ -98,7 +108,7 @@ export function SimpleContactForm() {
             id="message"
             name="message"
             rows={4}
-            className="w-full p-2 border rounded-md"
+            className="w-full p-2 border rounded-md bg-gray-100 dark:bg-gray-100 text-gray-900"
             placeholder="Tell us about your needs"
           ></textarea>
         </div>

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
 
 // Replace with your actual email address
-const ADMIN_EMAIL = "admin@staticflow.com"
+const ADMIN_EMAIL = "info@staticflow.in"
 
 export async function POST(request: Request) {
   try {

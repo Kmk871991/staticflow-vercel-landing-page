@@ -21,12 +21,15 @@ import {
   ArrowRight,
   Menu,
   X,
-  Github,
-  Linkedin,
-  Twitter,
   FileSpreadsheet,
   Handshake,
+  UserPlus,
+  Network,
 } from "lucide-react"
+import { Logo } from "@/components/logo"
+import TeamSection from "@/components/team-section"
+// Add the import for SimpleTestForm at the top of the file with the other imports
+import { SimpleTestForm } from "@/components/simple-test-form"
 
 export default function Home() {
   const { theme, setTheme } = useTheme()
@@ -61,13 +64,10 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="sticky top-0 z-50 w-full border-b backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      {/* Header with light blue-gray background */}
+      <header className="sticky top-0 z-50 w-full border-b backdrop-blur supports-[backdrop-filter]:bg-[#e6f5ff]/80 dark:supports-[backdrop-filter]:bg-[#0a1a24]/80">
         <div className="container flex h-16 items-center justify-between">
-          <Link href="/#home" className="flex items-center gap-2">
-            <Image src="https://github.com/Kmk871991/StaticFlow_Vercel_LandingPage/tree/7dfaabb331eee6e5d181503d68f308cc91290cfd/public/logo.png" width={40} height={40} className="h-8 w-auto" />
-            <span className="text-xl font-bold">StaticFlow</span>
-          </Link>
+          <Logo />
 
           <nav className="hidden md:flex items-center gap-6">
             <Link href="#" className="text-sm font-medium transition-colors hover:text-primary">
@@ -131,7 +131,7 @@ export default function Home() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t"
+            className="md:hidden border-t bg-[#e6f5ff]/90 dark:bg-[#0a1a24]/90"
           >
             <div className="container py-4 flex flex-col space-y-4">
               <Link
@@ -189,11 +189,10 @@ export default function Home() {
       </header>
 
       <main>
-        {/* Hero Section */}
-        <section id="home" className="relative overflow-hidden">
-          {/* Background Image */}
-          <div className="absolute inset-0 bg-[url('/assets/hero-bg.jpg')] bg-cover bg-center opacity-10 dark:opacity-5"></div>
+        {/* Rest of the content remains the same until Virtual CFO section */}
 
+        {/* Hero Section - Background image removed */}
+        <section id="home" className="relative overflow-hidden">
           {/* Embossed Logo Background Effect */}
           <div className="embossed-logo absolute inset-0 opacity-5 dark:opacity-10"></div>
 
@@ -298,12 +297,12 @@ export default function Home() {
                 variants={fadeInUp}
                 className="relative h-[400px] rounded-lg overflow-hidden"
               >
-                <Image src="/assets/about-image.jpg" alt="StaticFlow team" fill className="object-cover" priority />
+                <Image src="/financial-team-meeting.png" alt="StaticFlow team" fill className="object-cover" priority />
               </motion.div>
               <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
                 <h3 className="text-2xl font-bold mb-4">Our Story</h3>
                 <p className="text-muted-foreground mb-4">
-                  Founded in 2015, StaticFlow began with a simple mission: to provide businesses with the financial
+                  Founded in 2020, StaticFlow began with a simple mission: to provide businesses with the financial
                   expertise they need to thrive in an increasingly complex economic environment.
                 </p>
                 <p className="text-muted-foreground mb-6">
@@ -352,22 +351,22 @@ export default function Home() {
                       <TrendingUp className="h-6 w-6 text-primary" />
                     </div>
                     <CardTitle>Fundraising Services</CardTitle>
-                    <CardDescription>Connecting startups with our network of 400 investors</CardDescription>
+                    <CardDescription>Connecting startups with our network of 350+ investors</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <p className="text-sm text-muted-foreground">We are with you from pitch deck to payout:</p>
                     <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
                       <li className="flex items-start gap-2">
                         <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                        <span>Fundraising structuring and gap analysis</span>
+                        <span>Equity fundraising from seed to pre-IPO</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                        <span>Equity and convertible notes from seed to pre-IPO</span>
+                        <span>Debt fundraising from various financial institutions</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                        <span>Debt fundraising</span>
+                        <span>Special situations and alternative funding options</span>
                       </li>
                     </ul>
                   </CardContent>
@@ -390,7 +389,7 @@ export default function Home() {
                     <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
                       <li className="flex items-start gap-2">
                         <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                        <span>Accounting, tax & regulatory compliance</span>
+                        <span>Finance, accounting & compliance services</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
@@ -411,25 +410,25 @@ export default function Home() {
                     <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
                       <LineChart className="h-6 w-6 text-primary" />
                     </div>
-                    <CardTitle>Strategic Budgeting</CardTitle>
-                    <CardDescription>Data-driven financial planning and forecasting</CardDescription>
+                    <CardTitle>Fund Accounting & Compliance</CardTitle>
+                    <CardDescription>Specialized services for VCs and AIFs</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <p className="text-sm text-muted-foreground">
-                      Align your financial resources with your business objectives:
+                      End-to-end fund management and regulatory expertise:
                     </p>
                     <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
                       <li className="flex items-start gap-2">
                         <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                        <span>Annual and multi-year budget development</span>
+                        <span>NAV calculations and investor reporting</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                        <span>Cash flow forecasting and management</span>
+                        <span>SEBI compliance and regulatory reporting</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                        <span>Scenario planning and sensitivity analysis</span>
+                        <span>Capital call and distribution management</span>
                       </li>
                     </ul>
                   </CardContent>
@@ -439,7 +438,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Virtual CFO Services */}
+        {/* Virtual CFO Services - Updated to match the image with better mobile spacing */}
         <section id="cfo" className="py-16 md:py-24">
           <div className="container px-4">
             <motion.div
@@ -456,18 +455,35 @@ export default function Home() {
             </motion.div>
 
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
-              <Tabs defaultValue="accounting" className="max-w-4xl mx-auto">
+              <Tabs defaultValue="accounting" className="max-w-4xl mx-auto" key="cfo-tabs">
                 <div className="flex flex-col gap-4 mb-8">
-                  <TabsList className="grid grid-cols-2 md:grid-cols-4">
-                    <TabsTrigger value="accounting">Accounting & Tax</TabsTrigger>
-                    <TabsTrigger value="planning">Financial Planning</TabsTrigger>
-                    <TabsTrigger value="reporting">MIS Reporting</TabsTrigger>
-                    <TabsTrigger value="compliance">Audit & Compliance</TabsTrigger>
+                  {/* Updated to match the image with better spacing */}
+                  <TabsList className="grid grid-cols-2 md:grid-cols-2 gap-1">
+                    <TabsTrigger value="accounting" className="py-3 bg-[#f0f4f8] dark:bg-[#1a2a36]">
+                      Accounting & Tax
+                    </TabsTrigger>
+                    <TabsTrigger value="planning" className="py-3 bg-[#f0f4f8] dark:bg-[#1a2a36]">
+                      Financial Planning
+                    </TabsTrigger>
                   </TabsList>
-                  <TabsList className="grid grid-cols-3">
-                    <TabsTrigger value="fund">Fund/AIF Setup</TabsTrigger>
-                    <TabsTrigger value="ma">M&A</TabsTrigger>
-                    <TabsTrigger value="trust">Private Trust</TabsTrigger>
+                  <TabsList className="grid grid-cols-2 md:grid-cols-2 gap-1">
+                    <TabsTrigger value="reporting" className="py-3 bg-[#f0f4f8] dark:bg-[#1a2a36]">
+                      MIS Reporting
+                    </TabsTrigger>
+                    <TabsTrigger value="compliance" className="py-3 bg-[#f0f4f8] dark:bg-[#1a2a36]">
+                      Audit & Compliance
+                    </TabsTrigger>
+                  </TabsList>
+                  <TabsList className="grid grid-cols-3 md:grid-cols-3 gap-1">
+                    <TabsTrigger value="fund" className="py-3 bg-[#f0f4f8] dark:bg-[#1a2a36]">
+                      Fund/AIF Setup
+                    </TabsTrigger>
+                    <TabsTrigger value="ma" className="py-3 bg-[#f0f4f8] dark:bg-[#1a2a36]">
+                      M&A
+                    </TabsTrigger>
+                    <TabsTrigger value="trust" className="py-3 bg-[#f0f4f8] dark:bg-[#1a2a36]">
+                      Private Trust
+                    </TabsTrigger>
                   </TabsList>
                 </div>
 
@@ -510,6 +526,7 @@ export default function Home() {
                   </div>
                 </TabsContent>
 
+                {/* Other tab contents remain the same */}
                 <TabsContent value="planning" className="p-6 bg-background rounded-lg border">
                   <div className="grid md:grid-cols-2 gap-8">
                     <div>
@@ -749,24 +766,24 @@ export default function Home() {
                 className="backdrop-blur-md bg-background/60 border rounded-xl shadow-md p-6"
               >
                 <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                  <Shield className="h-6 w-6 text-primary" />
+                  <Handshake className="h-6 w-6 text-primary" />
                 </div>
-                <h3 className="text-xl font-semibold mb-4">Legal & Compliance</h3>
+                <h3 className="text-xl font-semibold mb-4">Mergers & Acquisitions</h3>
                 <p className="text-muted-foreground mb-6">
-                  Comprehensive legal and compliance services to protect your business and ensure regulatory adherence.
+                  End-to-end M&A support for companies looking to be acquired or seeking acquisitions.
                 </p>
                 <ul className="space-y-3">
                   <li className="flex items-start gap-2">
                     <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                    <span>Regulatory compliance assessment and implementation</span>
+                    <span>Deal sourcing through our vast network</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                    <span>Contract review and negotiation support</span>
+                    <span>Deal structuring for win-win transactions</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                    <span>Intellectual property protection strategies</span>
+                    <span>Valuation and due diligence facilitation</span>
                   </li>
                 </ul>
                 <Button asChild variant="ghost" className="mt-6 group">
@@ -785,24 +802,24 @@ export default function Home() {
                 className="backdrop-blur-md bg-background/60 border rounded-xl shadow-md p-6"
               >
                 <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                  <Users className="h-6 w-6 text-primary" />
+                  <FileSpreadsheet className="h-6 w-6 text-primary" />
                 </div>
-                <h3 className="text-xl font-semibold mb-4">Network of Professionals</h3>
+                <h3 className="text-xl font-semibold mb-4">Fund Setup & Private Trusts</h3>
                 <p className="text-muted-foreground mb-6">
-                  Access to our extensive network of industry experts, advisors, and service providers.
+                  Expert guidance in establishing investment vehicles and managing private trusts.
                 </p>
                 <ul className="space-y-3">
                   <li className="flex items-start gap-2">
                     <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                    <span>Connections to over 400 active investors</span>
+                    <span>SEBI/GIFT CITY AIF and offshore fund setup</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                    <span>Industry-specific advisors and consultants</span>
+                    <span>Private trust structuring and formation</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                    <span>Strategic partnership opportunities</span>
+                    <span>Ongoing operations and compliance management</span>
                   </li>
                 </ul>
                 <Button asChild variant="ghost" className="mt-6 group">
@@ -816,11 +833,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Team Section */}
-        <section id="team" className="py-16 md:py-24 relative overflow-hidden">
-          {/* Embossed Logo Background Effect */}
-          <div className="embossed-logo absolute inset-0 opacity-5 dark:opacity-10"></div>
-
+        {/* Why Choose StaticFlow Section */}
+        <section className="py-16 md:py-24 bg-muted/50">
           <div className="container px-4">
             <motion.div
               initial="hidden"
@@ -829,9 +843,9 @@ export default function Home() {
               variants={fadeInUp}
               className="text-center mb-12"
             >
-              <h2 className="text-3xl font-bold mb-4">Our Expert Team</h2>
+              <h2 className="text-3xl font-bold mb-4">Why Choose StaticFlow</h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                Meet our team of experienced financial professionals dedicated to your success
+                Our expertise and approach set us apart in delivering exceptional financial services
               </p>
             </motion.div>
 
@@ -840,106 +854,203 @@ export default function Home() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={staggerContainer}
-              className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto"
+              className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto"
+            >
+              <motion.div variants={fadeInUp} className="bg-background rounded-lg p-6 shadow-sm border">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                  <Users className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-3">Expert Team</h3>
+                <p className="text-muted-foreground">
+                  Led by professionals with 30+ years of experience in investment banking, venture capital, and
+                  corporate finance.
+                </p>
+              </motion.div>
+
+              <motion.div variants={fadeInUp} className="bg-background rounded-lg p-6 shadow-sm border">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                  <Network className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-3">Investor Network</h3>
+                <p className="text-muted-foreground">
+                  Access to 350+ VC/PE funds, family offices, and angel investors across various sectors and investment
+                  stages.
+                </p>
+              </motion.div>
+
+              <motion.div variants={fadeInUp} className="bg-background rounded-lg p-6 shadow-sm border">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                  <TrendingUp className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-3">Scalable Solutions</h3>
+                <p className="text-muted-foreground">
+                  Services that grow with your business without increasing fixed costs, providing flexibility as you
+                  expand.
+                </p>
+              </motion.div>
+
+              <motion.div variants={fadeInUp} className="bg-background rounded-lg p-6 shadow-sm border">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                  <BarChart3 className="h-6 w-6 text-primary" />
+                </div>
+                <h3 className="text-xl font-semibold mb-3">Data-Driven Approach</h3>
+                <p className="text-muted-foreground">
+                  Real-time financial dashboards and analytics for informed decision-making and strategic planning.
+                </p>
+              </motion.div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Team Section - Replaced with custom implementation */}
+        <TeamSection />
+
+        {/* New Advisors Section */}
+        <section id="advisors" className="py-16 md:py-24 bg-muted/50">
+          <div className="container px-4">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeInUp}
+              className="text-center mb-12"
+            >
+              <h2 className="text-3xl font-bold mb-4">Our Advisory Board</h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Distinguished experts who provide strategic guidance and industry insights to our team
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={staggerContainer}
+              className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto"
             >
               <motion.div variants={fadeInUp}>
-                <Card className="overflow-hidden">
-                  <div className="aspect-[4/3] relative">
-                    <Image
-                      src="/assets/team-1.jpg"
-                      alt="Team Member"
-                      className="object-cover w-full h-full"
-                      width={400}
-                      height={300}
-                    />
-                  </div>
-                  <CardHeader>
-                    <CardTitle>Sarah Johnson</CardTitle>
-                    <CardDescription>Chief Financial Officer</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground mb-4">
-                      15+ years of experience in investment banking and financial consulting with expertise in M&A and
-                      fundraising.
-                    </p>
-                    <div className="flex space-x-4">
-                      <a href="#" className="text-muted-foreground hover:text-primary">
-                        <Linkedin className="h-5 w-5" />
-                        <span className="sr-only">LinkedIn</span>
-                      </a>
-                      <a href="#" className="text-muted-foreground hover:text-primary">
-                        <Twitter className="h-5 w-5" />
-                        <span className="sr-only">Twitter</span>
-                      </a>
+                <Card className="h-full">
+                  <CardHeader className="text-center">
+                    <div className="w-20 h-20 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
+                      <UserPlus className="h-10 w-10 text-primary" />
                     </div>
+                    <CardTitle>Kaushik Majumdhar</CardTitle>
+                    <CardDescription className="font-medium text-primary">Legal Advisor</CardDescription>
+                  </CardHeader>
+                  <CardContent className="text-center">
+                    <p className="text-muted-foreground mb-4 text-sm">
+                      Director at Finshore Management Consultants, Ex Group Legal Head - UB
+                    </p>
                   </CardContent>
                 </Card>
               </motion.div>
 
               <motion.div variants={fadeInUp}>
-                <Card className="overflow-hidden">
-                  <div className="aspect-[4/3] relative">
-                    <Image
-                      src="/assets/team-2.jpg"
-                      alt="Team Member"
-                      className="object-cover w-full h-full"
-                      width={400}
-                      height={300}
-                    />
-                  </div>
-                  <CardHeader>
-                    <CardTitle>Michael Chen</CardTitle>
-                    <CardDescription>Investment Director</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground mb-4">
-                      Former VC partner with deep expertise in tech startups and growth-stage investments across
-                      multiple sectors.
-                    </p>
-                    <div className="flex space-x-4">
-                      <a href="#" className="text-muted-foreground hover:text-primary">
-                        <Linkedin className="h-5 w-5" />
-                        <span className="sr-only">LinkedIn</span>
-                      </a>
-                      <a href="#" className="text-muted-foreground hover:text-primary">
-                        <Github className="h-5 w-5" />
-                        <span className="sr-only">GitHub</span>
-                      </a>
+                <Card className="h-full">
+                  <CardHeader className="text-center">
+                    <div className="w-20 h-20 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
+                      <UserPlus className="h-10 w-10 text-primary" />
                     </div>
+                    <CardTitle>Mahadevan S</CardTitle>
+                    <CardDescription className="font-medium text-primary">Legal Advisor</CardDescription>
+                  </CardHeader>
+                  <CardContent className="text-center">
+                    <p className="text-muted-foreground mb-4 text-sm">
+                      Formerly Executive VP - Legal & Compliance at Hinduja Global Solutions Ltd, Director (Legal) -
+                      American Express India
+                    </p>
                   </CardContent>
                 </Card>
               </motion.div>
 
               <motion.div variants={fadeInUp}>
-                <Card className="overflow-hidden">
-                  <div className="aspect-[4/3] relative">
-                    <Image
-                      src="/assets/team-3.jpg"
-                      alt="Team Member"
-                      className="object-cover w-full h-full"
-                      width={400}
-                      height={300}
-                    />
-                  </div>
-                  <CardHeader>
-                    <CardTitle>Priya Sharma</CardTitle>
-                    <CardDescription>Legal & Compliance Head</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground mb-4">
-                      Specialized in financial regulations and compliance with experience across international markets
-                      and jurisdictions.
-                    </p>
-                    <div className="flex space-x-4">
-                      <a href="#" className="text-muted-foreground hover:text-primary">
-                        <Linkedin className="h-5 w-5" />
-                        <span className="sr-only">LinkedIn</span>
-                      </a>
-                      <a href="#" className="text-muted-foreground hover:text-primary">
-                        <Twitter className="h-5 w-5" />
-                        <span className="sr-only">Twitter</span>
-                      </a>
+                <Card className="h-full">
+                  <CardHeader className="text-center">
+                    <div className="w-20 h-20 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
+                      <UserPlus className="h-10 w-10 text-primary" />
                     </div>
+                    <CardTitle>S Kailasam</CardTitle>
+                    <CardDescription className="font-medium text-primary">FEMA & Corporate Advisor</CardDescription>
+                  </CardHeader>
+                  <CardContent className="text-center">
+                    <p className="text-muted-foreground mb-4 text-sm">Proprietor - PMC Services</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+
+              <motion.div variants={fadeInUp}>
+                <Card className="h-full">
+                  <CardHeader className="text-center">
+                    <div className="w-20 h-20 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
+                      <UserPlus className="h-10 w-10 text-primary" />
+                    </div>
+                    <CardTitle>Harsha T S</CardTitle>
+                    <CardDescription className="font-medium text-primary">Company Secretary</CardDescription>
+                  </CardHeader>
+                  <CardContent className="text-center">
+                    <p className="text-muted-foreground mb-4 text-sm">Company Secretary in Practice</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+
+              <motion.div variants={fadeInUp}>
+                <Card className="h-full">
+                  <CardHeader className="text-center">
+                    <div className="w-20 h-20 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
+                      <UserPlus className="h-10 w-10 text-primary" />
+                    </div>
+                    <CardTitle>Anagha S Beedu</CardTitle>
+                    <CardDescription className="font-medium text-primary">Legal Consultant</CardDescription>
+                  </CardHeader>
+                  <CardContent className="text-center">
+                    <p className="text-muted-foreground mb-4 text-sm">Consultant - Legal</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+
+              <motion.div variants={fadeInUp}>
+                <Card className="h-full">
+                  <CardHeader className="text-center">
+                    <div className="w-20 h-20 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
+                      <UserPlus className="h-10 w-10 text-primary" />
+                    </div>
+                    <CardTitle>Himanshu Bhattacharjee</CardTitle>
+                    <CardDescription className="font-medium text-primary">Business Advisor</CardDescription>
+                  </CardHeader>
+                  <CardContent className="text-center">
+                    <p className="text-muted-foreground mb-4 text-sm">
+                      Ex-Business Head - Rivigo, Ex Marketing Head - Airtel
+                    </p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+
+              <motion.div variants={fadeInUp}>
+                <Card className="h-full">
+                  <CardHeader className="text-center">
+                    <div className="w-20 h-20 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
+                      <UserPlus className="h-10 w-10 text-primary" />
+                    </div>
+                    <CardTitle>Hormaz Charna</CardTitle>
+                    <CardDescription className="font-medium text-primary">M&A Advisor</CardDescription>
+                  </CardHeader>
+                  <CardContent className="text-center">
+                    <p className="text-muted-foreground mb-4 text-sm">Founder & CEO - Merger Demo</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+
+              <motion.div variants={fadeInUp}>
+                <Card className="h-full">
+                  <CardHeader className="text-center">
+                    <div className="w-20 h-20 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
+                      <UserPlus className="h-10 w-10 text-primary" />
+                    </div>
+                    <CardTitle>R Vijay</CardTitle>
+                    <CardDescription className="font-medium text-primary">M&A Advisor</CardDescription>
+                  </CardHeader>
+                  <CardContent className="text-center">
+                    <p className="text-muted-foreground mb-4 text-sm">M&A Advisory Expert</p>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -947,7 +1058,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Contact CTA */}
+        {/* Contact Section */}
         <section id="contact" className="py-16 md:py-24 bg-muted/50">
           <div className="container px-4">
             <motion.div
@@ -955,79 +1066,14 @@ export default function Home() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeInUp}
-              className="max-w-3xl mx-auto backdrop-blur-md bg-background/60 border rounded-xl shadow-lg p-8"
+              className="text-center mb-12"
             >
-              <div className="text-center mb-8">
-                <h2 className="text-3xl font-bold mb-4">Ready to Transform Your Financial Future?</h2>
-                <p className="text-muted-foreground">
-                  Schedule a consultation with our expert team to discuss your specific needs and how we can help you
-                  achieve your financial goals.
-                </p>
-              </div>
-              <form action="/api/contact" method="POST" className="grid md:grid-cols-2 gap-6">
-                <div className="space-y-4">
-                  <div className="space-y-2">
-                    <label htmlFor="name" className="text-sm font-medium">
-                      Name
-                    </label>
-                    <input
-                      id="name"
-                      name="name"
-                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                      placeholder="Enter your name"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label htmlFor="email" className="text-sm font-medium">
-                      Email
-                    </label>
-                    <input
-                      id="email"
-                      name="email"
-                      type="email"
-                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                      placeholder="Enter your email"
-                    />
-                  </div>
-                </div>
-                <div className="space-y-4">
-                  <div className="space-y-2">
-                    <label htmlFor="service" className="text-sm font-medium">
-                      Service of Interest
-                    </label>
-                    <select
-                      id="service"
-                      name="service"
-                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                    >
-                      <option value="">Select a service</option>
-                      <option value="fundraising">Fundraising Services</option>
-                      <option value="cfo">Virtual CFO Services</option>
-                      <option value="ma">Mergers & Acquisitions</option>
-                      <option value="aif">AIF Fund Administration</option>
-                      <option value="trust">Private Trust Management</option>
-                      <option value="other">Other Services</option>
-                    </select>
-                  </div>
-                  <div className="space-y-2">
-                    <label htmlFor="message" className="text-sm font-medium">
-                      Message
-                    </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      className="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                      placeholder="Briefly describe your needs"
-                    />
-                  </div>
-                </div>
-                <div className="md:col-span-2 text-center">
-                  <Button asChild size="lg" className="w-full md:w-auto">
-                    <Link href="/contact">Schedule Consultation</Link>
-                  </Button>
-                </div>
-              </form>
+              <h2 className="text-3xl font-bold mb-4">Get in Touch</h2>
             </motion.div>
+
+            <div className="max-w-lg mx-auto">
+              <SimpleTestForm />
+            </div>
           </div>
         </section>
 
@@ -1063,14 +1109,18 @@ export default function Home() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             <div className="col-span-2 md:col-span-1">
               <div className="flex items-center gap-2 mb-4">
-                <Image src="/assets/logo.png" alt="StaticFlow Logo" width={24} height={24} className="h-6 w-auto" />
-                <span className="text-xl font-bold">StaticFlow</span>
+                <Logo size="small" />
               </div>
               <p className="text-sm text-muted-foreground mb-4">
                 Comprehensive financial solutions for businesses at every stage of growth.
               </p>
               <div className="flex space-x-4">
-                <a href="#" className="text-muted-foreground hover:text-foreground">
+                <a
+                  href="https://facebook.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted-foreground hover:text-foreground"
+                >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="24"
@@ -1087,7 +1137,12 @@ export default function Home() {
                   </svg>
                   <span className="sr-only">Facebook</span>
                 </a>
-                <a href="#" className="text-muted-foreground hover:text-foreground">
+                <a
+                  href="https://twitter.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted-foreground hover:text-foreground"
+                >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="24"
@@ -1104,7 +1159,12 @@ export default function Home() {
                   </svg>
                   <span className="sr-only">Twitter</span>
                 </a>
-                <a href="#" className="text-muted-foreground hover:text-foreground">
+                <a
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted-foreground hover:text-foreground"
+                >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="24"
@@ -1129,24 +1189,24 @@ export default function Home() {
               <h3 className="font-medium mb-4">Services</h3>
               <ul className="space-y-2 text-sm">
                 <li>
-                  <a href="#services" className="text-muted-foreground hover:text-foreground">
+                  <Link href="#services" className="text-muted-foreground hover:text-foreground">
                     Fundraising
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#cfo" className="text-muted-foreground hover:text-foreground">
+                  <Link href="#cfo" className="text-muted-foreground hover:text-foreground">
                     Virtual CFO
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#" className="text-muted-foreground hover:text-foreground">
+                  <Link href="/services/legal-compliance" className="text-muted-foreground hover:text-foreground">
                     Mergers & Acquisitions
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#" className="text-muted-foreground hover:text-foreground">
+                  <Link href="/services/professional-network" className="text-muted-foreground hover:text-foreground">
                     Private Trust Management
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>
@@ -1154,24 +1214,24 @@ export default function Home() {
               <h3 className="font-medium mb-4">Company</h3>
               <ul className="space-y-2 text-sm">
                 <li>
-                  <a href="/about" className="text-muted-foreground hover:text-foreground">
+                  <Link href="/about" className="text-muted-foreground hover:text-foreground">
                     About Us
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#team" className="text-muted-foreground hover:text-foreground">
+                  <Link href="#team" className="text-muted-foreground hover:text-foreground">
                     Team
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#" className="text-muted-foreground hover:text-foreground">
-                    Careers
-                  </a>
+                  <Link href="#advisors" className="text-muted-foreground hover:text-foreground">
+                    Advisors
+                  </Link>
                 </li>
                 <li>
-                  <a href="/contact" className="text-muted-foreground hover:text-foreground">
+                  <Link href="/contact" className="text-muted-foreground hover:text-foreground">
                     Contact
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>
@@ -1179,25 +1239,25 @@ export default function Home() {
               <h3 className="font-medium mb-4">Legal</h3>
               <ul className="space-y-2 text-sm">
                 <li>
-                  <a href="#" className="text-muted-foreground hover:text-foreground">
+                  <Link href="/terms" className="text-muted-foreground hover:text-foreground">
                     Terms of Service
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#" className="text-muted-foreground hover:text-foreground">
+                  <Link href="/privacy" className="text-muted-foreground hover:text-foreground">
                     Privacy Policy
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#" className="text-muted-foreground hover:text-foreground">
+                  <Link href="/cookies" className="text-muted-foreground hover:text-foreground">
                     Cookie Policy
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>
           </div>
           <div className="mt-8 pt-8 border-t text-center text-sm text-muted-foreground">
-            <p>&copy; {new Date().getFullYear()} StaticFlow. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} StaticFlow. All rights reserved.</p>
           </div>
         </div>
       </footer>

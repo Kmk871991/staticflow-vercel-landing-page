@@ -28,8 +28,8 @@ import {
 } from "lucide-react"
 import { Logo } from "@/components/logo"
 import TeamSection from "@/components/team-section"
-// Add the import for SimpleTestForm at the top of the file with the other imports
 import { SimpleTestForm } from "@/components/simple-test-form"
+import { TestimonialSlider } from "@/components/testimonial-slider"
 
 export default function Home() {
   const { theme, setTheme } = useTheme()
@@ -189,8 +189,6 @@ export default function Home() {
       </header>
 
       <main>
-        {/* Rest of the content remains the same until Virtual CFO section */}
-
         {/* Hero Section - Background image removed */}
         <section id="home" className="relative overflow-hidden">
           {/* Embossed Logo Background Effect */}
@@ -1055,6 +1053,26 @@ export default function Home() {
                 </Card>
               </motion.div>
             </motion.div>
+          </div>
+        </section>
+
+        {/* Success Stories Section */}
+        <section id="success-stories" className="py-16 md:py-24">
+          <div className="container px-4">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeInUp}
+              className="text-center mb-12"
+            >
+              <h2 className="text-3xl font-bold mb-4">Success Stories</h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Real results we've delivered for our clients through strategic financial solutions
+              </p>
+            </motion.div>
+
+            <TestimonialSlider />
           </div>
         </section>
 

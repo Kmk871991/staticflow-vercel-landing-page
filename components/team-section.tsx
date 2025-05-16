@@ -53,7 +53,7 @@ const teamMembers: TeamMember[] = [
     name: "Karthik Prabhu",
     title: "M&A Specialist & CFO Services",
     description:
-      "Karthik Prabhu is a CA, cleared CFA Level 1 & has 3+ years of experience in Corporate & Personal Finance, and Indirect & Direct Taxes. He has previously worked with BDO India LLP and Catamaran Ventures LLP.",
+      "Karthik Prabhu is a CA, cleared CFA Level 2 & has 3+ years of experience in Corporate & Personal Finance, and Indirect & Direct Taxes. He has previously worked with BDO India LLP and Catamaran Ventures LLP.",
     image: "/team/members/karthik-p.png",
   },
   {

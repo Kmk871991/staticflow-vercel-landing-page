@@ -23,7 +23,6 @@ import {
   X,
   FileSpreadsheet,
   Handshake,
-  UserPlus,
   Network,
 } from "lucide-react"
 import { Logo } from "@/components/logo"
@@ -929,127 +928,72 @@ export default function Home() {
               <motion.div variants={fadeInUp}>
                 <Card className="h-full">
                   <CardHeader className="text-center">
-                    <div className="w-20 h-20 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
-                      <UserPlus className="h-10 w-10 text-primary" />
-                    </div>
                     <CardTitle>Kaushik Majumdhar</CardTitle>
                     <CardDescription className="font-medium text-primary">Legal Advisor</CardDescription>
                   </CardHeader>
-                  <CardContent className="text-center">
-                    <p className="text-muted-foreground mb-4 text-sm">
-                      Director at Finshore Management Consultants, Ex Group Legal Head - UB
-                    </p>
-                  </CardContent>
                 </Card>
               </motion.div>
 
               <motion.div variants={fadeInUp}>
                 <Card className="h-full">
                   <CardHeader className="text-center">
-                    <div className="w-20 h-20 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
-                      <UserPlus className="h-10 w-10 text-primary" />
-                    </div>
                     <CardTitle>Mahadevan S</CardTitle>
                     <CardDescription className="font-medium text-primary">Legal Advisor</CardDescription>
                   </CardHeader>
-                  <CardContent className="text-center">
-                    <p className="text-muted-foreground mb-4 text-sm">
-                      Formerly Executive VP - Legal & Compliance at Hinduja Global Solutions Ltd, Director (Legal) -
-                      American Express India
-                    </p>
-                  </CardContent>
                 </Card>
               </motion.div>
 
               <motion.div variants={fadeInUp}>
                 <Card className="h-full">
                   <CardHeader className="text-center">
-                    <div className="w-20 h-20 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
-                      <UserPlus className="h-10 w-10 text-primary" />
-                    </div>
                     <CardTitle>S Kailasam</CardTitle>
                     <CardDescription className="font-medium text-primary">FEMA & Corporate Advisor</CardDescription>
                   </CardHeader>
-                  <CardContent className="text-center">
-                    <p className="text-muted-foreground mb-4 text-sm">Proprietor - PMC Services</p>
-                  </CardContent>
                 </Card>
               </motion.div>
 
               <motion.div variants={fadeInUp}>
                 <Card className="h-full">
                   <CardHeader className="text-center">
-                    <div className="w-20 h-20 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
-                      <UserPlus className="h-10 w-10 text-primary" />
-                    </div>
                     <CardTitle>Harsha T S</CardTitle>
                     <CardDescription className="font-medium text-primary">Company Secretary</CardDescription>
                   </CardHeader>
-                  <CardContent className="text-center">
-                    <p className="text-muted-foreground mb-4 text-sm">Company Secretary in Practice</p>
-                  </CardContent>
                 </Card>
               </motion.div>
 
               <motion.div variants={fadeInUp}>
                 <Card className="h-full">
                   <CardHeader className="text-center">
-                    <div className="w-20 h-20 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
-                      <UserPlus className="h-10 w-10 text-primary" />
-                    </div>
                     <CardTitle>Anagha S Beedu</CardTitle>
                     <CardDescription className="font-medium text-primary">Legal Consultant</CardDescription>
                   </CardHeader>
-                  <CardContent className="text-center">
-                    <p className="text-muted-foreground mb-4 text-sm">Consultant - Legal</p>
-                  </CardContent>
                 </Card>
               </motion.div>
 
               <motion.div variants={fadeInUp}>
                 <Card className="h-full">
                   <CardHeader className="text-center">
-                    <div className="w-20 h-20 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
-                      <UserPlus className="h-10 w-10 text-primary" />
-                    </div>
                     <CardTitle>Himanshu Bhattacharjee</CardTitle>
                     <CardDescription className="font-medium text-primary">Business Advisor</CardDescription>
                   </CardHeader>
-                  <CardContent className="text-center">
-                    <p className="text-muted-foreground mb-4 text-sm">
-                      Ex-Business Head - Rivigo, Ex Marketing Head - Airtel
-                    </p>
-                  </CardContent>
                 </Card>
               </motion.div>
 
               <motion.div variants={fadeInUp}>
                 <Card className="h-full">
                   <CardHeader className="text-center">
-                    <div className="w-20 h-20 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
-                      <UserPlus className="h-10 w-10 text-primary" />
-                    </div>
                     <CardTitle>Hormaz Charna</CardTitle>
                     <CardDescription className="font-medium text-primary">M&A Advisor</CardDescription>
                   </CardHeader>
-                  <CardContent className="text-center">
-                    <p className="text-muted-foreground mb-4 text-sm">Founder & CEO - Merger Demo</p>
-                  </CardContent>
                 </Card>
               </motion.div>
 
               <motion.div variants={fadeInUp}>
                 <Card className="h-full">
                   <CardHeader className="text-center">
-                    <div className="w-20 h-20 rounded-full bg-primary/10 mx-auto flex items-center justify-center mb-4">
-                      <UserPlus className="h-10 w-10 text-primary" />
-                    </div>
                     <CardTitle>R Vijay</CardTitle>
                     <CardDescription className="font-medium text-primary">M&A Advisor</CardDescription>
                   </CardHeader>
-                  <CardContent className="text-center">
-                    <p className="text-muted-foreground mb-4 text-sm">M&A Advisory Expert</p>
-                  </CardContent>
                 </Card>
               </motion.div>
             </motion.div>

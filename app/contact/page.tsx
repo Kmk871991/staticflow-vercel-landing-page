@@ -89,7 +89,7 @@ export default function ContactPage() {
                     <h3 className="font-semibold mb-1">Call Us</h3>
                     <p className="text-sm text-muted-foreground mb-2">Monday to Friday, 9am to 5pm</p>
                     <a href="tel:+1234567890" className="text-primary hover:underline">
-                      +1 (234) 567-890
+                      +91 9110845916 
                     </a>
                   </div>
                 </div>

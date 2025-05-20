@@ -119,7 +119,8 @@ export default function TeamSection() {
   // Get image source with fallback to placeholder if there was an error
   const getImageSrc = (imagePath: string) => {
     if (imageErrors[imagePath]) {
-      return `/placeholder.svg?height=300&width=400&query=professional`
+      // Use a simple placeholder instead of a dynamic one
+      return `/placeholder.svg`
     }
     return imagePath
   }
@@ -164,6 +165,7 @@ export default function TeamSection() {
                       width={400}
                       height={300}
                       priority
+                      unoptimized
                       onError={() => handleImageError(member.image)}
                     />
                   </div>
@@ -195,6 +197,7 @@ export default function TeamSection() {
                       width={400}
                       height={300}
                       onError={() => handleImageError(member.image)}
+                      unoptimized
                     />
                   </div>
                   <CardHeader className="p-4">

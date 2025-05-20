@@ -9,7 +9,7 @@ const nextConfig = {
   images: {
     domains: [],
     remotePatterns: [],
-    unoptimized: true, // Set to true to disable image optimization which can help with local image issues
+    unoptimized: true, // This ensures images work properly in static exports
   },
 }
 

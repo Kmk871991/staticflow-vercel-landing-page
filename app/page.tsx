@@ -27,7 +27,6 @@ import {
 } from "lucide-react"
 import { Logo } from "@/components/logo"
 import TeamSection from "@/components/team-section"
-import { SimpleTestForm } from "@/components/simple-test-form"
 import { TestimonialSlider } from "@/components/testimonial-slider"
 
 export default function Home() {
@@ -36,6 +35,14 @@ export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const { scrollYProgress } = useScroll()
   const opacity = useTransform(scrollYProgress, [0, 0.05], [1, 0])
+
+  // Add this after the useState declarations
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id)
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" })
+    }
+  }
 
   // Ensure theme toggle only renders client-side
   useEffect(() => {
@@ -218,12 +225,6 @@ export default function Home() {
                 expertise.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button size="lg" className="group" asChild>
-                  <Link href="#contact">
-                    Get Started
-                    <ChevronRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </Link>
-                </Button>
                 <Button size="lg" variant="outline" asChild>
                   <Link href="#cfo">Learn More</Link>
                 </Button>
@@ -294,7 +295,14 @@ export default function Home() {
                 variants={fadeInUp}
                 className="relative h-[400px] rounded-lg overflow-hidden"
               >
-                <Image src="/financial-team-meeting.png" alt="StaticFlow team" fill className="object-cover" priority />
+                <Image
+                  src="/financial-team-meeting.png"
+                  alt="StaticFlow team"
+                  fill
+                  className="object-cover"
+                  priority
+                  unoptimized
+                />
               </motion.div>
               <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
                 <h3 className="text-2xl font-bold mb-4">Our Story</h3>
@@ -1030,12 +1038,18 @@ export default function Home() {
               variants={fadeInUp}
               className="text-center mb-12"
             >
-              <h2 className="text-3xl font-bold mb-4">Get in Touch</h2>
+              <h2 className="text-3xl font-bold mb-4">Ready to Transform Your Financial Future?</h2>
+              <p className="text-lg text-muted-foreground mb-8">
+                Schedule a consultation with our expert team to discuss how we can help you achieve your financial
+                goals.
+              </p>
+              <Button asChild size="lg">
+                <Link href="/contact">
+                  Contact Us
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
             </motion.div>
-
-            <div className="max-w-lg mx-auto">
-              <SimpleTestForm />
-            </div>
           </div>
         </section>
 

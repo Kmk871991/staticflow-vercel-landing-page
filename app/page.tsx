@@ -6,7 +6,7 @@ import { useTheme } from "next-themes"
 import Link from "next/link"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import {
   ChevronRight,
@@ -28,6 +28,7 @@ import {
 import { Logo } from "@/components/logo"
 import TeamSection from "@/components/team-section"
 import { TestimonialSlider } from "@/components/testimonial-slider"
+import { StickyServicesSection } from "@/components/sticky-services-section"
 
 export default function Home() {
   const { theme, setTheme } = useTheme()
@@ -84,9 +85,6 @@ export default function Home() {
             </Link>
             <Link href="#cfo" className="text-sm font-medium transition-colors hover:text-primary">
               Virtual CFO
-            </Link>
-            <Link href="#value" className="text-sm font-medium transition-colors hover:text-primary">
-              Value-Added
             </Link>
             <Link href="#team" className="text-sm font-medium transition-colors hover:text-primary">
               Team
@@ -162,13 +160,6 @@ export default function Home() {
                 Virtual CFO
               </Link>
               <Link
-                href="#value"
-                className="text-sm font-medium transition-colors hover:text-primary"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                Value-Added
-              </Link>
-              <Link
                 href="#team"
                 className="text-sm font-medium transition-colors hover:text-primary"
                 onClick={() => setMobileMenuOpen(false)}
@@ -226,7 +217,7 @@ export default function Home() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" variant="outline" asChild>
-                  <Link href="#cfo">Learn More</Link>
+                  <Link href="#services">Learn More</Link>
                 </Button>
               </div>
             </motion.div>
@@ -326,122 +317,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Fundraising Services */}
-        <section id="services" className="py-16 md:py-24">
-          <div className="container px-4">
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="text-center mb-12"
-            >
-              <h2 className="text-3xl font-bold mb-4">Our Services</h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
-                Comprehensive financial solutions tailored to your business needs
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={staggerContainer}
-              className="grid md:grid-cols-3 gap-6"
-            >
-              <motion.div variants={fadeInUp}>
-                <Card className="h-full transition-all hover:shadow-md">
-                  <CardHeader>
-                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                      <TrendingUp className="h-6 w-6 text-primary" />
-                    </div>
-                    <CardTitle>Fundraising Services</CardTitle>
-                    <CardDescription>Connecting startups with our network of 350+ investors</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground">We are with you from pitch deck to payout:</p>
-                    <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
-                      <li className="flex items-start gap-2">
-                        <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                        <span>Equity fundraising from seed to pre-IPO</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                        <span>Debt fundraising from various financial institutions</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                        <span>Special situations and alternative funding options</span>
-                      </li>
-                    </ul>
-                  </CardContent>
-                </Card>
-              </motion.div>
-
-              <motion.div variants={fadeInUp}>
-                <Card className="h-full transition-all hover:shadow-md">
-                  <CardHeader>
-                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                      <BarChart3 className="h-6 w-6 text-primary" />
-                    </div>
-                    <CardTitle>Virtual CFO Services</CardTitle>
-                    <CardDescription>Comprehensive financial management solutions</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground">
-                      Expert financial guidance without the cost of a full-time executive:
-                    </p>
-                    <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
-                      <li className="flex items-start gap-2">
-                        <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                        <span>Finance, accounting & compliance services</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                        <span>Financial planning & analysis</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                        <span>MIS reporting & performance tracking</span>
-                      </li>
-                    </ul>
-                  </CardContent>
-                </Card>
-              </motion.div>
-
-              <motion.div variants={fadeInUp}>
-                <Card className="h-full transition-all hover:shadow-md">
-                  <CardHeader>
-                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                      <LineChart className="h-6 w-6 text-primary" />
-                    </div>
-                    <CardTitle>Fund Accounting & Compliance</CardTitle>
-                    <CardDescription>Specialized services for VCs and AIFs</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground">
-                      End-to-end fund management and regulatory expertise:
-                    </p>
-                    <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
-                      <li className="flex items-start gap-2">
-                        <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                        <span>NAV calculations and investor reporting</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                        <span>SEBI compliance and regulatory reporting</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <ChevronRight className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
-                        <span>Capital call and distribution management</span>
-                      </li>
-                    </ul>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            </motion.div>
-          </div>
-        </section>
+        {/* Services Section - New Sticky Implementation */}
+        <StickyServicesSection />
 
         {/* Virtual CFO Services - Updated to match the image with better mobile spacing */}
         <section id="cfo" className="py-16 md:py-24">
@@ -743,98 +620,6 @@ export default function Home() {
                 </TabsContent>
               </Tabs>
             </motion.div>
-          </div>
-        </section>
-
-        {/* Value-Added Services */}
-        <section id="value" className="py-16 md:py-24 bg-muted/50">
-          <div className="container px-4">
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="text-center mb-12"
-            >
-              <h2 className="text-3xl font-bold mb-4">Value-Added Services</h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
-                Complementary services that enhance our core offerings and provide additional value to our clients
-              </p>
-            </motion.div>
-
-            <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-              <motion.div
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeInUp}
-                className="backdrop-blur-md bg-background/60 border rounded-xl shadow-md p-6"
-              >
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                  <Handshake className="h-6 w-6 text-primary" />
-                </div>
-                <h3 className="text-xl font-semibold mb-4">Mergers & Acquisitions</h3>
-                <p className="text-muted-foreground mb-6">
-                  End-to-end M&A support for companies looking to be acquired or seeking acquisitions.
-                </p>
-                <ul className="space-y-3">
-                  <li className="flex items-start gap-2">
-                    <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                    <span>Deal sourcing through our vast network</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                    <span>Deal structuring for win-win transactions</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                    <span>Valuation and due diligence facilitation</span>
-                  </li>
-                </ul>
-                <Button asChild variant="ghost" className="mt-6 group">
-                  <Link href="/services/legal-compliance">
-                    Learn More
-                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </Link>
-                </Button>
-              </motion.div>
-
-              <motion.div
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeInUp}
-                className="backdrop-blur-md bg-background/60 border rounded-xl shadow-md p-6"
-              >
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
-                  <FileSpreadsheet className="h-6 w-6 text-primary" />
-                </div>
-                <h3 className="text-xl font-semibold mb-4">Fund Setup & Private Trusts</h3>
-                <p className="text-muted-foreground mb-6">
-                  Expert guidance in establishing investment vehicles and managing private trusts.
-                </p>
-                <ul className="space-y-3">
-                  <li className="flex items-start gap-2">
-                    <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                    <span>SEBI/GIFT CITY AIF and offshore fund setup</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                    <span>Private trust structuring and formation</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                    <span>Ongoing operations and compliance management</span>
-                  </li>
-                </ul>
-                <Button asChild variant="ghost" className="mt-6 group">
-                  <Link href="/services/professional-network">
-                    Learn More
-                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </Link>
-                </Button>
-              </motion.div>
-            </div>
           </div>
         </section>
 

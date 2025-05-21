@@ -7,7 +7,6 @@ import Link from "next/link"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import {
   ChevronRight,
   Sun,
@@ -16,13 +15,10 @@ import {
   BarChart3,
   PieChart,
   LineChart,
-  Shield,
   Users,
   ArrowRight,
   Menu,
   X,
-  FileSpreadsheet,
-  Handshake,
   Network,
 } from "lucide-react"
 import { Logo } from "@/components/logo"
@@ -83,7 +79,7 @@ export default function Home() {
             <Link href="#services" className="text-sm font-medium transition-colors hover:text-primary">
               Services
             </Link>
-            <Link href="#cfo" className="text-sm font-medium transition-colors hover:text-primary">
+            <Link href="#services" className="text-sm font-medium transition-colors hover:text-primary">
               Virtual CFO
             </Link>
             <Link href="#team" className="text-sm font-medium transition-colors hover:text-primary">
@@ -153,7 +149,7 @@ export default function Home() {
                 Services
               </Link>
               <Link
-                href="#cfo"
+                href="#services"
                 className="text-sm font-medium transition-colors hover:text-primary"
                 onClick={() => setMobileMenuOpen(false)}
               >
@@ -319,309 +315,6 @@ export default function Home() {
 
         {/* Services Section - New Sticky Implementation */}
         <StickyServicesSection />
-
-        {/* Virtual CFO Services - Updated to match the image with better mobile spacing */}
-        <section id="cfo" className="py-16 md:py-24">
-          <div className="container px-4">
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="text-center mb-12"
-            >
-              <h2 className="text-3xl font-bold mb-4">Virtual CFO Services</h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
-                Comprehensive financial management solutions without the overhead of a full-time executive
-              </p>
-            </motion.div>
-
-            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
-              <Tabs defaultValue="accounting" className="max-w-4xl mx-auto" key="cfo-tabs">
-                <div className="flex flex-col gap-4 mb-8">
-                  {/* Updated to match the image with better spacing */}
-                  <TabsList className="grid grid-cols-2 md:grid-cols-2 gap-1">
-                    <TabsTrigger value="accounting" className="py-3 bg-[#f0f4f8] dark:bg-[#1a2a36]">
-                      Accounting & Tax
-                    </TabsTrigger>
-                    <TabsTrigger value="planning" className="py-3 bg-[#f0f4f8] dark:bg-[#1a2a36]">
-                      Financial Planning
-                    </TabsTrigger>
-                  </TabsList>
-                  <TabsList className="grid grid-cols-2 md:grid-cols-2 gap-1">
-                    <TabsTrigger value="reporting" className="py-3 bg-[#f0f4f8] dark:bg-[#1a2a36]">
-                      MIS Reporting
-                    </TabsTrigger>
-                    <TabsTrigger value="compliance" className="py-3 bg-[#f0f4f8] dark:bg-[#1a2a36]">
-                      Audit & Compliance
-                    </TabsTrigger>
-                  </TabsList>
-                  <TabsList className="grid grid-cols-3 md:grid-cols-3 gap-1">
-                    <TabsTrigger value="fund" className="py-3 bg-[#f0f4f8] dark:bg-[#1a2a36]">
-                      Fund/AIF Setup
-                    </TabsTrigger>
-                    <TabsTrigger value="ma" className="py-3 bg-[#f0f4f8] dark:bg-[#1a2a36]">
-                      M&A
-                    </TabsTrigger>
-                    <TabsTrigger value="trust" className="py-3 bg-[#f0f4f8] dark:bg-[#1a2a36]">
-                      Private Trust
-                    </TabsTrigger>
-                  </TabsList>
-                </div>
-
-                <TabsContent value="accounting" className="p-6 bg-background rounded-lg border">
-                  <div className="grid md:grid-cols-2 gap-8">
-                    <div>
-                      <h3 className="text-xl font-semibold mb-4">Accounting, Tax & Regulatory</h3>
-                      <p className="text-muted-foreground mb-4">
-                        Comprehensive accounting services, tax planning, and regulatory compliance to keep your business
-                        on solid financial footing.
-                      </p>
-                      <ul className="space-y-2">
-                        <li className="flex items-start gap-2">
-                          <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                          <span>Bookkeeping and financial record maintenance</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                          <span>Tax planning and compliance</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                          <span>Statutory and regulatory filings</span>
-                        </li>
-                      </ul>
-                      <div className="mt-6">
-                        <Button asChild>
-                          <Link href="/services/accounting-tax">
-                            Learn More
-                            <ArrowRight className="ml-2 h-4 w-4" />
-                          </Link>
-                        </Button>
-                      </div>
-                    </div>
-                    <div className="flex items-center justify-center">
-                      <div className="w-full max-w-sm aspect-square bg-primary/10 rounded-full flex items-center justify-center">
-                        <BarChart3 className="h-24 w-24 text-primary" />
-                      </div>
-                    </div>
-                  </div>
-                </TabsContent>
-
-                {/* Other tab contents remain the same */}
-                <TabsContent value="planning" className="p-6 bg-background rounded-lg border">
-                  <div className="grid md:grid-cols-2 gap-8">
-                    <div>
-                      <h3 className="text-xl font-semibold mb-4">Financial Planning & Analysis</h3>
-                      <p className="text-muted-foreground mb-4">
-                        Strategic financial planning, budgeting, and analysis to drive informed decision-making and
-                        business growth.
-                      </p>
-                      <ul className="space-y-2">
-                        <li className="flex items-start gap-2">
-                          <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                          <span>Financial forecasting and modeling</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                          <span>Budget development and management</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                          <span>Cash flow optimization strategies</span>
-                        </li>
-                      </ul>
-                      <div className="mt-6">
-                        <Button asChild>
-                          <Link href="/services/financial-planning">
-                            Learn More
-                            <ArrowRight className="ml-2 h-4 w-4" />
-                          </Link>
-                        </Button>
-                      </div>
-                    </div>
-                    <div className="flex items-center justify-center">
-                      <div className="w-full max-w-sm aspect-square bg-primary/10 rounded-full flex items-center justify-center">
-                        <LineChart className="h-24 w-24 text-primary" />
-                      </div>
-                    </div>
-                  </div>
-                </TabsContent>
-
-                <TabsContent value="reporting" className="p-6 bg-background rounded-lg border">
-                  <div className="grid md:grid-cols-2 gap-8">
-                    <div>
-                      <h3 className="text-xl font-semibold mb-4">MIS Reporting & Performance Tracking</h3>
-                      <p className="text-muted-foreground mb-4">
-                        Comprehensive management information systems and performance metrics to monitor and improve
-                        business operations.
-                      </p>
-                      <ul className="space-y-2">
-                        <li className="flex items-start gap-2">
-                          <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                          <span>KPI development and tracking</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                          <span>Custom financial dashboards</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                          <span>Performance analysis and reporting</span>
-                        </li>
-                      </ul>
-                      <div className="mt-6">
-                        <Button asChild>
-                          <Link href="/services/mis-reporting">
-                            Learn More
-                            <ArrowRight className="ml-2 h-4 w-4" />
-                          </Link>
-                        </Button>
-                      </div>
-                    </div>
-                    <div className="flex items-center justify-center">
-                      <div className="w-full max-w-sm aspect-square bg-primary/10 rounded-full flex items-center justify-center">
-                        <PieChart className="h-24 w-24 text-primary" />
-                      </div>
-                    </div>
-                  </div>
-                </TabsContent>
-
-                <TabsContent value="compliance" className="p-6 bg-background rounded-lg border">
-                  <div className="grid md:grid-cols-2 gap-8">
-                    <div>
-                      <h3 className="text-xl font-semibold mb-4">Audit Support & Compliance Management</h3>
-                      <p className="text-muted-foreground mb-4">
-                        Comprehensive audit preparation and compliance management to ensure your business meets all
-                        regulatory requirements.
-                      </p>
-                      <ul className="space-y-2">
-                        <li className="flex items-start gap-2">
-                          <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                          <span>Audit preparation and support</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                          <span>Regulatory compliance monitoring</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                          <span>Risk assessment and management</span>
-                        </li>
-                      </ul>
-                      <div className="mt-6">
-                        <Button asChild>
-                          <Link href="/services/audit-compliance">
-                            Learn More
-                            <ArrowRight className="ml-2 h-4 w-4" />
-                          </Link>
-                        </Button>
-                      </div>
-                    </div>
-                    <div className="flex items-center justify-center">
-                      <div className="w-full max-w-sm aspect-square bg-primary/10 rounded-full flex items-center justify-center">
-                        <Shield className="h-24 w-24 text-primary" />
-                      </div>
-                    </div>
-                  </div>
-                </TabsContent>
-
-                <TabsContent value="fund" className="p-6 bg-background rounded-lg border">
-                  <div className="grid md:grid-cols-2 gap-8">
-                    <div>
-                      <h3 className="text-xl font-semibold mb-4">Fund/AIF Setup, Administration & Accounting</h3>
-                      <p className="text-muted-foreground mb-4">
-                        Comprehensive services for setting up and managing Alternative Investment Funds, including
-                        regulatory compliance and investor relations.
-                      </p>
-                      <ul className="space-y-2">
-                        <li className="flex items-start gap-2">
-                          <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                          <span>Fund structure design and implementation</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                          <span>Regulatory compliance and reporting</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                          <span>Investor relations and communication</span>
-                        </li>
-                      </ul>
-                    </div>
-                    <div className="flex items-center justify-center">
-                      <div className="w-full max-w-sm aspect-square bg-primary/10 rounded-full flex items-center justify-center">
-                        <FileSpreadsheet className="h-24 w-24 text-primary" />
-                      </div>
-                    </div>
-                  </div>
-                </TabsContent>
-
-                <TabsContent value="ma" className="p-6 bg-background rounded-lg border">
-                  <div className="grid md:grid-cols-2 gap-8">
-                    <div>
-                      <h3 className="text-xl font-semibold mb-4">Mergers & Acquisitions</h3>
-                      <p className="text-muted-foreground mb-4">
-                        End-to-end M&A advisory services to guide you through complex transactions from planning to
-                        execution.
-                      </p>
-                      <ul className="space-y-2">
-                        <li className="flex items-start gap-2">
-                          <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                          <span>Target identification and evaluation</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                          <span>Due diligence coordination and management</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                          <span>Transaction structuring and negotiation support</span>
-                        </li>
-                      </ul>
-                    </div>
-                    <div className="flex items-center justify-center">
-                      <div className="w-full max-w-sm aspect-square bg-primary/10 rounded-full flex items-center justify-center">
-                        <Handshake className="h-24 w-24 text-primary" />
-                      </div>
-                    </div>
-                  </div>
-                </TabsContent>
-
-                <TabsContent value="trust" className="p-6 bg-background rounded-lg border">
-                  <div className="grid md:grid-cols-2 gap-8">
-                    <div>
-                      <h3 className="text-xl font-semibold mb-4">Structuring and Management of Private Trust</h3>
-                      <p className="text-muted-foreground mb-4">
-                        Specialized services for the establishment and management of private trusts for wealth
-                        preservation and succession planning.
-                      </p>
-                      <ul className="space-y-2">
-                        <li className="flex items-start gap-2">
-                          <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                          <span>Trust structure design and implementation</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                          <span>Asset protection and wealth preservation strategies</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <ChevronRight className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
-                          <span>Succession planning and governance</span>
-                        </li>
-                      </ul>
-                    </div>
-                    <div className="flex items-center justify-center">
-                      <div className="w-full max-w-sm aspect-square bg-primary/10 rounded-full flex items-center justify-center">
-                        <Shield className="h-24 w-24 text-primary" />
-                      </div>
-                    </div>
-                  </div>
-                </TabsContent>
-              </Tabs>
-            </motion.div>
-          </div>
-        </section>
 
         {/* Why Choose StaticFlow Section */}
         <section className="py-16 md:py-24 bg-muted/50">
@@ -955,7 +648,7 @@ export default function Home() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="#cfo" className="text-muted-foreground hover:text-foreground">
+                  <Link href="#services" className="text-muted-foreground hover:text-foreground">
                     Virtual CFO
                   </Link>
                 </li>

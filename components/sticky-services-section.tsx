@@ -122,6 +122,17 @@ export function StickyServicesSection() {
                 </p>
               </div>
             </li>
+            <li className="flex items-start gap-3">
+              <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <ChevronRight className="h-4 w-4 text-primary" />
+              </div>
+              <div>
+                <h4 className="font-medium">Audit & Compliance</h4>
+                <p className="text-sm text-muted-foreground">
+                  Comprehensive audit support and compliance management to ensure regulatory adherence.
+                </p>
+              </div>
+            </li>
           </ul>
         </div>
       ),
@@ -144,9 +155,9 @@ export function StickyServicesSection() {
                 <ChevronRight className="h-4 w-4 text-primary" />
               </div>
               <div>
-                <h4 className="font-medium">NAV Calculations</h4>
+                <h4 className="font-medium">Fund Structure Design</h4>
                 <p className="text-sm text-muted-foreground">
-                  Accurate and timely net asset value calculations and investor reporting.
+                  Fund structure design and implementation tailored to your investment strategy and objectives.
                 </p>
               </div>
             </li>
@@ -158,6 +169,28 @@ export function StickyServicesSection() {
                 <h4 className="font-medium">Regulatory Compliance</h4>
                 <p className="text-sm text-muted-foreground">
                   SEBI compliance, regulatory reporting, and ongoing compliance management.
+                </p>
+              </div>
+            </li>
+            <li className="flex items-start gap-3">
+              <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <ChevronRight className="h-4 w-4 text-primary" />
+              </div>
+              <div>
+                <h4 className="font-medium">Investor Relations</h4>
+                <p className="text-sm text-muted-foreground">
+                  Investor relations and communication to maintain transparency and trust.
+                </p>
+              </div>
+            </li>
+            <li className="flex items-start gap-3">
+              <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <ChevronRight className="h-4 w-4 text-primary" />
+              </div>
+              <div>
+                <h4 className="font-medium">NAV Calculations</h4>
+                <p className="text-sm text-muted-foreground">
+                  Accurate and timely net asset value calculations and investor reporting.
                 </p>
               </div>
             </li>

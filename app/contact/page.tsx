@@ -34,8 +34,8 @@ export default function ContactPage() {
 
       {/* Hero Section */}
       <section className="relative overflow-hidden py-20 md:py-28">
-        {/* Background Image */}
-        <div className="absolute inset-0 bg-[url('/abstract-financial-contact-service.png')] bg-cover bg-center opacity-10 dark:opacity-5"></div>
+        {/* Simple gradient background instead of image */}
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-background"></div>
 
         {/* Embossed Logo Background Effect */}
         <div className="embossed-logo absolute inset-0 opacity-5 dark:opacity-10"></div>
@@ -89,7 +89,7 @@ export default function ContactPage() {
                     <h3 className="font-semibold mb-1">Call Us</h3>
                     <p className="text-sm text-muted-foreground mb-2">Monday to Friday, 9am to 5pm</p>
                     <a href="tel:+1234567890" className="text-primary hover:underline">
-                      +91 9110845916 
+                      +91 9110845916
                     </a>
                   </div>
                 </div>

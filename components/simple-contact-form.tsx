@@ -116,7 +116,7 @@ export function SimpleContactForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-2 px-4 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md disabled:opacity-50"
+          className="w-full py-2 px-4 bg-blue-400 hover:bg-blue-600 text-white font-medium rounded-md disabled:opacity-50"
         >
           {isSubmitting ? "Submitting..." : "Schedule Consultation"}
         </button>

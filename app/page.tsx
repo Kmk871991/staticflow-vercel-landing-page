@@ -907,6 +907,26 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Success Stories Section */}
+        <section id="success-stories" className="py-16 md:py-24">
+          <div className="container px-4">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeInUp}
+              className="text-center mb-12"
+            >
+              <h2 className="text-3xl font-bold mb-4">Success Stories</h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Real results we've delivered for our clients through strategic financial solutions
+              </p>
+            </motion.div>
+
+            <TestimonialSlider />
+          </div>
+        </section>
+
         {/* Team Section - Replaced with custom implementation */}
         <TeamSection />
 
@@ -1005,26 +1025,6 @@ export default function Home() {
                 </Card>
               </motion.div>
             </motion.div>
-          </div>
-        </section>
-
-        {/* Success Stories Section */}
-        <section id="success-stories" className="py-16 md:py-24">
-          <div className="container px-4">
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeInUp}
-              className="text-center mb-12"
-            >
-              <h2 className="text-3xl font-bold mb-4">Success Stories</h2>
-              <p className="text-muted-foreground max-w-2xl mx-auto">
-                Real results we've delivered for our clients through strategic financial solutions
-              </p>
-            </motion.div>
-
-            <TestimonialSlider />
           </div>
         </section>
 

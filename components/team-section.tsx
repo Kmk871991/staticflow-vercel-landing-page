@@ -188,7 +188,7 @@ export default function TeamSection() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {regularMembers.map((member, index) => (
               <motion.div key={`regular-${index}`} variants={fadeInUp}>
-                <Card className="h-full overflow-hidden">
+                <Card className="h-full min-h-[320px] overflow-hidden">
                   <div className="aspect-[4/3] relative">
                     <Image
                       src={getImageSrc(member.image) || "/placeholder.svg"}
@@ -205,7 +205,7 @@ export default function TeamSection() {
                     <CardDescription className="text-sm">{member.title}</CardDescription>
                   </CardHeader>
                   <CardContent className="p-4 pt-0">
-                    <p className="text-xs text-muted-foreground line-clamp-3">{member.description}</p>
+                    <p className="text-xs text-muted-foreground">{member.description}</p>
                   </CardContent>
                 </Card>
               </motion.div>

@@ -46,7 +46,7 @@ const teamMembers: TeamMember[] = [
     name: "Pramod B. R.",
     title: "Lead – VC/PE Strategy & M&A",
     description:
-      "Pramod leads the VC/PE, strategy consulting, MIS, Investor reporting & FP&A practice in the firm. He has previously worked with Zolostays as a core part of the investor relations & FP&A team.",
+      "With 8+ years of diverse corporate experience, Pramod leads fundraising, strategy consulting and FP&A practice. He managed Investor reporting, FP&A and a $50Mn fundraise at Zolostays. He previously co-built a multi-million-dollar business unit at Geodis US. He holds a master’s in mechanical engineering from University of Florida.",
     image: "/team/members/pramod.png",
   },
   {

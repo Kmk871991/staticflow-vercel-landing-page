@@ -79,9 +79,6 @@ export default function Home() {
             <Link href="#services" className="text-sm font-medium transition-colors hover:text-primary">
               Services
             </Link>
-            <Link href="#services" className="text-sm font-medium transition-colors hover:text-primary">
-              Virtual CFO
-            </Link>
             <Link href="#team" className="text-sm font-medium transition-colors hover:text-primary">
               Team
             </Link>

@@ -1,5 +1,17 @@
 import { NextResponse } from "next/server"
 
+// In-memory storage for demo purposes
+// In production, you'd use a proper database
+const submissions: Array<{
+  id: string
+  name: string
+  email: string
+  service: string
+  message: string
+  created_at: string
+  status: string
+}> = []
+
 export async function POST(request: Request) {
   console.log("Simple contact form API called")
 
@@ -21,15 +33,22 @@ export async function POST(request: Request) {
       )
     }
 
-    // For now, just log the submission and return success
-    // In a real application, you would send an email or save to a database
-    console.log("Contact form submission:", {
+    // Create a new submission
+    const newSubmission = {
+      id: Date.now().toString(),
       name,
       email,
       service,
-      message,
-      timestamp: new Date().toISOString(),
-    })
+      message: message || "",
+      created_at: new Date().toISOString(),
+      status: "new",
+    }
+
+    // Add to in-memory storage
+    submissions.push(newSubmission)
+
+    console.log("Contact form submission saved:", newSubmission)
+    console.log("Total submissions:", submissions.length)
 
     // Simulate a brief processing delay
     await new Promise((resolve) => setTimeout(resolve, 500))
@@ -45,6 +64,32 @@ export async function POST(request: Request) {
       {
         success: false,
         message: "An unexpected error occurred. Please try again.",
+      },
+      { status: 500 },
+    )
+  }
+}
+
+// GET endpoint to retrieve submissions for admin page
+export async function GET() {
+  try {
+    console.log("Admin requesting submissions, total:", submissions.length)
+
+    // Return submissions sorted by newest first
+    const sortedSubmissions = [...submissions].sort(
+      (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+    )
+
+    return NextResponse.json({
+      success: true,
+      data: sortedSubmissions,
+    })
+  } catch (error) {
+    console.error("Error fetching submissions:", error)
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Failed to fetch submissions",
       },
       { status: 500 },
     )

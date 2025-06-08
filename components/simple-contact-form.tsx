@@ -31,8 +31,8 @@ export function SimpleContactForm() {
 
       console.log("Submitting form data:", { name, email, service })
 
-      // Try the simple email fallback approach first
-      const response = await fetch("/api/contact-simple", {
+      // Use the Supabase API endpoint
+      const response = await fetch("/api/contact-supabase", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -48,9 +48,9 @@ export function SimpleContactForm() {
       console.log("Response status:", response.status)
 
       if (!response.ok) {
-        const errorText = await response.text()
-        console.error("Response error:", errorText)
-        throw new Error(`Failed to submit form. Please try again.`)
+        const errorData = await response.json()
+        console.error("Response error:", errorData)
+        throw new Error(errorData.message || `Server error: ${response.status}`)
       }
 
       const data = await response.json()

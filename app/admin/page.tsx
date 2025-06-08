@@ -27,9 +27,9 @@ export default function AdminPage() {
     setError(null)
 
     try {
-      console.log("Fetching submissions...")
+      console.log("Fetching submissions from Supabase...")
 
-      const response = await fetch("/api/contact-simple", {
+      const response = await fetch("/api/contact-supabase", {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -188,8 +188,8 @@ export default function AdminPage() {
             <CardTitle className="text-sm">Debug Information</CardTitle>
           </CardHeader>
           <CardContent className="text-xs text-muted-foreground">
-            <p>API Endpoint: /api/contact-simple</p>
-            <p>Storage: In-memory (resets on server restart)</p>
+            <p>API Endpoint: /api/contact-supabase</p>
+            <p>Storage: Supabase Database</p>
             <p>Last Updated: {new Date().toLocaleString()}</p>
           </CardContent>
         </Card>

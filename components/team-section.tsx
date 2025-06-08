@@ -42,30 +42,33 @@ const teamMembers: TeamMember[] = [
     featured: true,
   },
   // Second row members
+  
+  {
+    name: "Sunder Ramdas",
+    title: "Director",
+    description:
+      "Sunder Ramdas is a graduate in Commerce, holds a Master's degree in Financial Management - MBA Finance from NMIMS and is also a member of The Institute of Cost Accountants of India (ACMA).",
+    image: "/team/members/sunder.png",
+  },
+
   {
     name: "Pramod B. R.",
-    title: "Lead – VC/PE Strategy & M&A",
+    title: "Assistant Vice President - Investments",
     description:
       "With 8+ years of diverse corporate experience, Pramod leads fundraising, strategy consulting and FP&A practice. He managed Investor reporting, FP&A and a $50Mn fundraise at Zolostays. He previously co-built a multi-million-dollar business unit at Geodis US. He holds a master’s in mechanical engineering from University of Florida.",
     image: "/team/members/pramod.png",
   },
   {
     name: "Karthik Prabhu",
-    title: "M&A Specialist & CFO Services",
+    title: "Assistant Vice President - Investments",
     description:
       "Karthik Prabhu is a CA, cleared CFA Level 2 & has 3+ years of experience in Corporate & Personal Finance, and Indirect & Direct Taxes. He has previously worked with BDO India LLP and Catamaran Ventures LLP.",
     image: "/team/members/karthik-p.png",
   },
-  {
-    name: "Sunder Ramdas",
-    title: "Head – Fund Accounting & Virtual CFO Services",
-    description:
-      "Sunder Ramdas is a graduate in Commerce, holds a Master's degree in Financial Management - MBA Finance from NMIMS and is also a member of The Institute of Cost Accountants of India (ACMA).",
-    image: "/team/members/sunder.png",
-  },
+  
   {
     name: "K. Prajwal",
-    title: "Finance & Compliance Analyst",
+    title: "Manager - Finance & Accounts",
     description:
       "K Prajwal is a graduate in commerce and is pursuing CA final at the Institute of Chartered Accountants of India. He oversees the Finance, accounting and compliance for the clients.",
     image: "/team/members/prajwal.png",

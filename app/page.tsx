@@ -353,7 +353,7 @@ export default function Home() {
                 </div>
                 <h3 className="text-xl font-semibold mb-3">Investor Network</h3>
                 <p className="text-muted-foreground">
-                  Access to 350+ VC/PE funds, family offices, and angel investors across various sectors and investment
+                  Access to 450+ VC/PE funds, family offices, and angel investors across various sectors and investment
                   stages.
                 </p>
               </motion.div>
@@ -415,7 +415,7 @@ export default function Home() {
               variants={fadeInUp}
               className="text-center mb-12"
             >
-              <h2 className="text-3xl font-bold mb-4">Our Advisory Board</h2>
+              <h2 className="text-3xl font-bold mb-4">Our Associates</h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
                 Distinguished experts who provide strategic guidance and industry insights to our team
               </p>
@@ -432,7 +432,7 @@ export default function Home() {
                 <Card className="h-full">
                   <CardHeader className="text-center">
                     <CardTitle>Kaushik Majumdhar</CardTitle>
-                    <CardDescription className="font-medium text-primary">Legal Advisor</CardDescription>
+                    <CardDescription className="font-medium text-primary">Director - Finshore Management Ltd.</CardDescription>
                   </CardHeader>
                 </Card>
               </motion.div>
@@ -440,8 +440,8 @@ export default function Home() {
               <motion.div variants={fadeInUp}>
                 <Card className="h-full">
                   <CardHeader className="text-center">
-                    <CardTitle>Mahadevan S</CardTitle>
-                    <CardDescription className="font-medium text-primary">Legal Advisor</CardDescription>
+                    <CardTitle>Henry Amalraj </CardTitle>
+                    <CardDescription className="font-medium text-primary">CEO - Bizzserver</CardDescription>
                   </CardHeader>
                 </Card>
               </motion.div>
@@ -450,7 +450,7 @@ export default function Home() {
                 <Card className="h-full">
                   <CardHeader className="text-center">
                     <CardTitle>S Kailasam</CardTitle>
-                    <CardDescription className="font-medium text-primary">FEMA & Corporate Advisor</CardDescription>
+                    <CardDescription className="font-medium text-primary">Founder - PMC Consultants</CardDescription>
                   </CardHeader>
                 </Card>
               </motion.div>
@@ -477,7 +477,7 @@ export default function Home() {
                 <Card className="h-full">
                   <CardHeader className="text-center">
                     <CardTitle>Himanshu Bhattacharjee</CardTitle>
-                    <CardDescription className="font-medium text-primary">Business Advisor</CardDescription>
+                    <CardDescription className="font-medium text-primary">CEO - Yourgrowthfactor</CardDescription>
                   </CardHeader>
                 </Card>
               </motion.div>
@@ -486,7 +486,7 @@ export default function Home() {
                 <Card className="h-full">
                   <CardHeader className="text-center">
                     <CardTitle>Hormaz Charna</CardTitle>
-                    <CardDescription className="font-medium text-primary">M&A Advisor</CardDescription>
+                    <CardDescription className="font-medium text-primary">Founder - Merger Demo</CardDescription>
                   </CardHeader>
                 </Card>
               </motion.div>

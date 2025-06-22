@@ -25,36 +25,80 @@ export function SimpleContactForm() {
       const service = formData.get("service") as string
       const message = formData.get("message") as string
 
-      if (!name || !email || !service) {
+      if (!name?.trim() || !email?.trim() || !service?.trim()) {
         throw new Error("Please fill in all required fields")
       }
 
-      console.log("Submitting form data:", { name, email, service })
+      // Basic email validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+      if (!emailRegex.test(email.trim())) {
+        throw new Error("Please enter a valid email address")
+      }
 
-      // Use the Supabase API endpoint
-      const response = await fetch("/api/contact-supabase", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          name,
-          email,
-          service,
-          message,
-        }),
-      })
+      const submissionData = {
+        name: name.trim(),
+        email: email.trim(),
+        service: service.trim(),
+        message: message?.trim() || "",
+      }
 
-      console.log("Response status:", response.status)
+      console.log("Submitting form data:", submissionData)
 
-      if (!response.ok) {
-        const errorData = await response.json()
-        console.error("Response error:", errorData)
-        throw new Error(errorData.message || `Server error: ${response.status}`)
+      // Try Supabase first, then fallback
+      let response: Response
+      let apiEndpoint = "/api/contact-supabase"
+
+      try {
+        console.log("Attempting Supabase submission...")
+        response = await fetch(apiEndpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(submissionData),
+        })
+
+        // If Supabase fails, try fallback
+        if (!response.ok || response.status >= 500) {
+          console.log("Supabase failed, trying fallback...")
+          apiEndpoint = "/api/contact-fallback"
+          response = await fetch(apiEndpoint, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(submissionData),
+          })
+        }
+      } catch (fetchError) {
+        console.log("Primary endpoint failed, trying fallback...")
+        apiEndpoint = "/api/contact-fallback"
+        response = await fetch(apiEndpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(submissionData),
+        })
+      }
+
+      console.log(`Response from ${apiEndpoint}:`, response.status)
+
+      // Check if response is JSON
+      const contentType = response.headers.get("content-type")
+      if (!contentType || !contentType.includes("application/json")) {
+        console.error("Response is not JSON:", contentType)
+        const textResponse = await response.text()
+        console.error("Response text:", textResponse)
+        throw new Error("Server returned an invalid response. Please try again.")
       }
 
       const data = await response.json()
       console.log("Response data:", data)
+
+      if (!response.ok) {
+        throw new Error(data.message || `Server error: ${response.status}`)
+      }
 
       if (!data.success) {
         throw new Error(data.message || "Failed to submit form")
@@ -67,7 +111,16 @@ export function SimpleContactForm() {
       }, 1500)
     } catch (err) {
       console.error("Form submission error:", err)
-      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.")
+
+      // Handle different types of errors
+      if (err instanceof TypeError && err.message.includes("fetch")) {
+        setError("Network error. Please check your connection and try again.")
+      } else if (err instanceof SyntaxError) {
+        setError("Server response error. Please try again.")
+      } else {
+        setError(err instanceof Error ? err.message : "Something went wrong. Please try again.")
+      }
+
       setIsSubmitting(false)
     }
   }
@@ -85,7 +138,6 @@ export function SimpleContactForm() {
 
   return (
     <div className="backdrop-blur-md bg-background/60 border rounded-xl shadow-lg p-6 md:p-8">
-      {/* Single heading and description */}
       <h2 className="text-2xl font-bold mb-4">Ready to Transform Your Financial Future?</h2>
       <p className="text-muted-foreground mb-6">
         Schedule a consultation with our expert team to discuss your specific needs and how we can help you achieve your
@@ -94,7 +146,20 @@ export function SimpleContactForm() {
 
       {error && (
         <div className="mb-6 p-4 bg-red-50 text-red-700 dark:bg-red-900/20 dark:text-red-400 rounded-md border border-red-200 dark:border-red-800">
-          {error}
+          <div className="flex items-start">
+            <div className="flex-shrink-0">
+              <svg className="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                <path
+                  fillRule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                  clipRule="evenodd"
+                />
+              </svg>
+            </div>
+            <div className="ml-3">
+              <p className="text-sm">{error}</p>
+            </div>
+          </div>
         </div>
       )}
 
@@ -170,7 +235,14 @@ export function SimpleContactForm() {
           disabled={isSubmitting}
           className="w-full py-3 px-4 bg-primary hover:bg-primary/90 text-white font-medium rounded-md disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200 shadow-sm"
         >
-          {isSubmitting ? "Submitting..." : "Schedule Consultation"}
+          {isSubmitting ? (
+            <div className="flex items-center justify-center">
+              <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+              Submitting...
+            </div>
+          ) : (
+            "Schedule Consultation"
+          )}
         </button>
       </form>
     </div>

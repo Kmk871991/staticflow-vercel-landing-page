@@ -1,13 +1,12 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { useState, useEffect } from "react"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { ChevronLeft, RefreshCw } from "lucide-react"
-import Link from "next/link"
-import { Logo } from "@/components/logo"
+import { RefreshCw, Download, Database, HardDrive, AlertCircle, CheckCircle } from "lucide-react"
 
-type ContactSubmission = {
+interface Submission {
   id: string
   name: string
   email: string
@@ -15,185 +14,286 @@ type ContactSubmission = {
   message: string
   created_at: string
   status: string
+  source: string
+}
+
+interface AdminData {
+  success: boolean
+  data: Submission[]
+  total: number
+  sources: {
+    memory: number
+    supabase: number
+    unique: number
+  }
+  supabaseStatus?: string
+  supabaseError?: string
+  error?: string
 }
 
 export default function AdminPage() {
-  const [submissions, setSubmissions] = useState<ContactSubmission[]>([])
+  const [data, setData] = useState<AdminData | null>(null)
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const [testingConnection, setTestingConnection] = useState(false)
+  const [connectionTest, setConnectionTest] = useState<any>(null)
 
   const fetchSubmissions = async () => {
-    setLoading(true)
-    setError(null)
-
     try {
-      console.log("Fetching submissions from Supabase...")
-
-      const response = await fetch("/api/contact-supabase", {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-        },
-      })
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`)
-      }
-
+      setLoading(true)
+      const response = await fetch("/api/contact")
       const result = await response.json()
-      console.log("API response:", result)
-
-      if (result.success) {
-        setSubmissions(result.data || [])
-        console.log("Submissions loaded:", result.data?.length || 0)
-      } else {
-        throw new Error(result.message || "Failed to fetch submissions")
-      }
-    } catch (err) {
-      console.error("Error fetching submissions:", err)
-      setError(err instanceof Error ? err.message : "Failed to load submissions. Please try again.")
+      setData(result)
+    } catch (error) {
+      console.error("Error fetching submissions:", error)
     } finally {
       setLoading(false)
     }
   }
 
-  useEffect(() => {
-    fetchSubmissions()
-  }, [])
-
-  const formatDate = (dateString: string) => {
+  const testSupabaseConnection = async () => {
     try {
-      const date = new Date(dateString)
-      return new Intl.DateTimeFormat("en-US", {
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-      }).format(date)
-    } catch {
-      return "Invalid date"
+      setTestingConnection(true)
+      const response = await fetch("/api/test-supabase-connection")
+      const result = await response.json()
+      setConnectionTest(result)
+    } catch (error) {
+      console.error("Error testing connection:", error)
+      setConnectionTest({ success: false, error: "Failed to test connection" })
+    } finally {
+      setTestingConnection(false)
     }
   }
 
-  const getStatusBadgeClass = (status: string) => {
-    switch (status.toLowerCase()) {
-      case "new":
-        return "bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-400"
-      case "contacted":
-        return "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-400"
-      case "resolved":
-        return "bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400"
+  const exportToCSV = () => {
+    if (!data?.data) return
+
+    const headers = ["Name", "Email", "Service", "Message", "Status", "Created At", "Source"]
+    const csvContent = [
+      headers.join(","),
+      ...data.data.map((submission) =>
+        [
+          `"${submission.name}"`,
+          `"${submission.email}"`,
+          `"${submission.service}"`,
+          `"${submission.message?.replace(/"/g, '""') || ""}"`,
+          `"${submission.status}"`,
+          `"${new Date(submission.created_at).toLocaleString()}"`,
+          `"${submission.source}"`,
+        ].join(","),
+      ),
+    ].join("\n")
+
+    const blob = new Blob([csvContent], { type: "text/csv" })
+    const url = window.URL.createObjectURL(blob)
+    const a = document.createElement("a")
+    a.href = url
+    a.download = `contact-submissions-${new Date().toISOString().split("T")[0]}.csv`
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
+    window.URL.revokeObjectURL(url)
+  }
+
+  useEffect(() => {
+    fetchSubmissions()
+    const interval = setInterval(fetchSubmissions, 30000) // Auto-refresh every 30 seconds
+    return () => clearInterval(interval)
+  }, [])
+
+  const getSourceIcon = (source: string) => {
+    switch (source) {
+      case "supabase":
+        return <Database className="h-4 w-4" />
+      case "memory":
+        return <HardDrive className="h-4 w-4" />
       default:
-        return "bg-gray-100 text-gray-800 dark:bg-gray-900/20 dark:text-gray-400"
+        return <AlertCircle className="h-4 w-4" />
+    }
+  }
+
+  const getSourceColor = (source: string) => {
+    switch (source) {
+      case "supabase":
+        return "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300"
+      case "memory":
+        return "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300"
+      case "sample":
+        return "bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-300"
+      default:
+        return "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300"
+    }
+  }
+
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case "new":
+        return "bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300"
+      case "contacted":
+        return "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300"
+      case "closed":
+        return "bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-300"
+      default:
+        return "bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300"
     }
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-50 w-full border-b backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container flex h-16 items-center justify-between">
-          <Logo />
-          <Button variant="outline" size="sm" asChild>
-            <Link href="/">
-              <ChevronLeft className="mr-2 h-4 w-4" />
-              Back to Home
-            </Link>
-          </Button>
+    <div className="container mx-auto p-6 space-y-6">
+      <div className="flex justify-between items-center">
+        <div>
+          <h1 className="text-3xl font-bold">Contact Form Submissions</h1>
+          <p className="text-muted-foreground">Manage and view all contact form submissions</p>
         </div>
-      </header>
-
-      <main className="container py-8">
-        <div className="flex justify-between items-center mb-6">
-          <div>
-            <h1 className="text-2xl font-bold">Contact Form Submissions</h1>
-            <p className="text-muted-foreground">
-              {loading ? "Loading..." : `${submissions.length} total submissions`}
-            </p>
-          </div>
-          <Button variant="outline" size="sm" onClick={fetchSubmissions} disabled={loading}>
-            <RefreshCw className={`mr-2 h-4 w-4 ${loading ? "animate-spin" : ""}`} />
+        <div className="flex gap-2">
+          <Button onClick={testSupabaseConnection} disabled={testingConnection} variant="outline">
+            {testingConnection ? (
+              <RefreshCw className="h-4 w-4 animate-spin mr-2" />
+            ) : (
+              <Database className="h-4 w-4 mr-2" />
+            )}
+            Test Supabase
+          </Button>
+          <Button onClick={fetchSubmissions} disabled={loading} variant="outline">
+            {loading ? <RefreshCw className="h-4 w-4 animate-spin mr-2" /> : <RefreshCw className="h-4 w-4 mr-2" />}
             Refresh
           </Button>
+          <Button onClick={exportToCSV} disabled={!data?.data?.length}>
+            <Download className="h-4 w-4 mr-2" />
+            Export CSV
+          </Button>
         </div>
+      </div>
 
-        {error && (
-          <div className="mb-6 p-4 rounded-md bg-red-50 text-red-800 dark:bg-red-900/20 dark:text-red-400 border border-red-200 dark:border-red-800">
-            <strong>Error:</strong> {error}
-          </div>
-        )}
-
-        {loading ? (
-          <div className="flex justify-center items-center py-12">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-          </div>
-        ) : submissions.length === 0 ? (
-          <Card>
-            <CardContent className="py-12 text-center text-muted-foreground">
-              <div className="mb-4">
-                <svg className="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2M4 13h2m13-8l-4 4m0 0l-4-4m4 4V3"
-                  />
-                </svg>
-              </div>
-              <h3 className="text-lg font-medium mb-2">No submissions yet</h3>
-              <p>When users submit the contact form, their submissions will appear here.</p>
-              <Button variant="outline" className="mt-4" onClick={fetchSubmissions}>
-                <RefreshCw className="mr-2 h-4 w-4" />
-                Check Again
-              </Button>
-            </CardContent>
-          </Card>
-        ) : (
-          <div className="space-y-4">
-            {submissions.map((submission) => (
-              <Card key={submission.id}>
-                <CardHeader className="pb-2">
-                  <div className="flex justify-between items-start">
-                    <CardTitle className="text-lg">{submission.name}</CardTitle>
-                    <span
-                      className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusBadgeClass(submission.status)}`}
-                    >
-                      {submission.status}
-                    </span>
-                  </div>
-                  <div className="text-sm text-muted-foreground flex flex-wrap gap-x-4 gap-y-1">
-                    <span>📧 {submission.email}</span>
-                    <span>🔧 {submission.service}</span>
-                    <span>📅 {formatDate(submission.created_at)}</span>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  {submission.message ? (
-                    <div>
-                      <h4 className="text-sm font-medium mb-1">Message:</h4>
-                      <p className="text-sm text-muted-foreground">{submission.message}</p>
-                    </div>
-                  ) : (
-                    <p className="text-sm text-muted-foreground italic">No message provided</p>
-                  )}
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        )}
-
-        {/* Debug Information */}
-        <Card className="mt-8 border-dashed">
-          <CardHeader>
-            <CardTitle className="text-sm">Debug Information</CardTitle>
+      {/* Connection Status */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium">Total Submissions</CardTitle>
           </CardHeader>
-          <CardContent className="text-xs text-muted-foreground">
-            <p>API Endpoint: /api/contact-supabase</p>
-            <p>Storage: Supabase Database</p>
-            <p>Last Updated: {new Date().toLocaleString()}</p>
+          <CardContent>
+            <div className="text-2xl font-bold">{data?.total || 0}</div>
           </CardContent>
         </Card>
-      </main>
+
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium">Supabase Status</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="flex items-center gap-2">
+              {data?.supabaseStatus === "connected" ? (
+                <>
+                  <CheckCircle className="h-4 w-4 text-green-500" />
+                  <span className="text-green-600">Connected</span>
+                </>
+              ) : (
+                <>
+                  <AlertCircle className="h-4 w-4 text-red-500" />
+                  <span className="text-red-600">Disconnected</span>
+                </>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-medium">Data Sources</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-sm space-y-1">
+              <div>Memory: {data?.sources?.memory || 0}</div>
+              <div>Supabase: {data?.sources?.supabase || 0}</div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Connection Test Results */}
+      {connectionTest && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              {connectionTest.success ? (
+                <CheckCircle className="h-5 w-5 text-green-500" />
+              ) : (
+                <AlertCircle className="h-5 w-5 text-red-500" />
+              )}
+              Supabase Connection Test
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-2">
+              <p className={connectionTest.success ? "text-green-600" : "text-red-600"}>{connectionTest.message}</p>
+              {connectionTest.envCheck && (
+                <div className="text-sm">
+                  <p className="font-medium">Environment Variables:</p>
+                  <ul className="list-disc list-inside ml-4">
+                    <li>SUPABASE_URL: {connectionTest.envCheck.NEXT_PUBLIC_SUPABASE_URL ? "✓" : "✗"}</li>
+                    <li>ANON_KEY: {connectionTest.envCheck.NEXT_PUBLIC_SUPABASE_ANON_KEY ? "✓" : "✗"}</li>
+                    <li>SERVICE_KEY: {connectionTest.envCheck.SUPABASE_SERVICE_ROLE_KEY ? "✓" : "✗"}</li>
+                  </ul>
+                </div>
+              )}
+              {connectionTest.error && <p className="text-red-600 text-sm">Error: {connectionTest.error}</p>}
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Submissions List */}
+      <div className="space-y-4">
+        {loading ? (
+          <div className="text-center py-8">
+            <RefreshCw className="h-8 w-8 animate-spin mx-auto mb-4" />
+            <p>Loading submissions...</p>
+          </div>
+        ) : data?.data?.length ? (
+          data.data.map((submission) => (
+            <Card key={submission.id}>
+              <CardHeader>
+                <div className="flex justify-between items-start">
+                  <div>
+                    <CardTitle className="text-lg">{submission.name}</CardTitle>
+                    <CardDescription>{submission.email}</CardDescription>
+                  </div>
+                  <div className="flex gap-2">
+                    <Badge className={getSourceColor(submission.source)}>
+                      <div className="flex items-center gap-1">
+                        {getSourceIcon(submission.source)}
+                        {submission.source}
+                      </div>
+                    </Badge>
+                    <Badge className={getStatusColor(submission.status)}>{submission.status}</Badge>
+                  </div>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2">
+                  <div>
+                    <span className="font-medium">Service:</span> {submission.service}
+                  </div>
+                  {submission.message && (
+                    <div>
+                      <span className="font-medium">Message:</span>
+                      <p className="mt-1 text-sm text-muted-foreground">{submission.message}</p>
+                    </div>
+                  )}
+                  <div className="text-sm text-muted-foreground">
+                    Submitted: {new Date(submission.created_at).toLocaleString()}
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))
+        ) : (
+          <Card>
+            <CardContent className="text-center py-8">
+              <p>No submissions found.</p>
+            </CardContent>
+          </Card>
+        )}
+      </div>
     </div>
   )
 }

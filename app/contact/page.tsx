@@ -6,7 +6,7 @@ import { Mail, Phone, MapPin } from "lucide-react"
 import { ChevronLeft } from "lucide-react"
 import Link from "next/link"
 import { Logo } from "@/components/logo"
-import { SimpleContactForm } from "@/components/simple-contact-form"
+import { ReliableContactForm } from "@/components/reliable-contact-form"
 
 export default function ContactPage() {
   const fadeInUp = {
@@ -88,7 +88,7 @@ export default function ContactPage() {
                   <div>
                     <h3 className="font-semibold mb-1">Call Us</h3>
                     <p className="text-sm text-muted-foreground mb-2">Monday to Friday, 9am to 5pm</p>
-                    <a href="tel:+1234567890" className="text-primary hover:underline">
+                    <a href="tel:+919110845916" className="text-primary hover:underline">
                       +91 9110845916
                     </a>
                   </div>
@@ -124,7 +124,7 @@ export default function ContactPage() {
               variants={fadeInUp}
               className="md:col-span-2"
             >
-              <SimpleContactForm />
+              <ReliableContactForm />
             </motion.div>
           </div>
         </div>

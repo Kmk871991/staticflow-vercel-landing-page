@@ -42,15 +42,6 @@ const teamMembers: TeamMember[] = [
     featured: true,
   },
   // Second row members
-  
-  {
-    name: "Sunder Ramdas",
-    title: "Director",
-    description:
-      "Sunder Ramdas is a graduate in Commerce, holds a Master's degree in Financial Management - MBA Finance from NMIMS and is also a member of The Institute of Cost Accountants of India (ACMA).",
-    image: "/team/members/sunder.png",
-  },
-
   {
     name: "Pramod B. R.",
     title: "Assistant Vice President - Investments",
@@ -62,7 +53,7 @@ const teamMembers: TeamMember[] = [
     name: "Karthik Prabhu",
     title: "Assistant Vice President - Investments",
     description:
-      "Karthik Prabhu is a CA, cleared CFA Level 2 & has 3+ years of experience in Corporate & Personal Finance, and Indirect & Direct Taxes. He has previously worked with BDO India LLP and Catamaran Ventures LLP.",
+      "Karthik Prabhu is a CA, cleared CFA Level 1 & has 3+ years of experience in Corporate & Personal Finance, and Indirect & Direct Taxes. He has previously worked with BDO India LLP and Catamaran Ventures LLP.",
     image: "/team/members/karthik-p.png",
   },
   
@@ -70,7 +61,7 @@ const teamMembers: TeamMember[] = [
     name: "K. Prajwal",
     title: "Manager - Finance & Accounts",
     description:
-      "K Prajwal is a graduate in commerce and is pursuing CA final at the Institute of Chartered Accountants of India. He oversees the Finance, accounting and compliance for the clients.",
+      "K Prajwal is a graduate in commerce and has completed CA final at the Institute of Chartered Accountants of India. He oversees the Finance, accounting and compliance for the clients.",
     image: "/team/members/prajwal.png",
   },
 ]

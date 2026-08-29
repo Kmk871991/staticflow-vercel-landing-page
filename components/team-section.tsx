@@ -43,6 +43,13 @@ const teamMembers: TeamMember[] = [
   },
   // Second row members
   {
+    name: "Balaji Balaraman",
+    title: "Director",
+    description:
+      "Bala is a Chartered Accountant and CFA with 18+ years in investment banking and venture capital, having raised $100M+ in funds and executed $1B+ in M&A transactions. He has advised agri-tech, healthcare, and fintech companies through fundraising, M&A, and scale-up strategy. He currently serves as General Partner at Alyxis Venture Partners LLP, focused on Real Assets, Capital Markets, and Healthcare.",
+    image: "/team/members/BalajiBalaraman.png",
+  },
+  {
     name: "Pramod B. R.",
     title: "Assistant Vice President - Investments",
     description:
